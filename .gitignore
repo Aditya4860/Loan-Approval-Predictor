@@ -1,57 +1,35 @@
-# === Python ===
 __pycache__/
 *.py[cod]
-*$py.class
-*.pyo
-*.pyd
-*.so
-*.egg
 *.egg-info/
-dist/
 build/
-eggs/
-parts/
-var/
-sdist/
-develop-eggs/
-.installed.cfg
-lib/
-lib64/
+dist/
 
-# === Virtual Environments ===
 venv/
 .venv/
 env/
-ENV/
-.env/
+.env
+.env.*
+!.env.example
 
-# === Jupyter ===
-.ipynb_checkpoints/
-
-# === Testing ===
 .pytest_cache/
+.ruff_cache/
 .coverage
+.coverage.*
+coverage.xml
 htmlcov/
-.tox/
 
-# === IDEs ===
 .vscode/
 .idea/
-*.swp
-*.swo
-
-# === OS ===
 .DS_Store
 Thumbs.db
-
-# === Data & Model Artifacts ===
-data/raw/*.csv
-data/processed/*.csv
-models/*.pkl
-models/*.joblib
-models/*.h5
-models/*.pt
-
-# === Logs ===
 *.log
-logs/
+
+mlruns/
+mlflow.db
+mlartifacts/
+optuna*.db
+
+data/processed/
+models/*.joblib
+!models/loan_model.joblib
+models/*.pkl
