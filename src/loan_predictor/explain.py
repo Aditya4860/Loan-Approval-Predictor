@@ -76,16 +76,30 @@ def source_feature(column: str) -> str:
     return MERGED_INTO.get(column, column)
 
 
+def readable_and_encoded(
+    bundle: dict[str, Any], frame: pd.DataFrame
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Inputs after cleaning, imputation and feature engineering, then after encoding."""
+    preprocessor = preprocessing_part(fitted_pipeline(bundle))
+    readable = human_readable_features(preprocessor, frame)
+    return readable, preprocessor[-1].transform(readable)
+
+
+def contributions_by_field(explainer: shap.Explainer, encoded: pd.DataFrame) -> pd.DataFrame:
+    """SHAP values of encoded inputs, summed per original field."""
+    with warnings.catch_warnings():
+        warnings.filterwarnings("ignore", message=SHAP_FORMAT_NOTICE)
+        values = positive_class_values(explainer.shap_values(encoded))
+    contributions = pd.DataFrame(values, columns=encoded.columns, index=encoded.index)
+    return contributions.T.groupby(source_feature, sort=False).sum().T
+
+
 def grouped_contributions(
     bundle: dict[str, Any], explainer: shap.Explainer, frame: pd.DataFrame
 ) -> pd.DataFrame:
     """SHAP values summed per original field: one column per field, one row per applicant."""
-    transformed = preprocessing_part(fitted_pipeline(bundle)).transform(frame)
-    with warnings.catch_warnings():
-        warnings.filterwarnings("ignore", message=SHAP_FORMAT_NOTICE)
-        values = positive_class_values(explainer.shap_values(transformed))
-    contributions = pd.DataFrame(values, columns=transformed.columns, index=frame.index)
-    return contributions.T.groupby(source_feature, sort=False).sum().T
+    _, encoded = readable_and_encoded(bundle, frame)
+    return contributions_by_field(explainer, encoded)
 
 
 def format_rupees(amount: float) -> str:
@@ -147,10 +161,17 @@ def explain_frame(
     top_k: int = config.TOP_REASONS,
 ) -> list[list[dict[str, Any]]]:
     """Top reasons for every applicant in a frame."""
-    contributions = grouped_contributions(bundle, explainer, frame)
-    readable = human_readable_features(preprocessing_part(fitted_pipeline(bundle)), frame)
+    readable, encoded = readable_and_encoded(bundle, frame)
+    return reasons_for_rows(contributions_by_field(explainer, encoded), readable, top_k)
+
+
+def reasons_for_rows(
+    contributions: pd.DataFrame, readable: pd.DataFrame, top_k: int = config.TOP_REASONS
+) -> list[list[dict[str, Any]]]:
+    """Top reasons per row, from contributions and readable inputs that share one index."""
     return [
-        top_reasons(contributions.loc[index], readable.loc[index], top_k) for index in frame.index
+        top_reasons(contributions.loc[index], readable.loc[index], top_k)
+        for index in readable.index
     ]
 
 

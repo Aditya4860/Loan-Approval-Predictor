@@ -7,8 +7,13 @@ import numpy as np
 import pandas as pd
 
 from loan_predictor import config
-from loan_predictor.explain import build_explainer, explain_frame, fitted_pipeline
-from loan_predictor.features import DTI, EMI, LTI, human_readable_features, preprocessing_part
+from loan_predictor.explain import (
+    build_explainer,
+    contributions_by_field,
+    readable_and_encoded,
+    reasons_for_rows,
+)
+from loan_predictor.features import DTI, EMI, LTI
 
 APPROVE = "approve"
 REJECT = "reject"
@@ -40,23 +45,28 @@ def require_columns(frame: pd.DataFrame) -> None:
         raise ValueError(f"Missing required columns: {', '.join(absent)}.")
 
 
-def score_frame(frame: pd.DataFrame, bundle: dict[str, Any]) -> pd.DataFrame:
-    """Risk probability, approval probability, decision and affordability ratios per row."""
-    require_columns(frame)
-    inputs = frame[config.FEATURE_COLUMNS]
-    risk = bundle["model"].predict_proba(inputs)[:, 1]
-    readable = human_readable_features(preprocessing_part(fitted_pipeline(bundle)), inputs)
+def scores_from(risk: np.ndarray, readable: pd.DataFrame, threshold: float) -> pd.DataFrame:
+    """Decision, probabilities and affordability ratios per row."""
     return pd.DataFrame(
         {
-            "decision": np.where(risk >= bundle["threshold"], REJECT, APPROVE),
+            "decision": np.where(risk >= threshold, REJECT, APPROVE),
             "risk_probability": risk,
             "approval_probability": 1.0 - risk,
             EMI: readable[EMI].to_numpy(),
             DTI: readable[DTI].to_numpy(),
             LTI: readable[LTI].to_numpy(),
         },
-        index=frame.index,
+        index=readable.index,
     )
+
+
+def score_frame(frame: pd.DataFrame, bundle: dict[str, Any]) -> pd.DataFrame:
+    """Risk probability, approval probability, decision and affordability ratios per row."""
+    require_columns(frame)
+    inputs = frame[config.FEATURE_COLUMNS]
+    readable, _ = readable_and_encoded(bundle, inputs)
+    risk = bundle["model"].predict_proba(inputs)[:, 1]
+    return scores_from(risk, readable, bundle["threshold"])
 
 
 def result_from_row(scores: pd.Series, reasons: list[dict], threshold: float) -> dict[str, Any]:
@@ -78,11 +88,8 @@ def predict_applicant(
     applicant: dict[str, Any], bundle: dict[str, Any] | None = None
 ) -> dict[str, Any]:
     """Decision, probabilities, ratios and top SHAP reasons for one applicant."""
-    active = bundle or load_model_bundle()
     frame = pd.DataFrame([{column: applicant.get(column) for column in config.FEATURE_COLUMNS}])
-    scores = score_frame(frame, active)
-    reasons = explain_frame(active, active["explainer"], frame)[0]
-    return result_from_row(scores.iloc[0], reasons, active["threshold"])
+    return predict_applicants(frame, bundle)[0]
 
 
 def predict_applicants(
@@ -91,9 +98,11 @@ def predict_applicants(
     """Predictions for many applicants, each in the same shape as predict_applicant."""
     active = bundle or load_model_bundle()
     require_columns(frame)
-    scores = score_frame(frame, active)
+    inputs = frame[config.FEATURE_COLUMNS]
+    readable, encoded = readable_and_encoded(active, inputs)
+    scores = scores_from(active["model"].predict_proba(inputs)[:, 1], readable, active["threshold"])
     reasons = (
-        explain_frame(active, active["explainer"], frame[config.FEATURE_COLUMNS])
+        reasons_for_rows(contributions_by_field(active["explainer"], encoded), readable)
         if with_reasons
         else [[] for _ in range(len(frame))]
     )

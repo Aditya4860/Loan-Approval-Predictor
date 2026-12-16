@@ -1,0 +1,110 @@
+from typing import Any, Literal
+
+from pydantic import BaseModel, ConfigDict, Field
+
+from loan_predictor import config
+
+FIELD_TO_COLUMN = {
+    "applicant_income": config.APPLICANT_INCOME,
+    "coapplicant_income": config.COAPPLICANT_INCOME,
+    "loan_amount": config.LOAN_AMOUNT,
+    "loan_term_months": config.LOAN_TERM,
+    "credit_history": config.CREDIT_HISTORY,
+    "employment_status": config.EMPLOYMENT_STATUS,
+    "marital_status": config.MARITAL_STATUS,
+    "dependents": config.DEPENDENTS,
+    "education": config.EDUCATION,
+    "property_area": config.PROPERTY_AREA,
+}
+
+EXAMPLE_APPLICANT = {
+    "applicant_income": 8000,
+    "coapplicant_income": 2000,
+    "loan_amount": 40,
+    "loan_term_months": 360,
+    "credit_history": 1,
+    "employment_status": "Salaried",
+    "marital_status": "Yes",
+    "dependents": "1",
+    "education": "Graduate",
+    "property_area": "Semiurban",
+}
+
+
+class Applicant(BaseModel):
+    """One loan application, with the same fields the model was trained on."""
+
+    model_config = ConfigDict(extra="forbid", json_schema_extra={"examples": [EXAMPLE_APPLICANT]})
+
+    applicant_income: float = Field(ge=0, le=10_000_000, description="Monthly income, rupees.")
+    coapplicant_income: float = Field(
+        default=0.0, ge=0, le=10_000_000, description="Co-applicant monthly income, rupees."
+    )
+    loan_amount: float = Field(
+        gt=0, le=100_000, description="Requested amount, thousands of rupees."
+    )
+    loan_term_months: int = Field(gt=0, le=600, description="Repayment term in months.")
+    credit_history: int | None = Field(
+        default=None, ge=0, le=1, description="1 meets guidelines, 0 does not, null unknown."
+    )
+    employment_status: Literal["Salaried", "Self_Employed"]
+    marital_status: Literal["Yes", "No"]
+    dependents: Literal["0", "1", "2", "3+"]
+    education: Literal["Graduate", "Not Graduate"]
+    property_area: Literal["Urban", "Semiurban", "Rural"]
+
+    def to_model_input(self) -> dict[str, Any]:
+        """Rename fields to the dataset column names the model pipeline expects."""
+        return {FIELD_TO_COLUMN[name]: value for name, value in self.model_dump().items()}
+
+
+class Reason(BaseModel):
+    """One input that pushed the predicted risk up or down, from SHAP."""
+
+    feature: str
+    label: str
+    value: str
+    direction: Literal["increases_risk", "decreases_risk"]
+    contribution: float = Field(description="SHAP value in log-odds of high risk.")
+    text: str
+
+
+class Prediction(BaseModel):
+    """Decision, calibrated probabilities, affordability ratios and reasons."""
+
+    decision: Literal["approve", "reject"]
+    approved: bool
+    risk_probability: float
+    approval_probability: float
+    threshold: float = Field(description="Reject when risk_probability is at least this value.")
+    emi: float = Field(description="Principal-only monthly instalment, rupees.")
+    dti: float = Field(description="EMI divided by total monthly income.")
+    lti: float = Field(description="Loan divided by total annual income.")
+    reasons: list[Reason]
+
+
+class BatchRequest(BaseModel):
+    """Up to 1,000 applications scored in one call."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    applicants: list[Applicant] = Field(min_length=1, max_length=1000)
+
+
+class BatchResponse(BaseModel):
+    """Predictions in request order, with counts."""
+
+    predictions: list[Prediction]
+    approved_count: int
+    rejected_count: int
+
+
+class Health(BaseModel):
+    """Service status and the identity of the loaded model."""
+
+    status: Literal["ok", "unavailable"]
+    model_loaded: bool
+    model_name: str | None = None
+    threshold: float | None = None
+    version: str
+    detail: str | None = None

@@ -1,0 +1,27 @@
+{
+  "single_prediction_in_process": {
+    "calls": 300,
+    "p50_ms": 57.23,
+    "p95_ms": 65.17,
+    "mean_ms": 58.42
+  },
+  "single_prediction_via_api_test_client": {
+    "calls": 300,
+    "p50_ms": 59.61,
+    "p95_ms": 67.19,
+    "mean_ms": 60.77
+  },
+  "batch_in_process": {
+    "rows": 1000,
+    "seconds": 0.867,
+    "ms_per_applicant": 0.867
+  },
+  "includes": "calibrated prediction, affordability ratios and top-3 SHAP reasons",
+  "environment": {
+    "python": "3.12.7",
+    "system": "Windows",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel"
+  },
+  "note": "Measured on the development laptop. The API figures use FastAPI's TestClient: validation and JSON serialisation are included, network time is not."
+}
