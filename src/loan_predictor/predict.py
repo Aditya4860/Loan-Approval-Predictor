@@ -1,0 +1,150 @@
+from functools import lru_cache
+from pathlib import Path
+from typing import Any
+
+import joblib
+import numpy as np
+import pandas as pd
+
+from loan_predictor import config
+from loan_predictor.explain import build_explainer, explain_frame, fitted_pipeline
+from loan_predictor.features import DTI, EMI, LTI, human_readable_features, preprocessing_part
+
+APPROVE = "approve"
+REJECT = "reject"
+
+
+def load_model_bundle(path: Path | None = None) -> dict[str, Any]:
+    """Load the trained artifact (default: config.MODEL_PATH) once per process, with explainer."""
+    return cached_bundle(Path(path or config.MODEL_PATH))
+
+
+@lru_cache(maxsize=4)
+def cached_bundle(path: Path) -> dict[str, Any]:
+    """Read one artifact from disk and attach a SHAP explainer to it."""
+    if not path.exists():
+        raise FileNotFoundError(f"No trained model at {path}. Run `make train` first.")
+    bundle = joblib.load(path)
+    return {**bundle, "explainer": build_explainer(bundle)}
+
+
+def missing_columns(frame: pd.DataFrame) -> list[str]:
+    """Required input columns that are absent from the frame."""
+    return [column for column in config.FEATURE_COLUMNS if column not in frame.columns]
+
+
+def require_columns(frame: pd.DataFrame) -> None:
+    """Raise a ValueError naming every missing input column."""
+    absent = missing_columns(frame)
+    if absent:
+        raise ValueError(f"Missing required columns: {', '.join(absent)}.")
+
+
+def score_frame(frame: pd.DataFrame, bundle: dict[str, Any]) -> pd.DataFrame:
+    """Risk probability, approval probability, decision and affordability ratios per row."""
+    require_columns(frame)
+    inputs = frame[config.FEATURE_COLUMNS]
+    risk = bundle["model"].predict_proba(inputs)[:, 1]
+    readable = human_readable_features(preprocessing_part(fitted_pipeline(bundle)), inputs)
+    return pd.DataFrame(
+        {
+            "decision": np.where(risk >= bundle["threshold"], REJECT, APPROVE),
+            "risk_probability": risk,
+            "approval_probability": 1.0 - risk,
+            EMI: readable[EMI].to_numpy(),
+            DTI: readable[DTI].to_numpy(),
+            LTI: readable[LTI].to_numpy(),
+        },
+        index=frame.index,
+    )
+
+
+def result_from_row(scores: pd.Series, reasons: list[dict], threshold: float) -> dict[str, Any]:
+    """Assemble the response for one applicant."""
+    return {
+        "decision": scores["decision"],
+        "approved": scores["decision"] == APPROVE,
+        "risk_probability": round(float(scores["risk_probability"]), 4),
+        "approval_probability": round(float(scores["approval_probability"]), 4),
+        "threshold": threshold,
+        "emi": round(float(scores[EMI]), 2),
+        "dti": round(float(scores[DTI]), 4),
+        "lti": round(float(scores[LTI]), 4),
+        "reasons": reasons,
+    }
+
+
+def predict_applicant(
+    applicant: dict[str, Any], bundle: dict[str, Any] | None = None
+) -> dict[str, Any]:
+    """Decision, probabilities, ratios and top SHAP reasons for one applicant."""
+    active = bundle or load_model_bundle()
+    frame = pd.DataFrame([{column: applicant.get(column) for column in config.FEATURE_COLUMNS}])
+    scores = score_frame(frame, active)
+    reasons = explain_frame(active, active["explainer"], frame)[0]
+    return result_from_row(scores.iloc[0], reasons, active["threshold"])
+
+
+def predict_applicants(
+    frame: pd.DataFrame, bundle: dict[str, Any] | None = None, with_reasons: bool = True
+) -> list[dict[str, Any]]:
+    """Predictions for many applicants, each in the same shape as predict_applicant."""
+    active = bundle or load_model_bundle()
+    require_columns(frame)
+    scores = score_frame(frame, active)
+    reasons = (
+        explain_frame(active, active["explainer"], frame[config.FEATURE_COLUMNS])
+        if with_reasons
+        else [[] for _ in range(len(frame))]
+    )
+    return [
+        result_from_row(scores.iloc[position], reasons[position], active["threshold"])
+        for position in range(len(frame))
+    ]
+
+
+def predictions_table(frame: pd.DataFrame, bundle: dict[str, Any] | None = None) -> pd.DataFrame:
+    """The input rows with decision, probabilities, ratios and the top reason appended."""
+    results = predict_applicants(frame, bundle)
+    table = frame.copy()
+    for column in ["decision", "risk_probability", "approval_probability", EMI, DTI, LTI]:
+        table[column] = [result[column] for result in results]
+    table["top_reasons"] = [
+        "; ".join(reason["text"] for reason in result["reasons"]) for result in results
+    ]
+    return table
+
+
+def what_if(
+    base: dict[str, Any], overrides: dict[str, Any], bundle: dict[str, Any] | None = None
+) -> dict[str, Any]:
+    """Compare the prediction for a base applicant with one after changing some inputs."""
+    before = predict_applicant(base, bundle)
+    after = predict_applicant({**base, **overrides}, bundle)
+    return {
+        "before": before,
+        "after": after,
+        "approval_probability_change": round(
+            after["approval_probability"] - before["approval_probability"], 4
+        ),
+        "decision_changed": before["decision"] != after["decision"],
+    }
+
+
+def sensitivity_curve(
+    base: dict[str, Any],
+    field: str,
+    values: list[float],
+    bundle: dict[str, Any] | None = None,
+) -> pd.DataFrame:
+    """Approval probability and decision as one numeric field sweeps through values."""
+    active = bundle or load_model_bundle()
+    frame = pd.DataFrame([{**base, field: value} for value in values])
+    scores = score_frame(frame, active)
+    return pd.DataFrame(
+        {
+            field: values,
+            "approval_probability": scores["approval_probability"].to_numpy(),
+            "decision": scores["decision"].to_numpy(),
+        }
+    )

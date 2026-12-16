@@ -5,7 +5,8 @@ PROJECT_ROOT = Path(os.environ.get("LOAN_PREDICTOR_HOME", Path(__file__).resolve
 
 DATA_DIR = PROJECT_ROOT / "data"
 RAW_DATA_PATH = DATA_DIR / "raw" / "loan_data.csv"
-SAMPLE_BATCH_PATH = DATA_DIR / "sample_batch.csv"
+SAMPLE_BATCH_PATH = DATA_DIR / "sample_applicants.csv"
+LEGACY_SAMPLE_BATCH_PATH = DATA_DIR / "sample_batch.csv"
 SPLIT_INDICES_PATH = DATA_DIR / "splits" / "split_indices.json"
 
 MODELS_DIR = PROJECT_ROOT / "models"
@@ -81,3 +82,4 @@ TOP_MODELS_TO_TUNE = 2
 TOP_REASONS = 3
 EXPLAINER_BACKGROUND_ROWS = 200
 GLOBAL_IMPORTANCE_ROWS = 1000
+SAMPLE_APPLICANT_ROWS = 12

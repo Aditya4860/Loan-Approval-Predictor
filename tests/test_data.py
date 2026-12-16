@@ -12,6 +12,8 @@ from loan_predictor.data import (
     ensure_split_indices,
     load_raw_data,
     load_split_indices,
+    load_training_frame,
+    sample_applicants,
     split_features_target,
 )
 
@@ -71,3 +73,16 @@ def test_split_features_target_excludes_target(raw: pd.DataFrame) -> None:
     features, target = split_features_target(raw.head(10))
     assert config.TARGET_COLUMN not in features.columns
     assert set(target.unique()) <= {0, 1}
+
+
+def test_sample_applicants_come_from_the_training_split_only() -> None:
+    sample = sample_applicants()
+    training = load_training_frame()[config.FEATURE_COLUMNS]
+    matches = sample.merge(training, how="inner", on=config.FEATURE_COLUMNS)
+    assert len(sample) == config.SAMPLE_APPLICANT_ROWS
+    assert len(matches.drop_duplicates()) == len(sample)
+
+
+def test_committed_sample_file_matches_the_generator() -> None:
+    committed = pd.read_csv(config.SAMPLE_BATCH_PATH, dtype={config.DEPENDENTS: "str"})
+    pd.testing.assert_frame_equal(committed, sample_applicants(), check_dtype=False)

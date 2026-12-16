@@ -88,7 +88,7 @@ def test_add_engineered_features_appends_all_columns(applicant_frame: pd.DataFra
     featured = add_engineered_features(applicant_frame)
     for column in [TOTAL_MONTHLY_INCOME, EMI, DTI, LTI]:
         assert column in featured.columns
-    assert featured[EMI].iloc[0] == pytest.approx(150_000 / 360)
+    assert featured[EMI].iloc[0] == pytest.approx(40_000 / 360)
 
 
 def test_add_engineered_features_does_not_modify_input(applicant_frame: pd.DataFrame) -> None:

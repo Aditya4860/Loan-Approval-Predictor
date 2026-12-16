@@ -13,13 +13,14 @@ from loan_predictor.estimators import (
     NO_HANDLING,
     build_model_pipeline,
 )
+from loan_predictor.explain import build_explainer
 from loan_predictor.metrics import bayes_threshold
 from loan_predictor.train import build_bundle, calibrated_model
 
 GOOD_APPLICANT = {
     "ApplicantIncome": 8000.0,
     "CoapplicantIncome": 2000.0,
-    "LoanAmount": 150.0,
+    "LoanAmount": 40.0,
     "Loan_Amount_Term": 360,
     "Credit_History": 1.0,
     "Employment_Status": "Salaried",
@@ -65,7 +66,7 @@ def small_bundle(model_name: str, params: dict) -> dict:
     model = calibrated_model(pipeline, "sigmoid").fit(features, target)
     winner = {"model": model_name, "imbalance_strategy": NO_HANDLING, "params": params}
     bundle = build_bundle(model, winner, "sigmoid", bayes_threshold(), features)
-    return bundle
+    return {**bundle, "explainer": build_explainer(bundle)}
 
 
 @pytest.fixture(scope="session")

@@ -85,6 +85,13 @@ def load_training_frame(raw_path: Path = config.RAW_DATA_PATH) -> pd.DataFrame:
     return drop_duplicate_rows(raw.iloc[indices["train"]])
 
 
+def sample_applicants(rows: int = config.SAMPLE_APPLICANT_ROWS) -> pd.DataFrame:
+    """Example applicants for demos and batch scoring, drawn from the training split only."""
+    training = load_training_frame()
+    sample = training.sample(rows, random_state=config.RANDOM_SEED)
+    return sample[config.FEATURE_COLUMNS].reset_index(drop=True)
+
+
 def load_test_frame(raw_path: Path = config.RAW_DATA_PATH) -> pd.DataFrame:
     """Return the held-out test rows; only final evaluation should call this."""
     raw = load_raw_data(raw_path)

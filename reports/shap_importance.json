@@ -1,0 +1,16 @@
+{
+  "Credit history": 1.27530211864115,
+  "Debt-to-income ratio": 0.5470720327647284,
+  "Loan-to-income ratio": 0.24744213892133785,
+  "Property area": 0.1979255691424598,
+  "Education": 0.17108959393346077,
+  "Employment status": 0.10828279364287713,
+  "Number of dependents": 0.0937133172770272,
+  "Loan term": 0.07560108371473362,
+  "Monthly instalment (EMI)": 0.062426291833035275,
+  "Loan amount": 0.05289501523620097,
+  "Total household income": 0.03137757160083617,
+  "Marital status": 0.025211932094154253,
+  "Applicant income": 0.024459071205083595,
+  "Co-applicant income": 0.008881261114256906
+}

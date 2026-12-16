@@ -1,0 +1,13 @@
+ApplicantIncome,CoapplicantIncome,LoanAmount,Loan_Amount_Term,Credit_History,Employment_Status,Marital_Status,Dependents,Education,Property_Area
+1358.0,0.0,72.0,360,1.0,Salaried,No,0,Graduate,Semiurban
+7215.0,0.0,26.0,180,1.0,Salaried,No,2,Graduate,Semiurban
+7870.0,8345.0,165.0,360,0.0,Salaried,Yes,0,Graduate,Rural
+2035.0,490.0,76.0,360,1.0,Salaried,No,3+,Graduate,Urban
+5248.0,0.0,10.0,360,1.0,Salaried,Yes,0,Graduate,Rural
+25333.0,0.0,100.0,240,1.0,Salaried,No,1,Graduate,Rural
+14072.0,0.0,38.0,180,1.0,Self_Employed,Yes,0,Graduate,Semiurban
+15600.0,0.0,10.0,480,1.0,Salaried,Yes,0,Graduate,Semiurban
+1358.0,0.0,10.0,300,1.0,Salaried,No,1,Graduate,Semiurban
+2541.0,0.0,10.0,360,1.0,Salaried,No,0,Graduate,Rural
+2028.0,8667.0,10.0,360,0.0,Salaried,Yes,3+,Graduate,Semiurban
+19073.0,0.0,10.0,360,1.0,Salaried,No,2,Graduate,Semiurban
