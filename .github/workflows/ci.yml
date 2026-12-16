@@ -29,6 +29,8 @@ jobs:
           cache-dependency-path: pyproject.toml
       - name: Install
         run: make install
+      - name: Annotate failing tests on the commit
+        run: .venv/bin/python -m pip install pytest-github-actions-annotate-failures
       - name: Lint and format check
         run: make lint
       - name: Test with coverage
