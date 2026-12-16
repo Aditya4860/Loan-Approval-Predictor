@@ -64,6 +64,7 @@ addopts = "-ra"
 filterwarnings = [
     "ignore::DeprecationWarning:mlflow.*",
     "ignore:X does not have valid feature names:UserWarning",
+    "ignore:Using `httpx` with `starlette.testclient` is deprecated",
 ]
 
 [tool.coverage.run]

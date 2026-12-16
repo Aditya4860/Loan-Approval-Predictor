@@ -1,0 +1,1001 @@
+row_position,Marital_Status,Dependents,Education,Property_Area,Employment_Status,is_high_risk,risk_probability,rejected
+2,No,0,Graduate,Urban,Salaried,0,0.007936507936507936,0
+3,Yes,0,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+5,Yes,0,Graduate,Urban,Self_Employed,1,0.2733812949640288,1
+9,Yes,0,Not Graduate,Rural,Salaried,0,0.01195219123505976,0
+10,Yes,0,Graduate,Semiurban,Self_Employed,1,0.6086956521739129,1
+14,Yes,0,Not Graduate,Rural,Salaried,0,0.01912568306010929,0
+15,Yes,0,Graduate,Semiurban,Salaried,0,0.6086956521739129,1
+16,Yes,3+,Not Graduate,Semiurban,Salaried,0,0.01195219123505976,0
+22,Yes,3+,Not Graduate,Rural,Salaried,0,0.00966183574879227,0
+32,Yes,0,Not Graduate,Semiurban,Salaried,0,0.007936507936507936,0
+36,No,0,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+48,Yes,2,Not Graduate,Urban,Salaried,0,0.01912568306010929,0
+50,Yes,3+,Graduate,Semiurban,Salaried,0,0.0,0
+58,No,2,Not Graduate,Rural,Salaried,1,0.053691275167785234,0
+60,Yes,0,Not Graduate,Urban,Self_Employed,0,0.03937007874015748,0
+64,Yes,2,Graduate,Rural,Self_Employed,0,0.01912568306010929,0
+65,Yes,0,Not Graduate,Urban,Salaried,1,0.9615384615384616,1
+68,Yes,0,Graduate,Rural,Salaried,0,0.008547008547008548,0
+69,Yes,0,Graduate,Semiurban,Salaried,0,0.2733812949640288,1
+75,Yes,0,Not Graduate,Rural,Salaried,0,0.01912568306010929,0
+78,Yes,2,Graduate,Semiurban,Self_Employed,0,0.008547008547008548,0
+82,Yes,2,Graduate,Semiurban,Self_Employed,0,0.008547008547008548,0
+91,Yes,0,Graduate,Rural,Salaried,0,0.053691275167785234,0
+95,No,2,Graduate,Urban,Salaried,0,0.3181818181818182,1
+100,Yes,1,Graduate,Urban,Salaried,0,0.01195219123505976,0
+105,Yes,2,Not Graduate,Rural,Salaried,1,0.7823529411764706,1
+107,No,0,Graduate,Rural,Salaried,1,0.7823529411764706,1
+117,Yes,0,Graduate,Rural,Salaried,0,0.01195219123505976,0
+120,Yes,0,Not Graduate,Rural,Salaried,0,0.01912568306010929,0
+126,Yes,0,Graduate,Urban,Salaried,0,0.01912568306010929,0
+133,Yes,0,Graduate,Urban,Salaried,1,0.851063829787234,1
+135,Yes,2,Graduate,Urban,Salaried,0,0.03937007874015748,0
+141,No,0,Graduate,Urban,Salaried,0,0.007936507936507936,0
+147,No,0,Not Graduate,Urban,Self_Employed,0,0.03937007874015748,0
+148,No,0,Graduate,Urban,Salaried,0,0.6190476190476191,1
+157,Yes,0,Graduate,Urban,Salaried,0,0.12048192771084337,0
+158,No,0,Graduate,Semiurban,Self_Employed,1,0.96875,1
+159,Yes,0,Not Graduate,Urban,Salaried,0,0.01912568306010929,0
+160,Yes,0,Graduate,Rural,Self_Employed,0,0.12048192771084337,0
+163,Yes,2,Not Graduate,Semiurban,Salaried,0,0.008547008547008548,0
+164,No,2,Graduate,Rural,Salaried,0,0.00966183574879227,0
+165,No,0,Graduate,Semiurban,Salaried,0,0.08333333333333333,0
+170,No,0,Graduate,Rural,Salaried,1,0.967741935483871,1
+171,Yes,1,Not Graduate,Rural,Salaried,1,0.5333333333333332,1
+172,Yes,0,Not Graduate,Semiurban,Salaried,0,0.6086956521739129,1
+175,No,1,Graduate,Semiurban,Self_Employed,0,0.03937007874015748,0
+185,Yes,1,Not Graduate,Semiurban,Self_Employed,0,0.01912568306010929,0
+186,No,2,Graduate,Urban,Salaried,0,0.007936507936507936,0
+187,Yes,3+,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+188,No,0,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+192,Yes,2,Graduate,Urban,Salaried,1,0.3181818181818182,1
+195,Yes,0,Not Graduate,Semiurban,Salaried,0,0.007936507936507936,0
+203,No,0,Graduate,Semiurban,Self_Employed,0,0.01195219123505976,0
+210,Yes,0,Graduate,Urban,Salaried,0,0.008547008547008548,0
+214,Yes,0,Graduate,Urban,Salaried,0,0.32,1
+218,No,0,Not Graduate,Semiurban,Salaried,1,0.35714285714285715,1
+219,Yes,0,Not Graduate,Semiurban,Salaried,0,0.007936507936507936,0
+230,Yes,1,Not Graduate,Rural,Salaried,0,0.01912568306010929,0
+231,Yes,0,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+235,No,3+,Graduate,Urban,Salaried,0,0.01195219123505976,0
+244,Yes,1,Graduate,Semiurban,Salaried,0,0.2222222222222222,1
+248,Yes,0,Graduate,Urban,Salaried,0,0.12048192771084337,0
+252,Yes,1,Graduate,Urban,Salaried,0,0.008547008547008548,0
+263,Yes,0,Graduate,Semiurban,Self_Employed,1,0.967741935483871,1
+270,Yes,1,Not Graduate,Rural,Salaried,0,0.01912568306010929,0
+280,Yes,0,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+281,Yes,2,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+285,Yes,0,Graduate,Semiurban,Salaried,0,0.2733812949640288,1
+289,Yes,2,Graduate,Rural,Salaried,0,0.053691275167785234,0
+292,Yes,2,Graduate,Semiurban,Salaried,0,0.01195219123505976,0
+293,No,1,Graduate,Urban,Salaried,0,0.3181818181818182,1
+300,No,1,Not Graduate,Semiurban,Salaried,1,0.38666666666666666,1
+301,Yes,0,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+303,No,2,Graduate,Semiurban,Salaried,0,0.008547008547008548,0
+308,Yes,3+,Not Graduate,Urban,Salaried,0,0.12048192771084337,0
+309,Yes,0,Graduate,Urban,Salaried,0,0.3181818181818182,1
+319,Yes,0,Graduate,Rural,Salaried,0,0.32,1
+326,Yes,0,Not Graduate,Semiurban,Salaried,1,0.38666666666666666,1
+329,Yes,0,Not Graduate,Semiurban,Salaried,0,0.00966183574879227,0
+335,No,1,Graduate,Urban,Self_Employed,0,0.12048192771084337,0
+346,Yes,1,Graduate,Urban,Self_Employed,1,0.12048192771084337,0
+351,No,0,Graduate,Semiurban,Salaried,0,0.007936507936507936,0
+352,Yes,2,Not Graduate,Urban,Self_Employed,0,0.03937007874015748,0
+362,No,0,Graduate,Semiurban,Salaried,0,0.03937007874015748,0
+380,Yes,0,Graduate,Rural,Salaried,1,0.32,1
+383,Yes,0,Not Graduate,Rural,Salaried,0,0.17391304347826086,0
+385,Yes,1,Graduate,Urban,Salaried,0,0.007936507936507936,0
+391,Yes,0,Graduate,Rural,Salaried,0,0.03937007874015748,0
+393,Yes,1,Graduate,Rural,Salaried,0,0.053691275167785234,0
+394,Yes,1,Graduate,Semiurban,Self_Employed,0,0.01195219123505976,0
+400,No,0,Graduate,Urban,Salaried,0,0.32,1
+401,Yes,2,Graduate,Semiurban,Salaried,0,0.01912568306010929,0
+403,No,1,Graduate,Semiurban,Salaried,0,0.007936507936507936,0
+409,Yes,3+,Graduate,Urban,Salaried,0,0.03937007874015748,0
+410,No,0,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+414,Yes,1,Graduate,Urban,Salaried,0,0.007936507936507936,0
+416,No,1,Graduate,Urban,Salaried,0,0.007936507936507936,0
+419,Yes,0,Not Graduate,Semiurban,Salaried,0,0.007936507936507936,0
+423,Yes,0,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+433,Yes,0,Not Graduate,Urban,Salaried,0,0.01912568306010929,0
+441,Yes,0,Graduate,Urban,Salaried,0,0.007936507936507936,0
+443,No,1,Graduate,Rural,Salaried,0,0.01912568306010929,0
+444,Yes,0,Not Graduate,Semiurban,Salaried,0,0.01912568306010929,0
+446,No,0,Graduate,Semiurban,Salaried,1,0.6086956521739129,1
+456,No,0,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+468,No,3+,Graduate,Urban,Salaried,0,0.12048192771084337,0
+472,Yes,1,Graduate,Urban,Salaried,1,0.3181818181818182,1
+475,Yes,1,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+477,No,1,Graduate,Semiurban,Salaried,0,0.01912568306010929,0
+482,No,0,Not Graduate,Semiurban,Salaried,0,0.01912568306010929,0
+485,No,0,Not Graduate,Urban,Self_Employed,0,0.2222222222222222,1
+487,No,0,Graduate,Urban,Salaried,0,0.008547008547008548,0
+488,Yes,0,Not Graduate,Semiurban,Self_Employed,0,0.5333333333333332,1
+491,No,1,Graduate,Urban,Salaried,1,0.6086956521739129,1
+493,Yes,2,Graduate,Urban,Salaried,0,0.01912568306010929,0
+507,Yes,0,Graduate,Semiurban,Self_Employed,0,0.32,1
+509,Yes,1,Not Graduate,Urban,Self_Employed,0,0.9615384615384616,1
+519,Yes,0,Not Graduate,Urban,Salaried,0,0.01912568306010929,0
+522,Yes,1,Graduate,Urban,Salaried,0,0.32,1
+523,Yes,2,Graduate,Semiurban,Salaried,1,0.2733812949640288,1
+536,Yes,0,Graduate,Urban,Salaried,1,0.96875,1
+537,Yes,0,Graduate,Rural,Salaried,0,0.008547008547008548,0
+543,No,0,Graduate,Urban,Salaried,1,0.9615384615384616,1
+548,No,0,Graduate,Semiurban,Self_Employed,1,0.6190476190476191,1
+551,Yes,0,Graduate,Urban,Salaried,0,0.008547008547008548,0
+554,Yes,1,Graduate,Semiurban,Self_Employed,0,0.053691275167785234,0
+568,Yes,1,Not Graduate,Semiurban,Salaried,0,0.01912568306010929,0
+571,Yes,1,Graduate,Rural,Salaried,0,0.01912568306010929,0
+576,Yes,0,Graduate,Urban,Self_Employed,0,0.01912568306010929,0
+578,No,0,Graduate,Semiurban,Self_Employed,0,0.01195219123505976,0
+579,Yes,1,Not Graduate,Semiurban,Salaried,0,0.01912568306010929,0
+582,No,0,Graduate,Urban,Salaried,1,0.7823529411764706,1
+585,Yes,1,Graduate,Semiurban,Salaried,0,0.6086956521739129,1
+592,Yes,2,Graduate,Semiurban,Salaried,0,0.03937007874015748,0
+596,No,0,Not Graduate,Urban,Salaried,1,0.5333333333333332,1
+598,Yes,0,Graduate,Urban,Salaried,0,0.32,1
+602,Yes,0,Not Graduate,Urban,Salaried,1,1.0,1
+610,Yes,0,Not Graduate,Rural,Salaried,0,0.12048192771084337,0
+624,Yes,0,Not Graduate,Rural,Salaried,0,0.01912568306010929,0
+628,Yes,2,Not Graduate,Semiurban,Salaried,0,0.053691275167785234,0
+634,No,0,Not Graduate,Urban,Salaried,0,0.01912568306010929,0
+650,Yes,2,Graduate,Rural,Salaried,0,0.006666666666666667,0
+655,Yes,0,Graduate,Urban,Salaried,0,0.03937007874015748,0
+665,Yes,1,Graduate,Semiurban,Salaried,0,0.01912568306010929,0
+674,Yes,0,Graduate,Urban,Salaried,1,0.7823529411764706,1
+682,Yes,0,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+691,Yes,0,Not Graduate,Semiurban,Self_Employed,0,0.01912568306010929,0
+701,Yes,0,Graduate,Rural,Salaried,0,0.7823529411764706,1
+712,Yes,0,Graduate,Urban,Salaried,1,0.32,1
+716,No,0,Not Graduate,Rural,Salaried,0,0.01195219123505976,0
+718,Yes,1,Graduate,Semiurban,Salaried,1,0.9615384615384616,1
+725,Yes,3+,Graduate,Semiurban,Salaried,0,0.2733812949640288,1
+733,No,0,Graduate,Urban,Self_Employed,1,0.3181818181818182,1
+735,Yes,0,Not Graduate,Semiurban,Self_Employed,0,0.01912568306010929,0
+738,Yes,3+,Graduate,Semiurban,Salaried,0,0.2222222222222222,1
+744,Yes,0,Not Graduate,Urban,Salaried,0,0.01912568306010929,0
+750,Yes,0,Not Graduate,Urban,Salaried,0,0.01912568306010929,0
+752,No,1,Graduate,Rural,Self_Employed,0,0.01912568306010929,0
+766,No,0,Graduate,Urban,Salaried,0,0.32,1
+770,No,0,Not Graduate,Urban,Salaried,1,0.32,1
+787,Yes,0,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+796,No,0,Not Graduate,Rural,Salaried,0,0.38666666666666666,1
+804,Yes,0,Not Graduate,Urban,Salaried,0,0.01912568306010929,0
+806,Yes,1,Graduate,Urban,Self_Employed,0,0.01912568306010929,0
+834,Yes,1,Graduate,Urban,Salaried,0,0.007936507936507936,0
+835,No,2,Graduate,Semiurban,Salaried,0,0.6086956521739129,1
+839,No,3+,Graduate,Semiurban,Salaried,0,0.0,0
+843,Yes,0,Graduate,Urban,Salaried,0,0.12048192771084337,0
+848,Yes,3+,Graduate,Urban,Self_Employed,0,0.2733812949640288,1
+852,Yes,1,Graduate,Semiurban,Salaried,0,0.2733812949640288,1
+855,Yes,0,Not Graduate,Rural,Salaried,0,0.01912568306010929,0
+858,No,0,Graduate,Rural,Self_Employed,0,0.01912568306010929,0
+860,Yes,3+,Graduate,Rural,Salaried,0,0.01912568306010929,0
+861,No,0,Graduate,Urban,Salaried,0,0.3181818181818182,1
+863,No,2,Graduate,Semiurban,Salaried,0,0.007936507936507936,0
+872,Yes,0,Graduate,Rural,Salaried,0,0.12048192771084337,0
+873,Yes,0,Not Graduate,Rural,Self_Employed,0,0.01912568306010929,0
+874,Yes,0,Graduate,Urban,Salaried,0,0.007936507936507936,0
+877,Yes,0,Graduate,Semiurban,Salaried,0,0.03937007874015748,0
+882,No,2,Graduate,Urban,Salaried,0,0.7823529411764706,1
+889,Yes,1,Graduate,Semiurban,Salaried,0,0.008547008547008548,0
+892,Yes,0,Graduate,Urban,Salaried,0,0.007936507936507936,0
+900,No,1,Graduate,Semiurban,Salaried,0,0.00966183574879227,0
+902,Yes,1,Graduate,Semiurban,Self_Employed,0,0.01912568306010929,0
+904,No,0,Graduate,Rural,Salaried,1,0.6190476190476191,1
+908,Yes,0,Graduate,Semiurban,Salaried,0,0.006666666666666667,0
+910,Yes,2,Graduate,Rural,Salaried,1,0.96875,1
+915,Yes,2,Graduate,Rural,Self_Employed,1,0.07316865109771127,0
+917,No,0,Graduate,Semiurban,Salaried,1,0.6086956521739129,1
+920,Yes,1,Not Graduate,Rural,Salaried,0,0.01912568306010929,0
+921,Yes,0,Graduate,Urban,Self_Employed,0,0.01912568306010929,0
+925,No,1,Graduate,Rural,Salaried,0,0.01195219123505976,0
+931,Yes,1,Graduate,Urban,Salaried,0,0.008547008547008548,0
+934,Yes,0,Graduate,Rural,Salaried,0,0.01912568306010929,0
+937,No,0,Graduate,Urban,Salaried,0,0.007936507936507936,0
+941,Yes,2,Graduate,Urban,Self_Employed,0,0.01912568306010929,0
+945,Yes,1,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+951,Yes,1,Graduate,Rural,Salaried,1,0.6190476190476191,1
+963,Yes,0,Graduate,Urban,Salaried,0,0.007936507936507936,0
+964,Yes,0,Graduate,Urban,Salaried,1,0.7823529411764706,1
+972,Yes,0,Graduate,Rural,Salaried,0,0.2733812949640288,1
+977,No,3+,Graduate,Rural,Salaried,0,0.007936507936507936,0
+980,Yes,2,Not Graduate,Urban,Self_Employed,0,0.03937007874015748,0
+989,Yes,0,Graduate,Semiurban,Salaried,0,0.007936507936507936,0
+990,No,1,Not Graduate,Rural,Salaried,0,0.01912568306010929,0
+998,Yes,0,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+1000,Yes,0,Graduate,Urban,Salaried,0,0.007936507936507936,0
+1004,Yes,0,Graduate,Semiurban,Salaried,0,0.01912568306010929,0
+1006,Yes,1,Graduate,Rural,Salaried,0,0.008547008547008548,0
+1007,Yes,0,Graduate,Urban,Salaried,0,0.008547008547008548,0
+1011,No,2,Not Graduate,Semiurban,Self_Employed,0,0.01912568306010929,0
+1013,No,3+,Graduate,Urban,Salaried,0,0.12048192771084337,0
+1030,Yes,0,Graduate,Rural,Salaried,0,0.32,1
+1032,Yes,0,Not Graduate,Rural,Salaried,0,0.01195219123505976,0
+1033,Yes,1,Graduate,Urban,Salaried,0,0.008547008547008548,0
+1046,Yes,0,Graduate,Urban,Self_Employed,1,0.32,1
+1048,No,0,Graduate,Urban,Salaried,1,0.7823529411764706,1
+1055,Yes,3+,Graduate,Semiurban,Salaried,1,0.2733812949640288,1
+1065,No,0,Graduate,Rural,Salaried,0,0.25,1
+1069,No,0,Not Graduate,Semiurban,Salaried,0,0.38666666666666666,1
+1070,No,1,Graduate,Urban,Salaried,0,0.00966183574879227,0
+1079,No,0,Graduate,Rural,Self_Employed,0,0.01912568306010929,0
+1098,No,0,Graduate,Urban,Self_Employed,0,0.12048192771084337,0
+1101,Yes,1,Graduate,Urban,Salaried,0,0.008547008547008548,0
+1106,Yes,0,Graduate,Semiurban,Salaried,0,0.6086956521739129,1
+1111,Yes,1,Not Graduate,Semiurban,Salaried,0,0.01195219123505976,0
+1116,Yes,0,Graduate,Rural,Salaried,0,0.12048192771084337,0
+1117,Yes,0,Graduate,Semiurban,Salaried,0,0.32,1
+1119,Yes,1,Graduate,Rural,Salaried,0,0.25,1
+1133,Yes,2,Graduate,Urban,Salaried,0,0.008547008547008548,0
+1134,Yes,0,Not Graduate,Rural,Salaried,0,0.01195219123505976,0
+1135,Yes,0,Graduate,Rural,Self_Employed,0,0.01912568306010929,0
+1136,Yes,0,Graduate,Urban,Salaried,0,0.008547008547008548,0
+1138,Yes,0,Graduate,Rural,Salaried,0,0.00966183574879227,0
+1143,No,0,Graduate,Urban,Salaried,1,0.7823529411764706,1
+1144,No,3+,Graduate,Urban,Salaried,0,0.2222222222222222,1
+1147,Yes,3+,Not Graduate,Urban,Salaried,0,0.01912568306010929,0
+1151,Yes,0,Graduate,Urban,Salaried,1,0.32,1
+1152,Yes,0,Not Graduate,Semiurban,Salaried,0,0.03937007874015748,0
+1153,Yes,1,Graduate,Rural,Salaried,0,0.01195219123505976,0
+1156,Yes,3+,Graduate,Urban,Self_Employed,0,0.01912568306010929,0
+1159,Yes,0,Graduate,Urban,Salaried,0,0.01912568306010929,0
+1168,Yes,2,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+1171,No,2,Graduate,Semiurban,Salaried,0,0.2733812949640288,1
+1178,Yes,0,Graduate,Rural,Salaried,1,0.7823529411764706,1
+1182,Yes,0,Not Graduate,Rural,Salaried,1,0.12048192771084337,0
+1194,No,1,Graduate,Urban,Salaried,0,0.01195219123505976,0
+1197,No,0,Graduate,Urban,Salaried,0,0.007936507936507936,0
+1199,Yes,0,Graduate,Urban,Self_Employed,0,0.01912568306010929,0
+1202,No,0,Graduate,Urban,Salaried,0,0.007936507936507936,0
+1214,Yes,0,Graduate,Semiurban,Salaried,0,0.12048192771084337,0
+1224,No,0,Not Graduate,Rural,Salaried,1,0.7823529411764706,1
+1228,Yes,0,Graduate,Rural,Salaried,0,0.3181818181818182,1
+1238,Yes,1,Graduate,Semiurban,Salaried,1,0.3181818181818182,1
+1249,No,0,Graduate,Semiurban,Salaried,1,0.2631578947368421,1
+1259,No,1,Graduate,Rural,Salaried,0,0.007936507936507936,0
+1260,Yes,2,Graduate,Urban,Self_Employed,0,0.01195219123505976,0
+1263,Yes,1,Graduate,Rural,Salaried,0,0.007936507936507936,0
+1266,Yes,0,Graduate,Urban,Self_Employed,0,0.01912568306010929,0
+1282,No,0,Not Graduate,Urban,Salaried,0,0.01912568306010929,0
+1283,No,0,Not Graduate,Semiurban,Self_Employed,0,0.5333333333333332,1
+1285,Yes,0,Graduate,Urban,Salaried,0,0.053691275167785234,0
+1298,Yes,3+,Graduate,Semiurban,Self_Employed,0,0.007936507936507936,0
+1309,No,0,Graduate,Semiurban,Self_Employed,0,0.01195219123505976,0
+1310,Yes,0,Not Graduate,Semiurban,Self_Employed,0,0.01195219123505976,0
+1334,Yes,3+,Graduate,Rural,Self_Employed,0,0.00966183574879227,0
+1339,Yes,0,Graduate,Semiurban,Salaried,0,0.0,0
+1340,Yes,0,Graduate,Semiurban,Salaried,0,0.0,0
+1346,No,2,Graduate,Urban,Salaried,0,0.3181818181818182,1
+1348,No,0,Graduate,Urban,Self_Employed,0,0.01912568306010929,0
+1349,Yes,3+,Graduate,Semiurban,Salaried,0,0.006666666666666667,0
+1361,No,3+,Graduate,Urban,Self_Employed,0,0.7823529411764706,1
+1362,No,0,Graduate,Semiurban,Salaried,1,0.96875,1
+1367,No,0,Graduate,Semiurban,Salaried,0,0.01195219123505976,0
+1376,Yes,0,Not Graduate,Rural,Salaried,0,0.03937007874015748,0
+1397,No,0,Graduate,Urban,Salaried,0,0.008547008547008548,0
+1402,No,2,Graduate,Urban,Salaried,0,0.00966183574879227,0
+1407,No,0,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+1419,Yes,1,Graduate,Rural,Salaried,1,0.6086956521739129,1
+1423,Yes,0,Graduate,Urban,Salaried,0,0.03937007874015748,0
+1425,Yes,0,Graduate,Urban,Salaried,0,0.12048192771084337,0
+1432,No,0,Graduate,Semiurban,Salaried,0,0.6086956521739129,1
+1435,Yes,0,Graduate,Rural,Salaried,1,0.7823529411764706,1
+1436,Yes,0,Not Graduate,Semiurban,Salaried,0,0.00966183574879227,0
+1439,Yes,0,Not Graduate,Rural,Self_Employed,1,0.851063829787234,1
+1444,No,0,Graduate,Urban,Salaried,0,0.007936507936507936,0
+1445,No,2,Graduate,Urban,Salaried,0,0.01912568306010929,0
+1446,Yes,0,Not Graduate,Urban,Salaried,0,0.01912568306010929,0
+1447,Yes,0,Not Graduate,Urban,Self_Employed,1,0.9615384615384616,1
+1449,No,2,Graduate,Semiurban,Salaried,0,0.006666666666666667,0
+1473,Yes,0,Not Graduate,Rural,Salaried,0,0.01912568306010929,0
+1491,No,0,Graduate,Rural,Salaried,0,0.00966183574879227,0
+1497,Yes,0,Not Graduate,Urban,Salaried,1,0.03937007874015748,0
+1498,Yes,0,Not Graduate,Urban,Salaried,0,0.01912568306010929,0
+1500,Yes,1,Graduate,Semiurban,Salaried,0,0.2222222222222222,1
+1502,No,2,Graduate,Urban,Self_Employed,1,0.9728406631975375,1
+1503,Yes,0,Graduate,Urban,Self_Employed,0,0.01912568306010929,0
+1506,Yes,0,Not Graduate,Semiurban,Salaried,0,0.01195219123505976,0
+1509,Yes,1,Graduate,Semiurban,Salaried,0,0.03937007874015748,0
+1521,No,1,Graduate,Urban,Salaried,0,0.008547008547008548,0
+1537,No,1,Graduate,Urban,Salaried,0,0.008547008547008548,0
+1539,Yes,0,Not Graduate,Semiurban,Salaried,0,0.38666666666666666,1
+1550,Yes,0,Graduate,Urban,Salaried,0,0.00966183574879227,0
+1554,Yes,0,Graduate,Rural,Salaried,0,0.12048192771084337,0
+1560,Yes,2,Graduate,Semiurban,Salaried,0,0.2733812949640288,1
+1561,No,1,Graduate,Semiurban,Salaried,0,0.006666666666666667,0
+1565,Yes,0,Not Graduate,Semiurban,Salaried,0,0.007936507936507936,0
+1568,No,0,Graduate,Rural,Salaried,0,0.7823529411764706,1
+1570,No,0,Graduate,Semiurban,Self_Employed,0,0.3181818181818182,1
+1577,No,2,Graduate,Semiurban,Salaried,0,0.006666666666666667,0
+1580,No,2,Graduate,Semiurban,Salaried,1,0.967741935483871,1
+1581,No,2,Graduate,Urban,Salaried,0,0.007936507936507936,0
+1582,Yes,2,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+1584,No,2,Graduate,Rural,Salaried,0,0.053691275167785234,0
+1588,No,1,Graduate,Rural,Salaried,1,0.2733812949640288,1
+1589,Yes,1,Graduate,Rural,Salaried,0,0.007936507936507936,0
+1590,No,1,Graduate,Semiurban,Salaried,0,0.2733812949640288,1
+1598,No,0,Not Graduate,Semiurban,Salaried,0,0.01912568306010929,0
+1605,Yes,3+,Graduate,Semiurban,Salaried,0,0.006666666666666667,0
+1606,Yes,1,Graduate,Semiurban,Salaried,0,0.01912568306010929,0
+1610,Yes,0,Graduate,Rural,Self_Employed,1,0.5333333333333332,1
+1615,Yes,0,Graduate,Rural,Self_Employed,0,0.01912568306010929,0
+1616,Yes,0,Graduate,Semiurban,Salaried,0,0.2733812949640288,1
+1621,No,3+,Graduate,Semiurban,Salaried,0,0.01195219123505976,0
+1628,Yes,0,Graduate,Rural,Self_Employed,1,0.38666666666666666,1
+1655,Yes,1,Graduate,Semiurban,Salaried,0,0.007936507936507936,0
+1663,Yes,0,Not Graduate,Semiurban,Self_Employed,0,0.01195219123505976,0
+1667,No,1,Graduate,Urban,Salaried,0,0.01912568306010929,0
+1671,Yes,0,Graduate,Urban,Salaried,0,0.053691275167785234,0
+1672,Yes,1,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+1674,Yes,1,Graduate,Rural,Salaried,0,0.007936507936507936,0
+1680,Yes,2,Not Graduate,Semiurban,Salaried,0,0.008547008547008548,0
+1687,No,0,Graduate,Urban,Self_Employed,0,0.38666666666666666,1
+1697,Yes,0,Not Graduate,Urban,Self_Employed,0,0.03937007874015748,0
+1699,Yes,1,Not Graduate,Semiurban,Salaried,1,0.7823529411764706,1
+1705,No,0,Graduate,Semiurban,Salaried,0,0.2733812949640288,1
+1722,Yes,2,Graduate,Urban,Salaried,0,0.01912568306010929,0
+1725,Yes,1,Graduate,Urban,Salaried,0,0.007936507936507936,0
+1738,Yes,2,Graduate,Urban,Salaried,1,0.6086956521739129,1
+1745,No,0,Not Graduate,Semiurban,Salaried,0,0.01912568306010929,0
+1755,No,0,Graduate,Urban,Salaried,0,0.008547008547008548,0
+1757,Yes,2,Graduate,Semiurban,Self_Employed,0,0.01912568306010929,0
+1760,No,1,Graduate,Rural,Salaried,0,0.053691275167785234,0
+1761,Yes,0,Not Graduate,Semiurban,Self_Employed,0,0.01195219123505976,0
+1763,No,3+,Graduate,Urban,Salaried,0,0.3181818181818182,1
+1770,Yes,0,Graduate,Rural,Salaried,0,0.00966183574879227,0
+1783,Yes,0,Graduate,Urban,Salaried,0,0.007936507936507936,0
+1795,No,0,Graduate,Semiurban,Salaried,0,0.2733812949640288,1
+1797,Yes,1,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+1806,Yes,0,Graduate,Urban,Salaried,0,0.01912568306010929,0
+1815,Yes,1,Graduate,Urban,Salaried,0,0.32,1
+1823,Yes,3+,Graduate,Rural,Salaried,1,0.053691275167785234,0
+1829,Yes,2,Graduate,Rural,Salaried,0,0.007936507936507936,0
+1830,Yes,0,Graduate,Rural,Salaried,0,0.01195219123505976,0
+1832,Yes,0,Graduate,Urban,Salaried,0,0.00966183574879227,0
+1833,No,1,Graduate,Semiurban,Salaried,0,0.007936507936507936,0
+1836,Yes,3+,Graduate,Semiurban,Salaried,0,0.03937007874015748,0
+1855,Yes,0,Graduate,Semiurban,Salaried,0,0.053691275167785234,0
+1868,Yes,0,Not Graduate,Semiurban,Salaried,0,0.32,1
+1874,Yes,0,Not Graduate,Semiurban,Self_Employed,0,0.01912568306010929,0
+1875,No,0,Graduate,Rural,Salaried,1,0.7823529411764706,1
+1885,Yes,3+,Graduate,Rural,Self_Employed,0,0.01912568306010929,0
+1886,Yes,0,Not Graduate,Semiurban,Salaried,0,0.00966183574879227,0
+1888,No,0,Graduate,Semiurban,Self_Employed,0,0.01195219123505976,0
+1891,No,3+,Graduate,Rural,Salaried,1,0.96875,1
+1912,No,0,Graduate,Rural,Salaried,0,0.7823529411764706,1
+1915,Yes,1,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+1919,No,1,Graduate,Semiurban,Self_Employed,0,0.01912568306010929,0
+1923,Yes,1,Graduate,Rural,Self_Employed,0,0.01912568306010929,0
+1924,Yes,1,Graduate,Semiurban,Salaried,0,0.03937007874015748,0
+1926,No,3+,Graduate,Semiurban,Salaried,0,0.2733812949640288,1
+1928,No,0,Not Graduate,Urban,Self_Employed,0,0.03937007874015748,0
+1949,Yes,0,Graduate,Semiurban,Salaried,0,0.006666666666666667,0
+1950,Yes,0,Not Graduate,Urban,Salaried,1,0.9615384615384616,1
+1953,Yes,0,Graduate,Semiurban,Salaried,0,0.002937188198734245,0
+1957,Yes,0,Graduate,Semiurban,Self_Employed,0,0.6086956521739129,1
+1961,Yes,2,Graduate,Urban,Self_Employed,0,0.01912568306010929,0
+1963,Yes,1,Not Graduate,Urban,Salaried,0,0.01912568306010929,0
+1964,Yes,0,Graduate,Urban,Salaried,0,0.007936507936507936,0
+1969,Yes,1,Not Graduate,Urban,Salaried,0,0.01912568306010929,0
+1973,Yes,0,Not Graduate,Rural,Salaried,0,0.01912568306010929,0
+1979,Yes,0,Not Graduate,Semiurban,Salaried,0,0.00966183574879227,0
+1981,Yes,0,Not Graduate,Rural,Self_Employed,0,0.6086956521739129,1
+1987,No,0,Graduate,Urban,Salaried,1,0.7823529411764706,1
+1996,Yes,0,Graduate,Semiurban,Salaried,0,0.007936507936507936,0
+2002,Yes,2,Graduate,Semiurban,Salaried,0,0.2631578947368421,1
+2006,No,2,Graduate,Rural,Salaried,0,0.053691275167785234,0
+2007,Yes,1,Graduate,Urban,Salaried,0,0.008547008547008548,0
+2012,Yes,0,Graduate,Semiurban,Salaried,0,0.2733812949640288,1
+2015,No,2,Graduate,Semiurban,Self_Employed,1,0.32,1
+2023,Yes,0,Graduate,Urban,Salaried,0,0.00966183574879227,0
+2035,No,0,Graduate,Rural,Salaried,0,0.008547008547008548,0
+2043,Yes,0,Graduate,Semiurban,Salaried,0,0.0,0
+2044,No,0,Not Graduate,Semiurban,Salaried,1,1.0,1
+2045,Yes,1,Graduate,Urban,Salaried,0,0.7823529411764706,1
+2047,Yes,1,Graduate,Urban,Self_Employed,1,0.7823529411764706,1
+2058,Yes,3+,Graduate,Urban,Self_Employed,0,0.01195219123505976,0
+2080,Yes,1,Graduate,Urban,Self_Employed,0,0.01912568306010929,0
+2091,Yes,2,Graduate,Semiurban,Salaried,0,0.0,0
+2115,Yes,0,Graduate,Urban,Salaried,0,0.008547008547008548,0
+2118,No,1,Graduate,Rural,Salaried,1,0.96875,1
+2123,Yes,1,Not Graduate,Urban,Salaried,0,0.2222222222222222,1
+2125,Yes,1,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+2127,Yes,1,Graduate,Rural,Salaried,0,0.007936507936507936,0
+2129,No,1,Not Graduate,Semiurban,Self_Employed,0,0.03937007874015748,0
+2130,Yes,3+,Not Graduate,Semiurban,Salaried,0,0.007936507936507936,0
+2141,No,2,Graduate,Semiurban,Self_Employed,0,0.008547008547008548,0
+2142,Yes,0,Not Graduate,Urban,Salaried,0,0.01912568306010929,0
+2148,Yes,0,Graduate,Semiurban,Salaried,1,0.3181818181818182,1
+2149,Yes,0,Graduate,Urban,Salaried,0,0.01912568306010929,0
+2154,Yes,2,Graduate,Rural,Self_Employed,0,0.01912568306010929,0
+2158,No,2,Graduate,Urban,Salaried,0,0.008547008547008548,0
+2164,Yes,1,Graduate,Rural,Salaried,0,0.007936507936507936,0
+2166,No,0,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+2173,Yes,0,Not Graduate,Rural,Salaried,1,0.851063829787234,1
+2175,No,0,Graduate,Rural,Salaried,0,0.00966183574879227,0
+2178,Yes,1,Graduate,Semiurban,Salaried,0,0.01195219123505976,0
+2183,Yes,3+,Graduate,Rural,Salaried,0,0.008547008547008548,0
+2187,Yes,0,Graduate,Rural,Salaried,1,0.32,1
+2191,No,0,Graduate,Urban,Salaried,0,0.01195219123505976,0
+2198,No,0,Graduate,Rural,Salaried,0,0.007936507936507936,0
+2205,No,0,Graduate,Semiurban,Salaried,0,0.2733812949640288,1
+2210,No,0,Graduate,Rural,Salaried,0,0.008547008547008548,0
+2218,Yes,2,Graduate,Urban,Salaried,0,0.03937007874015748,0
+2230,No,1,Graduate,Rural,Salaried,0,0.007936507936507936,0
+2234,Yes,1,Not Graduate,Rural,Salaried,1,0.32,1
+2237,No,0,Graduate,Semiurban,Self_Employed,0,0.32,1
+2239,Yes,3+,Graduate,Semiurban,Salaried,1,0.6086956521739129,1
+2243,Yes,3+,Graduate,Semiurban,Self_Employed,0,0.01912568306010929,0
+2244,Yes,3+,Graduate,Rural,Salaried,0,0.01195219123505976,0
+2246,Yes,0,Not Graduate,Semiurban,Salaried,0,0.38666666666666666,1
+2247,No,0,Graduate,Semiurban,Salaried,0,0.01912568306010929,0
+2252,No,0,Not Graduate,Semiurban,Salaried,0,0.3181818181818182,1
+2254,Yes,2,Not Graduate,Semiurban,Salaried,0,0.01195219123505976,0
+2256,Yes,0,Graduate,Urban,Salaried,1,0.7823529411764706,1
+2258,No,0,Not Graduate,Rural,Self_Employed,0,0.5333333333333332,1
+2260,Yes,0,Graduate,Rural,Salaried,0,0.3181818181818182,1
+2269,Yes,0,Graduate,Urban,Self_Employed,1,0.6086956521739129,1
+2271,Yes,0,Graduate,Semiurban,Salaried,0,0.0,0
+2274,No,0,Graduate,Urban,Salaried,1,0.3181818181818182,1
+2284,No,0,Not Graduate,Semiurban,Salaried,0,0.007936507936507936,0
+2286,Yes,0,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+2293,Yes,1,Not Graduate,Rural,Self_Employed,1,0.851063829787234,1
+2299,Yes,1,Graduate,Semiurban,Self_Employed,0,0.7823529411764706,1
+2300,Yes,2,Graduate,Urban,Salaried,0,0.007936507936507936,0
+2307,Yes,0,Graduate,Semiurban,Salaried,0,0.006666666666666667,0
+2308,No,1,Graduate,Semiurban,Salaried,1,0.96875,1
+2310,No,3+,Not Graduate,Rural,Self_Employed,0,0.6086956521739129,1
+2313,No,2,Graduate,Urban,Salaried,0,0.01912568306010929,0
+2315,Yes,1,Not Graduate,Semiurban,Salaried,0,0.01195219123505976,0
+2316,Yes,0,Not Graduate,Semiurban,Self_Employed,0,0.01912568306010929,0
+2319,Yes,0,Graduate,Semiurban,Salaried,0,0.006666666666666667,0
+2323,Yes,0,Graduate,Urban,Salaried,0,0.007936507936507936,0
+2333,Yes,0,Not Graduate,Rural,Salaried,1,0.851063829787234,1
+2335,Yes,0,Graduate,Semiurban,Salaried,0,0.03937007874015748,0
+2339,Yes,0,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+2341,Yes,0,Graduate,Semiurban,Salaried,0,0.0,0
+2346,Yes,0,Not Graduate,Semiurban,Self_Employed,0,0.01912568306010929,0
+2349,No,2,Not Graduate,Urban,Salaried,0,0.2222222222222222,1
+2350,Yes,3+,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+2364,No,0,Not Graduate,Semiurban,Salaried,0,0.01195219123505976,0
+2382,Yes,0,Graduate,Semiurban,Salaried,0,0.6086956521739129,1
+2383,Yes,0,Graduate,Semiurban,Self_Employed,1,0.01195219123505976,0
+2384,Yes,1,Not Graduate,Semiurban,Salaried,0,0.01912568306010929,0
+2392,Yes,0,Not Graduate,Urban,Salaried,0,0.01912568306010929,0
+2393,Yes,0,Not Graduate,Urban,Salaried,0,0.01912568306010929,0
+2399,No,1,Graduate,Rural,Self_Employed,1,1.0,1
+2400,Yes,3+,Graduate,Urban,Salaried,0,0.01912568306010929,0
+2410,Yes,0,Not Graduate,Urban,Salaried,0,0.01912568306010929,0
+2412,No,0,Graduate,Urban,Salaried,0,0.007936507936507936,0
+2416,Yes,0,Graduate,Semiurban,Salaried,0,0.006666666666666667,0
+2419,Yes,1,Graduate,Urban,Salaried,0,0.32,1
+2420,Yes,0,Graduate,Urban,Salaried,0,0.007936507936507936,0
+2423,No,1,Graduate,Rural,Salaried,0,0.053691275167785234,0
+2428,Yes,0,Graduate,Urban,Salaried,0,0.008547008547008548,0
+2429,Yes,0,Graduate,Urban,Salaried,0,0.008547008547008548,0
+2444,Yes,0,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+2449,No,0,Not Graduate,Semiurban,Salaried,0,0.007936507936507936,0
+2456,No,0,Graduate,Semiurban,Salaried,0,0.2733812949640288,1
+2457,Yes,1,Not Graduate,Urban,Self_Employed,0,0.03937007874015748,0
+2459,Yes,1,Graduate,Rural,Self_Employed,0,0.01912568306010929,0
+2462,No,0,Graduate,Rural,Salaried,0,0.08333333333333333,0
+2463,Yes,0,Graduate,Rural,Salaried,0,0.008547008547008548,0
+2464,Yes,2,Graduate,Urban,Self_Employed,0,0.17391304347826086,0
+2465,Yes,3+,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+2472,No,0,Not Graduate,Rural,Self_Employed,0,0.5333333333333332,1
+2474,Yes,1,Graduate,Rural,Salaried,0,0.007936507936507936,0
+2475,No,0,Not Graduate,Urban,Salaried,0,0.01912568306010929,0
+2477,Yes,3+,Graduate,Semiurban,Self_Employed,0,0.01195219123505976,0
+2479,No,1,Graduate,Rural,Salaried,0,0.2733812949640288,1
+2483,Yes,2,Graduate,Semiurban,Salaried,0,0.6086956521739129,1
+2485,Yes,1,Graduate,Urban,Salaried,0,0.01912568306010929,0
+2487,Yes,0,Graduate,Urban,Salaried,0,0.01912568306010929,0
+2491,Yes,0,Graduate,Urban,Salaried,0,0.00966183574879227,0
+2497,No,0,Not Graduate,Semiurban,Self_Employed,1,0.6086956521739129,1
+2499,No,1,Graduate,Urban,Salaried,0,0.03937007874015748,0
+2504,No,1,Not Graduate,Semiurban,Salaried,0,0.01195219123505976,0
+2506,Yes,0,Not Graduate,Rural,Salaried,0,0.01912568306010929,0
+2507,Yes,2,Graduate,Rural,Salaried,0,0.01912568306010929,0
+2512,No,2,Not Graduate,Rural,Self_Employed,0,0.01912568306010929,0
+2516,No,0,Not Graduate,Semiurban,Self_Employed,0,0.01195219123505976,0
+2522,No,0,Graduate,Rural,Self_Employed,1,0.851063829787234,1
+2525,No,0,Graduate,Rural,Salaried,0,0.00966183574879227,0
+2530,Yes,2,Not Graduate,Rural,Salaried,0,0.008547008547008548,0
+2543,No,2,Not Graduate,Urban,Salaried,0,0.01912568306010929,0
+2545,Yes,0,Graduate,Urban,Salaried,0,0.00966183574879227,0
+2546,Yes,2,Not Graduate,Urban,Salaried,0,0.01912568306010929,0
+2555,No,1,Not Graduate,Urban,Salaried,0,0.01912568306010929,0
+2561,Yes,1,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+2563,No,2,Graduate,Semiurban,Salaried,0,0.2631578947368421,1
+2577,No,0,Graduate,Semiurban,Self_Employed,0,0.7823529411764706,1
+2579,Yes,0,Not Graduate,Semiurban,Self_Employed,0,0.053691275167785234,0
+2580,Yes,0,Graduate,Urban,Salaried,0,0.008547008547008548,0
+2587,Yes,0,Graduate,Semiurban,Salaried,0,0.6086956521739129,1
+2597,Yes,2,Not Graduate,Urban,Salaried,0,0.03937007874015748,0
+2603,No,0,Graduate,Semiurban,Salaried,0,0.007936507936507936,0
+2605,No,1,Graduate,Semiurban,Self_Employed,0,0.35714285714285715,1
+2608,Yes,1,Graduate,Semiurban,Self_Employed,0,0.01195219123505976,0
+2622,No,0,Graduate,Urban,Self_Employed,0,0.08333333333333333,0
+2638,No,0,Graduate,Semiurban,Self_Employed,0,0.01195219123505976,0
+2639,Yes,1,Graduate,Semiurban,Salaried,0,0.007936507936507936,0
+2641,Yes,0,Graduate,Urban,Salaried,0,0.007936507936507936,0
+2643,Yes,0,Not Graduate,Urban,Salaried,0,0.03937007874015748,0
+2649,Yes,2,Graduate,Urban,Salaried,0,0.007936507936507936,0
+2654,No,0,Not Graduate,Semiurban,Salaried,0,0.01912568306010929,0
+2655,Yes,0,Graduate,Rural,Self_Employed,0,0.01912568306010929,0
+2661,No,3+,Graduate,Rural,Salaried,0,0.007936507936507936,0
+2666,No,2,Not Graduate,Rural,Salaried,1,0.7823529411764706,1
+2667,No,0,Graduate,Urban,Salaried,1,0.008547008547008548,0
+2676,Yes,1,Graduate,Rural,Salaried,0,0.008547008547008548,0
+2677,No,0,Not Graduate,Semiurban,Salaried,0,0.00966183574879227,0
+2682,Yes,1,Graduate,Urban,Salaried,0,0.01912568306010929,0
+2687,No,1,Graduate,Urban,Salaried,1,0.96875,1
+2690,Yes,0,Graduate,Urban,Salaried,1,0.38666666666666666,1
+2692,Yes,1,Graduate,Rural,Salaried,1,0.007936507936507936,0
+2693,Yes,0,Graduate,Semiurban,Self_Employed,1,0.3181818181818182,1
+2697,Yes,0,Graduate,Semiurban,Salaried,0,0.05083354634234465,0
+2698,Yes,0,Graduate,Semiurban,Salaried,0,0.0,0
+2708,Yes,0,Graduate,Urban,Salaried,0,0.03937007874015748,0
+2714,Yes,1,Graduate,Urban,Self_Employed,1,0.7823529411764706,1
+2715,Yes,1,Graduate,Urban,Salaried,0,0.2733812949640288,1
+2732,No,1,Not Graduate,Rural,Salaried,0,0.01912568306010929,0
+2733,No,0,Graduate,Urban,Salaried,0,0.00966183574879227,0
+2735,Yes,3+,Not Graduate,Semiurban,Salaried,0,0.00966183574879227,0
+2743,Yes,2,Graduate,Rural,Salaried,0,0.008547008547008548,0
+2746,No,0,Not Graduate,Rural,Salaried,1,0.851063829787234,1
+2747,No,2,Not Graduate,Semiurban,Salaried,0,0.01195219123505976,0
+2765,No,3+,Graduate,Urban,Salaried,0,0.01912568306010929,0
+2768,Yes,3+,Not Graduate,Semiurban,Salaried,1,0.38666666666666666,1
+2781,Yes,2,Graduate,Rural,Self_Employed,1,0.01912568306010929,0
+2782,Yes,1,Graduate,Urban,Self_Employed,0,0.38666666666666666,1
+2784,No,1,Graduate,Urban,Salaried,0,0.01912568306010929,0
+2790,No,3+,Graduate,Rural,Self_Employed,1,0.03937007874015748,0
+2792,No,0,Graduate,Urban,Self_Employed,0,0.12048192771084337,0
+2796,Yes,1,Graduate,Semiurban,Salaried,0,0.006666666666666667,0
+2801,Yes,0,Not Graduate,Rural,Self_Employed,0,0.03937007874015748,0
+2803,No,1,Graduate,Rural,Salaried,0,0.008547008547008548,0
+2812,Yes,0,Not Graduate,Rural,Salaried,0,0.01195219123505976,0
+2818,Yes,3+,Graduate,Rural,Salaried,0,0.007936507936507936,0
+2825,Yes,0,Graduate,Semiurban,Salaried,1,0.6086956521739129,1
+2829,Yes,0,Graduate,Rural,Salaried,0,0.008547008547008548,0
+2836,Yes,1,Graduate,Urban,Salaried,0,0.008547008547008548,0
+2847,No,0,Not Graduate,Urban,Self_Employed,1,0.6086956521739129,1
+2851,Yes,0,Graduate,Semiurban,Salaried,1,0.006666666666666667,0
+2852,No,0,Graduate,Urban,Salaried,0,0.008547008547008548,0
+2854,Yes,2,Graduate,Semiurban,Salaried,0,0.2222222222222222,1
+2857,No,0,Graduate,Urban,Self_Employed,0,0.01912568306010929,0
+2863,Yes,0,Graduate,Urban,Salaried,0,0.01912568306010929,0
+2865,No,3+,Graduate,Urban,Salaried,1,0.7823529411764706,1
+2866,Yes,0,Not Graduate,Rural,Salaried,0,0.01195219123505976,0
+2869,No,0,Graduate,Semiurban,Self_Employed,0,0.01195219123505976,0
+2888,No,2,Graduate,Rural,Salaried,0,0.007936507936507936,0
+2892,Yes,2,Graduate,Rural,Self_Employed,0,0.00966183574879227,0
+2916,Yes,0,Graduate,Urban,Self_Employed,1,0.7823529411764706,1
+2917,Yes,3+,Graduate,Semiurban,Salaried,0,0.005264534910950411,0
+2919,Yes,1,Graduate,Rural,Salaried,0,0.007936507936507936,0
+2921,No,2,Graduate,Urban,Salaried,0,0.00966183574879227,0
+2925,No,0,Graduate,Semiurban,Salaried,0,0.0,0
+2928,No,0,Not Graduate,Semiurban,Salaried,1,0.6190476190476191,1
+2938,Yes,0,Graduate,Semiurban,Self_Employed,1,0.32,1
+2944,No,0,Not Graduate,Urban,Salaried,0,0.03937007874015748,0
+2951,Yes,1,Graduate,Rural,Salaried,1,0.2733812949640288,1
+2953,No,0,Not Graduate,Urban,Salaried,0,0.2222222222222222,1
+2959,Yes,0,Not Graduate,Urban,Salaried,1,0.6086956521739129,1
+2961,No,0,Not Graduate,Urban,Salaried,0,0.01912568306010929,0
+2976,No,2,Graduate,Rural,Self_Employed,0,0.01912568306010929,0
+2981,Yes,0,Graduate,Semiurban,Salaried,0,0.006666666666666667,0
+2983,Yes,0,Not Graduate,Semiurban,Salaried,0,0.007936507936507936,0
+2986,No,1,Graduate,Rural,Salaried,0,0.00966183574879227,0
+2990,No,2,Graduate,Urban,Self_Employed,0,0.01195219123505976,0
+2997,Yes,2,Graduate,Semiurban,Self_Employed,1,0.96875,1
+3005,No,2,Graduate,Semiurban,Salaried,0,0.00966183574879227,0
+3013,Yes,1,Not Graduate,Semiurban,Salaried,1,0.38666666666666666,1
+3015,Yes,1,Not Graduate,Urban,Self_Employed,0,0.03937007874015748,0
+3040,Yes,0,Graduate,Semiurban,Salaried,0,0.0,0
+3044,Yes,0,Graduate,Urban,Salaried,0,0.007936507936507936,0
+3054,Yes,0,Graduate,Urban,Self_Employed,0,0.01912568306010929,0
+3072,No,0,Not Graduate,Urban,Salaried,0,0.03937007874015748,0
+3075,Yes,3+,Graduate,Urban,Salaried,0,0.007936507936507936,0
+3080,No,1,Graduate,Semiurban,Salaried,0,0.007936507936507936,0
+3086,Yes,0,Graduate,Urban,Self_Employed,0,0.01912568306010929,0
+3088,Yes,0,Graduate,Urban,Salaried,0,0.2733812949640288,1
+3090,Yes,0,Graduate,Semiurban,Salaried,0,0.01195219123505976,0
+3099,Yes,0,Graduate,Semiurban,Self_Employed,0,0.00966183574879227,0
+3102,Yes,0,Graduate,Rural,Salaried,0,0.01912568306010929,0
+3110,Yes,0,Graduate,Rural,Salaried,1,0.7823529411764706,1
+3112,Yes,0,Not Graduate,Urban,Salaried,0,0.01912568306010929,0
+3114,Yes,0,Graduate,Rural,Self_Employed,0,0.01912568306010929,0
+3134,Yes,1,Graduate,Urban,Salaried,1,0.7823529411764706,1
+3137,Yes,1,Not Graduate,Semiurban,Salaried,0,0.38666666666666666,1
+3144,Yes,0,Graduate,Semiurban,Salaried,0,0.008547008547008548,0
+3147,Yes,2,Graduate,Rural,Salaried,0,0.006666666666666667,0
+3150,Yes,1,Graduate,Rural,Salaried,0,0.007936507936507936,0
+3152,Yes,1,Graduate,Rural,Self_Employed,0,0.01912568306010929,0
+3159,Yes,2,Not Graduate,Semiurban,Salaried,0,0.03937007874015748,0
+3162,Yes,1,Not Graduate,Urban,Salaried,0,0.01912568306010929,0
+3172,Yes,2,Graduate,Urban,Salaried,0,0.01195219123505976,0
+3175,No,2,Graduate,Urban,Salaried,0,0.12048192771084337,0
+3178,No,0,Graduate,Semiurban,Salaried,0,0.006666666666666667,0
+3181,No,0,Graduate,Urban,Salaried,1,0.7823529411764706,1
+3187,Yes,1,Graduate,Urban,Salaried,0,0.007936507936507936,0
+3188,Yes,2,Graduate,Rural,Salaried,1,0.6190476190476191,1
+3191,No,0,Graduate,Urban,Self_Employed,1,0.7823529411764706,1
+3192,No,1,Graduate,Urban,Salaried,0,0.008547008547008548,0
+3195,Yes,0,Not Graduate,Rural,Self_Employed,0,0.6086956521739129,1
+3199,No,1,Not Graduate,Rural,Salaried,0,0.35714285714285715,1
+3204,Yes,0,Graduate,Rural,Self_Employed,0,0.01912568306010929,0
+3216,Yes,0,Graduate,Semiurban,Salaried,1,0.2733812949640288,1
+3218,Yes,0,Graduate,Urban,Salaried,0,0.008547008547008548,0
+3221,Yes,0,Graduate,Urban,Salaried,1,0.7823529411764706,1
+3222,Yes,0,Graduate,Urban,Salaried,0,0.008547008547008548,0
+3223,Yes,0,Graduate,Urban,Salaried,1,0.7823529411764706,1
+3225,Yes,2,Not Graduate,Rural,Salaried,1,1.0,1
+3226,No,0,Not Graduate,Urban,Self_Employed,1,0.9615384615384616,1
+3230,Yes,1,Graduate,Rural,Self_Employed,1,0.38666666666666666,1
+3232,No,0,Graduate,Urban,Salaried,1,0.01912568306010929,0
+3234,No,0,Not Graduate,Semiurban,Salaried,0,0.01195219123505976,0
+3238,No,0,Not Graduate,Rural,Salaried,0,0.01912568306010929,0
+3239,No,2,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+3242,Yes,0,Graduate,Urban,Self_Employed,0,0.01195219123505976,0
+3249,Yes,0,Graduate,Urban,Salaried,0,0.053691275167785234,0
+3251,No,2,Graduate,Semiurban,Self_Employed,0,0.35714285714285715,1
+3260,No,0,Not Graduate,Semiurban,Salaried,1,0.6190476190476191,1
+3261,Yes,1,Graduate,Rural,Salaried,0,0.007936507936507936,0
+3268,Yes,0,Graduate,Urban,Salaried,1,0.32,1
+3282,Yes,1,Not Graduate,Urban,Self_Employed,1,0.5333333333333332,1
+3286,No,0,Graduate,Semiurban,Salaried,0,0.2631578947368421,1
+3287,No,0,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+3289,Yes,0,Graduate,Urban,Salaried,0,0.7823529411764706,1
+3290,Yes,0,Not Graduate,Rural,Salaried,0,0.01912568306010929,0
+3291,Yes,0,Graduate,Urban,Salaried,0,0.3181818181818182,1
+3295,No,2,Graduate,Urban,Salaried,0,0.008547008547008548,0
+3301,Yes,1,Graduate,Urban,Salaried,0,0.7823529411764706,1
+3310,Yes,0,Graduate,Semiurban,Salaried,0,0.007936507936507936,0
+3316,Yes,0,Graduate,Rural,Salaried,0,0.7823529411764706,1
+3317,No,0,Graduate,Rural,Salaried,0,0.007936507936507936,0
+3318,Yes,1,Graduate,Urban,Salaried,0,0.6190476190476191,1
+3321,Yes,0,Graduate,Semiurban,Salaried,0,0.007936507936507936,0
+3334,Yes,1,Graduate,Rural,Salaried,0,0.008547008547008548,0
+3344,Yes,1,Graduate,Semiurban,Salaried,0,0.006666666666666667,0
+3348,No,1,Not Graduate,Semiurban,Salaried,0,0.03937007874015748,0
+3349,No,0,Graduate,Urban,Salaried,0,0.00966183574879227,0
+3351,No,0,Graduate,Semiurban,Salaried,0,0.2733812949640288,1
+3358,Yes,0,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+3360,Yes,2,Graduate,Urban,Self_Employed,0,0.01912568306010929,0
+3366,Yes,0,Graduate,Rural,Salaried,1,0.96875,1
+3376,Yes,2,Graduate,Rural,Salaried,0,0.007936507936507936,0
+3385,Yes,2,Not Graduate,Semiurban,Salaried,0,0.053691275167785234,0
+3395,No,0,Graduate,Urban,Salaried,0,0.2733812949640288,1
+3397,No,1,Graduate,Urban,Salaried,0,0.01195219123505976,0
+3402,No,3+,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+3404,No,0,Not Graduate,Urban,Salaried,0,0.01912568306010929,0
+3423,No,2,Graduate,Rural,Self_Employed,0,0.01912568306010929,0
+3425,Yes,2,Graduate,Urban,Salaried,1,0.7823529411764706,1
+3428,Yes,1,Not Graduate,Semiurban,Salaried,0,0.008547008547008548,0
+3434,No,0,Graduate,Semiurban,Self_Employed,0,0.00966183574879227,0
+3451,Yes,2,Graduate,Rural,Self_Employed,0,0.7823529411764706,1
+3453,Yes,0,Not Graduate,Rural,Self_Employed,0,0.01912568306010929,0
+3458,No,2,Graduate,Semiurban,Salaried,0,0.0,0
+3460,Yes,0,Graduate,Semiurban,Self_Employed,0,0.01912568306010929,0
+3461,Yes,0,Graduate,Rural,Salaried,0,0.00966183574879227,0
+3469,Yes,0,Graduate,Urban,Salaried,0,0.01912568306010929,0
+3470,No,1,Graduate,Urban,Salaried,0,0.008547008547008548,0
+3472,Yes,0,Graduate,Semiurban,Salaried,0,0.006666666666666667,0
+3474,Yes,3+,Not Graduate,Semiurban,Salaried,0,0.053691275167785234,0
+3478,Yes,3+,Not Graduate,Semiurban,Salaried,0,0.32,1
+3480,No,1,Graduate,Rural,Salaried,0,0.008547008547008548,0
+3484,Yes,3+,Graduate,Urban,Salaried,1,0.7823529411764706,1
+3485,Yes,2,Graduate,Semiurban,Salaried,0,0.0,0
+3491,Yes,1,Graduate,Rural,Salaried,1,0.6086956521739129,1
+3499,Yes,2,Graduate,Rural,Salaried,0,0.6086956521739129,1
+3501,Yes,1,Graduate,Rural,Salaried,0,0.008547008547008548,0
+3507,Yes,0,Not Graduate,Urban,Salaried,0,0.01912568306010929,0
+3508,Yes,1,Graduate,Rural,Salaried,0,0.007936507936507936,0
+3509,No,0,Not Graduate,Urban,Self_Employed,0,0.03937007874015748,0
+3515,Yes,3+,Graduate,Semiurban,Self_Employed,0,0.007936507936507936,0
+3520,Yes,1,Not Graduate,Urban,Salaried,0,0.01912568306010929,0
+3531,Yes,1,Graduate,Semiurban,Salaried,0,0.6086956521739129,1
+3532,Yes,0,Not Graduate,Rural,Salaried,0,0.01912568306010929,0
+3542,Yes,1,Not Graduate,Semiurban,Salaried,0,0.01195219123505976,0
+3556,No,1,Not Graduate,Rural,Self_Employed,0,0.01912568306010929,0
+3558,Yes,1,Graduate,Rural,Salaried,0,0.32,1
+3564,No,0,Graduate,Urban,Salaried,0,0.007936507936507936,0
+3573,Yes,0,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+3577,Yes,1,Graduate,Rural,Salaried,0,0.007936507936507936,0
+3578,Yes,1,Graduate,Semiurban,Self_Employed,0,0.35714285714285715,1
+3586,No,0,Graduate,Rural,Salaried,0,0.008547008547008548,0
+3592,Yes,1,Not Graduate,Rural,Salaried,0,0.01912568306010929,0
+3599,Yes,0,Graduate,Rural,Salaried,0,0.01912568306010929,0
+3604,Yes,0,Graduate,Urban,Salaried,0,0.12048192771084337,0
+3607,Yes,0,Graduate,Rural,Salaried,0,0.053691275167785234,0
+3608,No,1,Graduate,Urban,Self_Employed,0,0.03937007874015748,0
+3616,Yes,3+,Graduate,Semiurban,Salaried,0,0.03937007874015748,0
+3618,No,1,Graduate,Rural,Salaried,0,0.008547008547008548,0
+3622,Yes,0,Graduate,Semiurban,Salaried,0,0.03937007874015748,0
+3633,No,2,Graduate,Rural,Salaried,0,0.007936507936507936,0
+3634,No,0,Not Graduate,Rural,Salaried,0,0.01912568306010929,0
+3645,Yes,0,Graduate,Rural,Salaried,0,0.3181818181818182,1
+3646,Yes,2,Graduate,Urban,Salaried,0,0.008547008547008548,0
+3658,Yes,0,Not Graduate,Rural,Salaried,0,0.12048192771084337,0
+3659,Yes,0,Graduate,Rural,Salaried,1,0.851063829787234,1
+3667,Yes,0,Graduate,Urban,Salaried,0,0.01195219123505976,0
+3672,No,0,Graduate,Rural,Salaried,1,0.7823529411764706,1
+3674,No,2,Graduate,Semiurban,Salaried,0,0.007936507936507936,0
+3675,Yes,1,Graduate,Rural,Salaried,0,0.007936507936507936,0
+3676,No,2,Graduate,Urban,Salaried,0,0.32,1
+3679,No,0,Graduate,Urban,Salaried,0,0.7823529411764706,1
+3681,Yes,1,Not Graduate,Rural,Salaried,1,0.5333333333333332,1
+3687,Yes,0,Graduate,Urban,Salaried,0,0.7823529411764706,1
+3689,No,0,Not Graduate,Rural,Salaried,0,0.01195219123505976,0
+3690,No,0,Graduate,Urban,Salaried,1,0.7823529411764706,1
+3692,Yes,1,Graduate,Semiurban,Salaried,0,0.006666666666666667,0
+3693,Yes,0,Graduate,Semiurban,Salaried,0,0.007936507936507936,0
+3700,Yes,0,Graduate,Semiurban,Salaried,0,0.0,0
+3704,Yes,1,Not Graduate,Semiurban,Self_Employed,0,0.01912568306010929,0
+3705,Yes,0,Not Graduate,Rural,Salaried,0,0.01912568306010929,0
+3706,Yes,2,Graduate,Semiurban,Salaried,0,0.053691275167785234,0
+3707,Yes,1,Graduate,Semiurban,Salaried,0,0.006666666666666667,0
+3719,Yes,0,Not Graduate,Semiurban,Salaried,0,0.01912568306010929,0
+3720,Yes,1,Graduate,Urban,Salaried,0,0.008547008547008548,0
+3722,Yes,0,Graduate,Semiurban,Salaried,0,0.01912568306010929,0
+3724,Yes,0,Graduate,Semiurban,Salaried,0,0.01912568306010929,0
+3733,No,2,Not Graduate,Urban,Salaried,1,0.851063829787234,1
+3734,No,0,Graduate,Rural,Salaried,0,0.008547008547008548,0
+3745,Yes,2,Not Graduate,Rural,Salaried,0,0.00966183574879227,0
+3747,Yes,2,Graduate,Rural,Salaried,0,0.006666666666666667,0
+3749,Yes,2,Graduate,Rural,Self_Employed,0,0.053691275167785234,0
+3758,Yes,3+,Graduate,Urban,Self_Employed,1,0.12048192771084337,0
+3759,No,0,Graduate,Rural,Salaried,0,0.00966183574879227,0
+3762,Yes,3+,Graduate,Semiurban,Salaried,0,0.007936507936507936,0
+3766,Yes,0,Graduate,Rural,Self_Employed,1,0.32,1
+3775,Yes,0,Graduate,Semiurban,Salaried,0,0.7823529411764706,1
+3781,Yes,0,Graduate,Urban,Salaried,0,0.00966183574879227,0
+3784,No,0,Graduate,Semiurban,Salaried,0,0.007936507936507936,0
+3786,No,1,Not Graduate,Semiurban,Self_Employed,0,0.38666666666666666,1
+3788,No,2,Graduate,Rural,Salaried,0,0.007936507936507936,0
+3792,Yes,0,Graduate,Semiurban,Salaried,0,0.0,0
+3819,Yes,1,Graduate,Semiurban,Salaried,1,0.96875,1
+3826,No,0,Graduate,Semiurban,Salaried,0,0.2631578947368421,1
+3829,Yes,0,Graduate,Urban,Salaried,0,0.008547008547008548,0
+3834,Yes,0,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+3835,No,0,Graduate,Rural,Salaried,0,0.007936507936507936,0
+3851,Yes,0,Graduate,Semiurban,Self_Employed,0,0.008547008547008548,0
+3853,No,0,Not Graduate,Semiurban,Salaried,1,0.7142857142857143,1
+3860,No,2,Graduate,Rural,Salaried,0,0.007936507936507936,0
+3861,Yes,1,Not Graduate,Semiurban,Salaried,0,0.00966183574879227,0
+3863,Yes,1,Not Graduate,Rural,Salaried,0,0.01912568306010929,0
+3869,Yes,0,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+3870,Yes,0,Not Graduate,Urban,Salaried,1,0.6086956521739129,1
+3876,No,1,Graduate,Urban,Salaried,0,0.12048192771084337,0
+3877,Yes,0,Graduate,Urban,Salaried,0,0.01912568306010929,0
+3883,Yes,1,Graduate,Rural,Salaried,1,0.32,1
+3893,Yes,3+,Graduate,Urban,Salaried,0,0.01195219123505976,0
+3894,Yes,2,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+3897,No,0,Graduate,Rural,Salaried,0,0.007936507936507936,0
+3900,No,2,Graduate,Urban,Salaried,0,0.007936507936507936,0
+3901,No,2,Graduate,Urban,Salaried,0,0.008547008547008548,0
+3904,No,3+,Not Graduate,Urban,Salaried,0,0.01912568306010929,0
+3905,Yes,2,Graduate,Urban,Salaried,0,0.007936507936507936,0
+3906,Yes,0,Graduate,Urban,Salaried,0,0.01195219123505976,0
+3908,No,1,Not Graduate,Semiurban,Salaried,0,0.01912568306010929,0
+3913,No,0,Graduate,Urban,Salaried,0,0.01195219123505976,0
+3914,No,3+,Graduate,Urban,Salaried,1,0.3181818181818182,1
+3917,Yes,1,Graduate,Semiurban,Salaried,0,0.03937007874015748,0
+3922,No,0,Not Graduate,Semiurban,Salaried,0,0.38666666666666666,1
+3923,Yes,0,Not Graduate,Urban,Salaried,0,0.01912568306010929,0
+3924,Yes,0,Not Graduate,Semiurban,Salaried,0,0.007936507936507936,0
+3926,Yes,1,Graduate,Urban,Salaried,0,0.008547008547008548,0
+3930,Yes,0,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+3935,No,0,Graduate,Semiurban,Salaried,0,0.0,0
+3942,Yes,1,Not Graduate,Semiurban,Salaried,0,0.00966183574879227,0
+3950,No,0,Graduate,Semiurban,Salaried,1,0.2733812949640288,1
+3964,Yes,0,Graduate,Semiurban,Salaried,1,0.2733812949640288,1
+3970,No,2,Graduate,Urban,Salaried,1,0.96875,1
+3973,Yes,1,Not Graduate,Semiurban,Self_Employed,0,0.01912568306010929,0
+3978,No,3+,Graduate,Urban,Salaried,1,0.7823529411764706,1
+3982,No,0,Graduate,Urban,Salaried,0,0.12048192771084337,0
+3983,Yes,0,Graduate,Rural,Self_Employed,0,0.38666666666666666,1
+3985,Yes,0,Graduate,Urban,Salaried,0,0.00966183574879227,0
+3986,Yes,0,Not Graduate,Semiurban,Self_Employed,1,0.7823529411764706,1
+3999,Yes,0,Graduate,Rural,Salaried,0,0.32,1
+4000,Yes,3+,Graduate,Semiurban,Salaried,0,0.007936507936507936,0
+4004,No,0,Graduate,Semiurban,Salaried,0,0.008547008547008548,0
+4008,Yes,1,Graduate,Urban,Salaried,0,0.007936507936507936,0
+4016,Yes,1,Graduate,Rural,Salaried,0,0.008547008547008548,0
+4022,Yes,0,Graduate,Rural,Salaried,0,0.01912568306010929,0
+4027,No,0,Graduate,Urban,Salaried,0,0.2631578947368421,1
+4028,No,0,Not Graduate,Rural,Salaried,0,0.01912568306010929,0
+4043,Yes,0,Not Graduate,Semiurban,Salaried,0,0.007936507936507936,0
+4047,Yes,1,Graduate,Urban,Salaried,1,0.6086956521739129,1
+4052,No,0,Graduate,Rural,Salaried,0,0.007936507936507936,0
+4056,No,1,Graduate,Semiurban,Salaried,0,0.01912568306010929,0
+4077,Yes,0,Not Graduate,Urban,Self_Employed,0,0.03937007874015748,0
+4082,No,3+,Graduate,Semiurban,Salaried,0,0.053691275167785234,0
+4083,Yes,1,Not Graduate,Urban,Salaried,0,0.03937007874015748,0
+4087,Yes,0,Graduate,Semiurban,Salaried,1,0.967741935483871,1
+4088,No,3+,Graduate,Urban,Salaried,0,0.007936507936507936,0
+4092,No,0,Graduate,Semiurban,Salaried,0,0.2733812949640288,1
+4093,Yes,0,Graduate,Urban,Salaried,0,0.01912568306010929,0
+4096,Yes,1,Graduate,Semiurban,Self_Employed,0,0.01195219123505976,0
+4097,Yes,0,Not Graduate,Rural,Self_Employed,1,0.01912568306010929,0
+4098,No,3+,Graduate,Semiurban,Self_Employed,1,0.32,1
+4103,Yes,0,Graduate,Semiurban,Self_Employed,0,0.00966183574879227,0
+4110,Yes,2,Graduate,Semiurban,Self_Employed,0,0.00966183574879227,0
+4111,No,0,Not Graduate,Semiurban,Salaried,1,0.38666666666666666,1
+4114,Yes,3+,Graduate,Urban,Self_Employed,1,0.851063829787234,1
+4116,Yes,0,Graduate,Urban,Salaried,0,0.12048192771084337,0
+4121,No,3+,Not Graduate,Urban,Self_Employed,0,0.053691275167785234,0
+4123,Yes,1,Graduate,Semiurban,Salaried,0,0.006666666666666667,0
+4127,Yes,0,Graduate,Urban,Salaried,0,0.12048192771084337,0
+4138,No,3+,Graduate,Urban,Salaried,0,0.007936507936507936,0
+4153,No,0,Graduate,Rural,Salaried,0,0.01912568306010929,0
+4156,Yes,0,Not Graduate,Semiurban,Salaried,0,0.00966183574879227,0
+4157,Yes,3+,Not Graduate,Rural,Salaried,0,0.00966183574879227,0
+4165,Yes,0,Graduate,Rural,Salaried,0,0.01912568306010929,0
+4167,Yes,0,Not Graduate,Semiurban,Self_Employed,1,0.851063829787234,1
+4170,Yes,0,Not Graduate,Urban,Salaried,0,0.35714285714285715,1
+4172,Yes,0,Graduate,Semiurban,Salaried,0,0.32,1
+4174,No,0,Graduate,Urban,Self_Employed,0,0.01912568306010929,0
+4191,No,0,Graduate,Semiurban,Salaried,0,0.12048192771084337,0
+4192,Yes,0,Graduate,Semiurban,Salaried,0,0.6086956521739129,1
+4193,Yes,0,Graduate,Rural,Self_Employed,0,0.3734242383067943,1
+4194,Yes,0,Graduate,Semiurban,Salaried,0,0.3181818181818182,1
+4195,Yes,3+,Not Graduate,Semiurban,Salaried,0,0.007936507936507936,0
+4203,Yes,0,Graduate,Semiurban,Salaried,0,0.2733812949640288,1
+4206,No,0,Not Graduate,Urban,Salaried,0,0.01912568306010929,0
+4211,Yes,0,Graduate,Semiurban,Self_Employed,1,0.38666666666666666,1
+4217,Yes,1,Not Graduate,Rural,Salaried,0,0.01912568306010929,0
+4220,Yes,0,Graduate,Semiurban,Salaried,0,0.007936507936507936,0
+4221,Yes,1,Not Graduate,Semiurban,Self_Employed,0,0.03937007874015748,0
+4224,Yes,0,Not Graduate,Rural,Salaried,1,0.851063829787234,1
+4227,No,0,Graduate,Semiurban,Salaried,0,0.007936507936507936,0
+4228,Yes,1,Graduate,Urban,Salaried,0,0.01195219123505976,0
+4232,Yes,0,Not Graduate,Semiurban,Salaried,0,0.38666666666666666,1
+4235,Yes,0,Not Graduate,Urban,Salaried,0,0.01912568306010929,0
+4236,No,0,Graduate,Rural,Salaried,0,0.00966183574879227,0
+4237,Yes,2,Graduate,Urban,Salaried,1,0.7823529411764706,1
+4238,No,1,Graduate,Urban,Salaried,1,0.7701620183322357,1
+4239,Yes,1,Graduate,Urban,Salaried,0,0.01195219123505976,0
+4243,No,1,Graduate,Semiurban,Salaried,1,0.2222222222222222,1
+4244,Yes,0,Graduate,Semiurban,Salaried,0,0.32,1
+4251,Yes,2,Graduate,Semiurban,Salaried,0,0.007936507936507936,0
+4260,No,1,Graduate,Urban,Salaried,0,0.12048192771084337,0
+4263,Yes,2,Not Graduate,Rural,Self_Employed,1,0.01912568306010929,0
+4267,Yes,2,Not Graduate,Semiurban,Salaried,0,0.03937007874015748,0
+4270,No,0,Graduate,Urban,Salaried,0,0.00966183574879227,0
+4274,Yes,0,Graduate,Semiurban,Salaried,0,0.2733812949640288,1
+4277,No,2,Not Graduate,Rural,Salaried,0,0.01195219123505976,0
+4290,No,2,Graduate,Urban,Self_Employed,0,0.17391304347826086,0
+4291,Yes,0,Graduate,Semiurban,Salaried,0,0.01912568306010929,0
+4293,Yes,0,Graduate,Semiurban,Salaried,0,0.0,0
+4306,Yes,0,Graduate,Rural,Salaried,0,0.7823529411764706,1
+4310,Yes,0,Not Graduate,Semiurban,Self_Employed,0,0.053691275167785234,0
+4311,No,3+,Not Graduate,Rural,Salaried,1,0.7823529411764706,1
+4330,Yes,0,Graduate,Urban,Salaried,0,0.008547008547008548,0
+4338,Yes,3+,Graduate,Urban,Salaried,0,0.01195219123505976,0
+4341,Yes,1,Graduate,Semiurban,Self_Employed,0,0.32,1
+4345,No,0,Not Graduate,Semiurban,Salaried,1,0.851063829787234,1
+4347,No,0,Graduate,Semiurban,Salaried,0,0.2733812949640288,1
+4348,Yes,0,Not Graduate,Semiurban,Salaried,1,0.6086956521739129,1
+4349,No,3+,Graduate,Rural,Salaried,1,0.6101543773009533,1
+4351,Yes,1,Graduate,Urban,Salaried,1,0.6086956521739129,1
+4355,Yes,1,Not Graduate,Urban,Salaried,0,0.01912568306010929,0
+4368,Yes,0,Graduate,Semiurban,Salaried,0,0.3181818181818182,1
+4369,Yes,0,Not Graduate,Semiurban,Salaried,0,0.007936507936507936,0
+4371,Yes,2,Graduate,Urban,Self_Employed,1,0.01195219123505976,0
+4372,Yes,3+,Not Graduate,Urban,Salaried,0,0.053691275167785234,0
+4373,Yes,0,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+4376,Yes,2,Graduate,Semiurban,Self_Employed,1,0.96875,1
+4377,Yes,1,Not Graduate,Rural,Self_Employed,0,0.03937007874015748,0
+4396,Yes,2,Not Graduate,Semiurban,Salaried,0,0.38666666666666666,1
+4400,Yes,1,Graduate,Rural,Salaried,0,0.01195219123505976,0
+4409,No,0,Graduate,Urban,Salaried,1,0.6190476190476191,1
+4424,Yes,2,Not Graduate,Urban,Salaried,1,0.38666666666666666,1
+4431,Yes,1,Graduate,Semiurban,Salaried,0,0.008547008547008548,0
+4442,No,3+,Not Graduate,Urban,Salaried,0,0.01912568306010929,0
+4470,Yes,2,Graduate,Rural,Salaried,0,0.007936507936507936,0
+4479,Yes,0,Graduate,Urban,Self_Employed,0,0.01912568306010929,0
+4480,No,0,Graduate,Semiurban,Salaried,0,0.008547008547008548,0
+4486,No,0,Not Graduate,Semiurban,Salaried,0,0.007936507936507936,0
+4488,No,0,Not Graduate,Semiurban,Self_Employed,0,0.01912568306010929,0
+4492,Yes,0,Not Graduate,Urban,Salaried,0,0.01912568306010929,0
+4499,Yes,0,Graduate,Semiurban,Salaried,0,0.008547008547008548,0
+4501,Yes,0,Graduate,Semiurban,Salaried,0,0.2733812949640288,1
+4508,Yes,0,Graduate,Semiurban,Salaried,0,0.03937007874015748,0
+4509,Yes,0,Graduate,Semiurban,Salaried,0,0.0,0
+4513,No,1,Not Graduate,Semiurban,Salaried,0,0.01912568306010929,0
+4514,No,1,Graduate,Semiurban,Salaried,0,0.008547008547008548,0
+4517,No,2,Not Graduate,Urban,Salaried,0,0.01912568306010929,0
+4519,Yes,1,Not Graduate,Urban,Self_Employed,0,0.03937007874015748,0
+4530,Yes,0,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+4531,No,3+,Graduate,Rural,Salaried,0,0.007936507936507936,0
+4537,Yes,0,Graduate,Semiurban,Salaried,0,0.32,1
+4539,Yes,0,Graduate,Rural,Salaried,0,0.00966183574879227,0
+4540,No,0,Graduate,Rural,Salaried,0,0.007936507936507936,0
+4548,No,0,Graduate,Rural,Self_Employed,0,0.01912568306010929,0
+4553,No,3+,Graduate,Semiurban,Salaried,0,0.007936507936507936,0
+4560,No,0,Graduate,Urban,Salaried,0,0.2631578947368421,1
+4562,Yes,0,Graduate,Semiurban,Salaried,0,0.3181818181818182,1
+4565,Yes,2,Graduate,Rural,Salaried,1,0.7823529411764706,1
+4568,Yes,3+,Not Graduate,Semiurban,Salaried,0,0.35714285714285715,1
+4569,Yes,2,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+4575,Yes,0,Graduate,Semiurban,Salaried,0,0.03937007874015748,0
+4576,No,0,Graduate,Rural,Salaried,0,0.008547008547008548,0
+4592,Yes,0,Not Graduate,Rural,Self_Employed,0,0.03937007874015748,0
+4603,No,0,Graduate,Semiurban,Salaried,0,0.006666666666666667,0
+4609,Yes,0,Graduate,Rural,Salaried,0,0.008547008547008548,0
+4614,Yes,0,Graduate,Urban,Salaried,0,0.01912568306010929,0
+4615,No,0,Graduate,Urban,Salaried,0,0.00966183574879227,0
+4620,No,2,Graduate,Rural,Salaried,0,0.32,1
+4621,No,2,Not Graduate,Rural,Self_Employed,0,0.03937007874015748,0
+4622,No,2,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+4628,Yes,0,Graduate,Urban,Salaried,0,0.008547008547008548,0
+4637,No,1,Graduate,Rural,Self_Employed,1,0.32,1
+4653,Yes,3+,Not Graduate,Semiurban,Salaried,0,0.00966183574879227,0
+4654,Yes,2,Graduate,Rural,Salaried,0,0.006666666666666667,0
+4657,Yes,0,Graduate,Urban,Salaried,0,0.01912568306010929,0
+4658,Yes,3+,Graduate,Rural,Salaried,0,0.007936507936507936,0
+4662,Yes,0,Graduate,Rural,Salaried,0,0.01195219123505976,0
+4672,Yes,0,Graduate,Semiurban,Salaried,0,0.32,1
+4676,No,3+,Not Graduate,Semiurban,Self_Employed,1,0.7823529411764706,1
+4677,No,0,Not Graduate,Urban,Salaried,0,0.01912568306010929,0
+4679,Yes,1,Not Graduate,Rural,Salaried,0,0.01912568306010929,0
+4683,No,0,Graduate,Rural,Salaried,0,0.053691275167785234,0
+4684,Yes,1,Graduate,Semiurban,Salaried,0,0.01912568306010929,0
+4690,No,0,Graduate,Semiurban,Salaried,0,0.03937007874015748,0
+4695,No,0,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+4701,Yes,2,Graduate,Semiurban,Salaried,0,0.00966183574879227,0
+4705,No,0,Not Graduate,Rural,Salaried,0,0.556591568154127,1
+4708,Yes,0,Graduate,Urban,Salaried,0,0.053691275167785234,0
+4714,No,1,Graduate,Rural,Salaried,0,0.00966183574879227,0
+4715,No,1,Graduate,Semiurban,Salaried,0,0.01912568306010929,0
+4724,No,0,Not Graduate,Semiurban,Salaried,0,0.01195219123505976,0
+4728,Yes,0,Graduate,Urban,Salaried,0,0.007936507936507936,0
+4730,Yes,1,Not Graduate,Semiurban,Self_Employed,0,0.01912568306010929,0
+4731,No,0,Graduate,Semiurban,Salaried,1,0.6086956521739129,1
+4738,Yes,1,Graduate,Urban,Salaried,0,0.7823529411764706,1
+4740,Yes,1,Not Graduate,Semiurban,Salaried,0,0.01195219123505976,0
+4742,Yes,1,Graduate,Urban,Salaried,0,0.01195219123505976,0
+4746,No,1,Graduate,Semiurban,Salaried,0,0.006666666666666667,0
+4748,No,0,Graduate,Rural,Salaried,0,0.01195219123505976,0
+4752,Yes,0,Not Graduate,Urban,Salaried,0,0.01912568306010929,0
+4754,Yes,0,Graduate,Urban,Salaried,0,0.008547008547008548,0
+4758,Yes,3+,Graduate,Rural,Salaried,1,0.6086956521739129,1
+4761,No,1,Graduate,Rural,Salaried,0,0.08254429131951393,0
+4767,Yes,0,Not Graduate,Rural,Salaried,0,0.5333333333333332,1
+4775,Yes,0,Graduate,Semiurban,Salaried,0,0.00966183574879227,0
+4781,Yes,3+,Not Graduate,Semiurban,Salaried,0,0.01195219123505976,0
+4783,Yes,1,Graduate,Urban,Salaried,0,0.008547008547008548,0
+4789,Yes,2,Graduate,Semiurban,Salaried,0,0.2733812949640288,1
+4790,Yes,0,Graduate,Semiurban,Salaried,1,0.6086956521739129,1
+4808,Yes,0,Graduate,Semiurban,Salaried,0,0.03937007874015748,0
+4813,No,0,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+4815,Yes,2,Graduate,Semiurban,Self_Employed,0,0.35714285714285715,1
+4820,Yes,1,Graduate,Rural,Self_Employed,0,0.01912568306010929,0
+4826,Yes,0,Not Graduate,Rural,Salaried,0,0.01912568306010929,0
+4827,No,1,Graduate,Urban,Salaried,0,0.12048192771084337,0
+4848,Yes,0,Not Graduate,Semiurban,Salaried,0,0.03937007874015748,0
+4857,Yes,0,Graduate,Urban,Salaried,0,0.008547008547008548,0
+4868,No,2,Graduate,Rural,Salaried,0,0.007936507936507936,0
+4869,No,1,Graduate,Urban,Salaried,0,0.12048192771084337,0
+4877,No,3+,Not Graduate,Urban,Salaried,0,0.01912568306010929,0
+4882,Yes,2,Not Graduate,Urban,Salaried,1,0.5555555555555556,1
+4893,No,1,Graduate,Rural,Salaried,1,0.6086956521739129,1
+4895,Yes,0,Not Graduate,Urban,Salaried,1,0.9615384615384616,1
+4899,Yes,0,Graduate,Semiurban,Salaried,0,0.006666666666666667,0
+4906,Yes,0,Not Graduate,Semiurban,Salaried,0,0.01912568306010929,0
+4912,No,0,Graduate,Urban,Salaried,0,0.008547008547008548,0
+4914,Yes,3+,Not Graduate,Urban,Salaried,0,0.32,1
+4915,Yes,0,Graduate,Rural,Salaried,0,0.008547008547008548,0
+4922,Yes,2,Not Graduate,Rural,Salaried,0,0.32,1
+4925,Yes,0,Not Graduate,Semiurban,Self_Employed,0,0.01912568306010929,0
+4940,Yes,2,Not Graduate,Rural,Salaried,0,0.03937007874015748,0
+4941,Yes,0,Graduate,Rural,Salaried,0,0.007936507936507936,0
+4950,Yes,3+,Not Graduate,Rural,Salaried,1,0.38666666666666666,1
+4965,Yes,0,Graduate,Rural,Salaried,1,0.7823529411764706,1
+4967,Yes,0,Graduate,Semiurban,Salaried,0,0.007936507936507936,0
+4993,No,0,Graduate,Semiurban,Salaried,0,0.005917159763313609,0
+4995,No,0,Graduate,Rural,Salaried,0,0.008547008547008548,0
+4998,No,0,Graduate,Rural,Self_Employed,0,0.12048192771084337,0

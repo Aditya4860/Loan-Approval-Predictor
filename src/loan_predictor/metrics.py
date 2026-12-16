@@ -116,6 +116,34 @@ def bootstrap_confidence_intervals(
     }
 
 
+def paired_bootstrap_differences(
+    y_true: np.ndarray,
+    challenger: tuple[np.ndarray, np.ndarray],
+    reference: tuple[np.ndarray, np.ndarray],
+    n_resamples: int = config.BOOTSTRAP_RESAMPLES,
+    seed: int = config.RANDOM_SEED,
+) -> dict[str, dict[str, float]]:
+    """Intervals for challenger minus reference, resampling the same applicants for both."""
+    y_true = np.asarray(y_true)
+    rng = np.random.default_rng(seed)
+    differences: dict[str, list[float]] = {name: [] for name in METRIC_NAMES}
+    for _ in range(n_resamples):
+        rows = rng.integers(0, len(y_true), size=len(y_true))
+        if y_true[rows].min() == y_true[rows].max():
+            continue
+        first = classification_metrics(y_true[rows], challenger[0][rows], challenger[1][rows])
+        second = classification_metrics(y_true[rows], reference[0][rows], reference[1][rows])
+        for name in METRIC_NAMES:
+            differences[name].append(first[name] - second[name])
+    return {
+        name: {
+            "lower": float(np.percentile(values, 2.5)),
+            "upper": float(np.percentile(values, 97.5)),
+        }
+        for name, values in differences.items()
+    }
+
+
 def summarise_fold_scores(fold_scores: list[dict[str, float]]) -> dict[str, dict[str, float]]:
     """Mean and standard deviation of each metric across cross-validation folds."""
     return {

@@ -17,6 +17,7 @@ SKEWED_COLUMNS = [*config.RAW_NUMERIC_COLUMNS[:3], TOTAL_MONTHLY_INCOME, EMI, DT
 UNSKEWED_COLUMNS = [config.LOAN_TERM, config.CREDIT_HISTORY, CREDIT_HISTORY_MISSING]
 CLEANED_COLUMNS = [*config.FEATURE_COLUMNS, CREDIT_HISTORY_MISSING]
 VALID_CREDIT_HISTORY = {0.0, 1.0}
+PREPROCESSING_STEPS = ("clean", "impute", "engineer", "encode")
 
 
 def total_monthly_income(applicant_income: pd.Series, coapplicant_income: pd.Series) -> pd.Series:
@@ -169,6 +170,13 @@ def build_preprocessor() -> Pipeline:
             ("encode", build_encoder()),
         ]
     ).set_output(transform="pandas")
+
+
+def preprocessing_part(model_pipeline: Pipeline) -> Pipeline:
+    """The fitted preprocessing steps of a model pipeline, without resampling or classifier."""
+    return Pipeline(
+        [(name, step) for name, step in model_pipeline.steps if name in PREPROCESSING_STEPS]
+    )
 
 
 def human_readable_features(preprocessor: Pipeline, frame: pd.DataFrame) -> pd.DataFrame:

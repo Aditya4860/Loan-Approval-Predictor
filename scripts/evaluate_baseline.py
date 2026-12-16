@@ -122,6 +122,9 @@ def main() -> None:
     }
     config.REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     config.BASELINE_PATH.write_text(json.dumps(baseline, indent=2))
+    pd.DataFrame(
+        {"row_position": indices["test"], "risk_probability": risk_scores, "rejected": rejected}
+    ).to_csv(config.BASELINE_PREDICTIONS_PATH, index=False)
     print(json.dumps(baseline["test_metrics"], indent=2))
 
 

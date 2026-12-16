@@ -1,0 +1,267 @@
+{
+  "model": {
+    "model_name": "lightgbm",
+    "imbalance_strategy": "smote",
+    "params": {
+      "n_estimators": 200,
+      "learning_rate": 0.02177204324720897,
+      "num_leaves": 9,
+      "min_child_samples": 9,
+      "subsample": 0.9675269758466305,
+      "subsample_freq": 1,
+      "colsample_bytree": 0.5818653982655684,
+      "reg_lambda": 8.712736867187033
+    },
+    "calibration_method": "isotonic",
+    "threshold": 0.18,
+    "training_rows": 3999,
+    "positive_class": "high risk (historically rejected, Loan_Status = N)",
+    "cost_false_approval": 5.0,
+    "cost_false_rejection": 1.0
+  },
+  "test": {
+    "rows": 1000,
+    "high_risk_rows": 176,
+    "high_risk_rate": 0.176,
+    "metrics": {
+      "accuracy": 0.837,
+      "precision": 0.521311475409836,
+      "recall": 0.9034090909090909,
+      "f1": 0.6611226611226612,
+      "roc_auc": 0.9254571657105031,
+      "pr_auc": 0.7505809417566641,
+      "brier": 0.07395124956572377,
+      "expected_cost_per_applicant": 0.231,
+      "approval_rate": 0.6950000000000001
+    },
+    "ci95": {
+      "accuracy": {
+        "lower": 0.814,
+        "upper": 0.86
+      },
+      "precision": {
+        "lower": 0.4625278316084608,
+        "upper": 0.5778731874414137
+      },
+      "recall": {
+        "lower": 0.858818909762858,
+        "upper": 0.9459459459459459
+      },
+      "f1": {
+        "lower": 0.6101675478152698,
+        "upper": 0.7058823529411765
+      },
+      "roc_auc": {
+        "lower": 0.9026302853619359,
+        "upper": 0.9468002065156654
+      },
+      "pr_auc": {
+        "lower": 0.690654256214309,
+        "upper": 0.8056182728275786
+      },
+      "brier": {
+        "lower": 0.06334738712202799,
+        "upper": 0.08507995255537137
+      },
+      "expected_cost_per_applicant": {
+        "lower": 0.187,
+        "upper": 0.278025
+      },
+      "approval_rate": {
+        "lower": 0.6669750000000001,
+        "upper": 0.722
+      }
+    },
+    "confusion_matrix": {
+      "good_applicant_approved": 678,
+      "good_applicant_rejected": 146,
+      "risky_applicant_approved": 17,
+      "risky_applicant_rejected": 159
+    },
+    "metrics_at_threshold_0_5": {
+      "accuracy": 0.897,
+      "precision": 0.732484076433121,
+      "recall": 0.6534090909090909,
+      "f1": 0.6906906906906907,
+      "roc_auc": 0.9254571657105031,
+      "pr_auc": 0.7505809417566641,
+      "brier": 0.07395124956572377,
+      "expected_cost_per_applicant": 0.347,
+      "approval_rate": 0.843
+    }
+  },
+  "cross_validation": {
+    "scheme": "StratifiedKFold(5 folds)",
+    "winner_metrics_at_0_5": {
+      "accuracy": {
+        "mean": 0.8749677722152691,
+        "std": 0.006999704487042054
+      },
+      "precision": {
+        "mean": 0.6099678773228185,
+        "std": 0.014904110794462046
+      },
+      "recall": {
+        "mean": 0.8038905775075987,
+        "std": 0.03826803381339178
+      },
+      "f1": {
+        "mean": 0.6933108702105715,
+        "std": 0.02047292865830036
+      },
+      "roc_auc": {
+        "mean": 0.9303777867974103,
+        "std": 0.007675002318430223
+      },
+      "pr_auc": {
+        "mean": 0.7740013964266327,
+        "std": 0.012550055196678393
+      },
+      "brier": {
+        "mean": 0.0835356637181361,
+        "std": 0.0036739297061080213
+      },
+      "expected_cost_per_applicant": {
+        "mean": 0.26307728410513137,
+        "std": 0.031770196520499346
+      },
+      "approval_rate": {
+        "mean": 0.7679464956195244,
+        "std": 0.010413142704657466
+      }
+    },
+    "out_of_fold_at_chosen_threshold": {
+      "accuracy": 0.8457114278569643,
+      "precision": 0.5366470092670598,
+      "recall": 0.9048295454545454,
+      "f1": 0.6737176097303015,
+      "roc_auc": 0.9292428265967719,
+      "pr_auc": 0.7594086032754258,
+      "brier": 0.07327931821000681,
+      "expected_cost_per_applicant": 0.2213053263315829,
+      "approval_rate": 0.7031757939484871
+    },
+    "calibration": {
+      "chosen_method": "isotonic",
+      "scores": {
+        "uncalibrated": {
+          "brier": 0.08353473623033834,
+          "log_loss": 0.2804631677843224
+        },
+        "sigmoid": {
+          "brier": 0.07415384347590864,
+          "log_loss": 0.24242218226931309
+        },
+        "isotonic": {
+          "brier": 0.07327931821000681,
+          "log_loss": 0.26325119214327314
+        }
+      }
+    },
+    "threshold_selection": {
+      "threshold": 0.18,
+      "expected_cost_per_applicant": 0.2213053263315829,
+      "bayes_threshold": 0.16666666666666666,
+      "bayes_threshold_expected_cost_per_applicant": 0.22255563890972743,
+      "default_threshold_expected_cost_per_applicant": 0.34983745936484123
+    }
+  },
+  "noise_ceiling": {
+    "training_split": {
+      "unaffordable_rate": 0.18694284216046145,
+      "roc_auc": 0.9365934094357842,
+      "pr_auc": 0.7651995956849242,
+      "brier": 0.0706221359424517,
+      "expected_cost_per_applicant": 0.21355338834708676
+    },
+    "test_split": {
+      "roc_auc": 0.9346590909090908,
+      "pr_auc": 0.7637514684340011,
+      "brier": 0.07182677136079577
+    }
+  },
+  "baseline_comparison": {
+    "roc_auc": {
+      "baseline": 0.9101321160635482,
+      "final": 0.9254571657105031,
+      "change": 0.015325049646954914,
+      "change_ci95": {
+        "lower": 0.004190632040788511,
+        "upper": 0.027527148434636068
+      }
+    },
+    "pr_auc": {
+      "baseline": 0.7230131696658948,
+      "final": 0.7505809417566641,
+      "change": 0.027567772090769327,
+      "change_ci95": {
+        "lower": -0.0012520474380144028,
+        "upper": 0.058445622216353334
+      }
+    },
+    "recall": {
+      "baseline": 0.6306818181818182,
+      "final": 0.9034090909090909,
+      "change": 0.2727272727272727,
+      "change_ci95": {
+        "lower": 0.21078006149862433,
+        "upper": 0.3425414364640884
+      }
+    },
+    "precision": {
+      "baseline": 0.7207792207792207,
+      "final": 0.521311475409836,
+      "change": -0.19946774536938472,
+      "change_ci95": {
+        "lower": -0.26025837630587095,
+        "upper": -0.14148723727821222
+      }
+    },
+    "f1": {
+      "baseline": 0.6727272727272727,
+      "final": 0.6611226611226612,
+      "change": -0.01160461160461157,
+      "change_ci95": {
+        "lower": -0.07354206308752466,
+        "upper": 0.04793181942079034
+      }
+    },
+    "accuracy": {
+      "baseline": 0.892,
+      "final": 0.837,
+      "change": -0.05500000000000005,
+      "change_ci95": {
+        "lower": -0.08199999999999996,
+        "upper": -0.031000000000000028
+      }
+    },
+    "brier": {
+      "baseline": 0.08230830928310318,
+      "final": 0.07395124956572377,
+      "change": -0.008357059717379406,
+      "change_ci95": {
+        "lower": -0.013843115444245187,
+        "upper": -0.0031374832237933917
+      }
+    },
+    "expected_cost_per_applicant": {
+      "baseline": 0.368,
+      "final": 0.231,
+      "change": -0.13699999999999998,
+      "change_ci95": {
+        "lower": -0.21102500000000002,
+        "upper": -0.06897500000000001
+      }
+    },
+    "approval_rate": {
+      "baseline": 0.846,
+      "final": 0.6950000000000001,
+      "change": -0.1509999999999999,
+      "change_ci95": {
+        "lower": -0.17499999999999993,
+        "upper": -0.12897499999999992
+      }
+    }
+  },
+  "expected_cost_reduction_vs_baseline": 0.3722826086956521
+}
