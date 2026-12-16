@@ -18,16 +18,15 @@ SECONDARY_INK = "#666666"
 GRIDLINE = "#e7e7e7"
 AXIS_LINE = "#c2c2c2"
 REFERENCE_LINE = "#9c9c9c"
+SURFACE = "#ffffff"
 SEQUENTIAL_BLUES = ["#cce3fd", "#84b9f3", "#338ced", "#1b64be", "#0e3d7e"]
 DARK_CELL_SHARE = 0.55
 DPI = 160
 
 
-def new_axes(width: float = 6.0, height: float = 4.5) -> tuple[Figure, Axes]:
-    """Create a figure with recessive grid, thin axes and secondary-ink ticks."""
-    figure, axes = plt.subplots(figsize=(width, height))
-    figure.patch.set_facecolor("#ffffff")
-    axes.set_facecolor("#ffffff")
+def style_axes(axes: Axes) -> None:
+    """Recessive grid, thin axes and secondary-ink ticks."""
+    axes.set_facecolor(SURFACE)
     for side in ["top", "right"]:
         axes.spines[side].set_visible(False)
     for side in ["bottom", "left"]:
@@ -35,6 +34,13 @@ def new_axes(width: float = 6.0, height: float = 4.5) -> tuple[Figure, Axes]:
     axes.tick_params(colors=SECONDARY_INK, labelsize=9)
     axes.grid(color=GRIDLINE, linewidth=0.8)
     axes.set_axisbelow(True)
+
+
+def new_axes(width: float = 6.0, height: float = 4.5) -> tuple[Figure, Axes]:
+    """Create a single-panel figure in the house style."""
+    figure, axes = plt.subplots(figsize=(width, height))
+    figure.patch.set_facecolor(SURFACE)
+    style_axes(axes)
     return figure, axes
 
 
@@ -190,17 +196,47 @@ def plot_feature_importance(importance: dict[str, float], title: str, path: Path
     return save_figure(figure, path)
 
 
-def plot_group_rates(rates: dict[str, float], attribute: str, path: Path) -> Path:
-    """Approval rate per group of one sensitive attribute."""
-    groups = list(rates)
-    values = [rates[group] for group in groups]
-    figure, axes = new_axes(5.5, 3.6)
-    axes.bar(groups, values, color=SERIES[0], width=0.55)
-    axes.grid(axis="x", visible=False)
-    for position, value in enumerate(values):
-        axes.text(
-            position, value, f"{value:.2f}", ha="center", va="bottom", color=PRIMARY_INK, fontsize=9
-        )
-    axes.set_ylim(0, 1.05)
-    label_axes(axes, f"Model approval rate by {attribute}", attribute, "Approval rate")
+def plot_group_approval_rates(rates: dict[str, dict[str, dict[str, float]]], path: Path) -> Path:
+    """Historical and model approval rate per group, one panel per attribute."""
+    series = {"historical": "Historical approval", "model": "Model approval"}
+    figure, panels = plt.subplots(
+        1, len(rates), figsize=(2.2 * len(rates) + 0.6, 3.6), sharey=True, squeeze=False
+    )
+    figure.patch.set_facecolor(SURFACE)
+    for axes, (attribute, groups) in zip(panels[0], rates.items(), strict=True):
+        style_axes(axes)
+        axes.grid(axis="x", visible=False)
+        positions = np.arange(len(groups))
+        for offset, key, color in zip((-0.2, 0.2), series, SERIES[:2], strict=True):
+            values = [groups[group][key] for group in groups]
+            axes.bar(
+                positions + offset,
+                values,
+                width=0.38,
+                color=color,
+                edgecolor=SURFACE,
+                linewidth=1,
+                label=series[key],
+            )
+        axes.set_xticks(positions, [group.replace("_", " ") for group in groups], fontsize=8)
+        axes.set_title(attribute.replace("_", " "), color=PRIMARY_INK, fontsize=10, loc="left")
+        axes.set_ylim(0, 1)
+    panels[0][0].set_ylabel("Approval rate", color=SECONDARY_INK, fontsize=9)
+    handles, labels = panels[0][0].get_legend_handles_labels()
+    figure.legend(
+        handles,
+        labels,
+        loc="upper right",
+        ncols=2,
+        frameon=False,
+        fontsize=9,
+        labelcolor=SECONDARY_INK,
+    )
+    figure.suptitle(
+        "Approval rate by group, held-out test set",
+        x=0.01,
+        ha="left",
+        color=PRIMARY_INK,
+        fontsize=11,
+    )
     return save_figure(figure, path)

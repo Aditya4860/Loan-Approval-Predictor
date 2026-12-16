@@ -1,0 +1,640 @@
+{
+  "threshold": 0.18,
+  "training_rows": 3999,
+  "test_audits": {
+    "Marital_Status": {
+      "by_group": {
+        "No": {
+          "applicants": 347.0,
+          "historical_approval_rate": 0.8040345821325648,
+          "approval_rate": 0.654178674351585,
+          "true_positive_rate": 0.7992831541218638,
+          "false_positive_rate": 0.058823529411764705
+        },
+        "Yes": {
+          "applicants": 653.0,
+          "historical_approval_rate": 0.8346094946401225,
+          "approval_rate": 0.7166921898928025,
+          "true_positive_rate": 0.8348623853211009,
+          "false_positive_rate": 0.12037037037037036
+        }
+      },
+      "gaps": {
+        "approval_rate": {
+          "gap": 0.06251351554121742,
+          "ci95": {
+            "lower": 0.0076880451580513135,
+            "upper": 0.12303702206323339
+          },
+          "p_value": 0.03696303696303696,
+          "p_value_holm": 0.5174825174825175
+        },
+        "true_positive_rate": {
+          "gap": 0.035579231199237116,
+          "ci95": {
+            "lower": 0.002066174652782538,
+            "upper": 0.09124080243224603
+          },
+          "p_value": 0.2217782217782218,
+          "p_value_holm": 1.0
+        },
+        "false_positive_rate": {
+          "gap": 0.06154684095860566,
+          "ci95": {
+            "lower": 0.004461239365473237,
+            "upper": 0.14508953062954802
+          },
+          "p_value": 0.20279720279720279,
+          "p_value_holm": 1.0
+        }
+      },
+      "historical_approval_rate_gap": 0.030574912507557617,
+      "approval_rate_gap_at_0_5": 0.042018438508149014,
+      "small_groups_for_fpr": []
+    },
+    "Dependents": {
+      "by_group": {
+        "0": {
+          "applicants": 544.0,
+          "historical_approval_rate": 0.8198529411764706,
+          "approval_rate": 0.6727941176470589,
+          "true_positive_rate": 0.804932735426009,
+          "false_positive_rate": 0.07142857142857142
+        },
+        "1": {
+          "applicants": 222.0,
+          "historical_approval_rate": 0.8423423423423423,
+          "approval_rate": 0.7252252252252253,
+          "true_positive_rate": 0.8502673796791443,
+          "false_positive_rate": 0.05714285714285714
+        },
+        "2": {
+          "applicants": 146.0,
+          "historical_approval_rate": 0.8287671232876712,
+          "approval_rate": 0.726027397260274,
+          "true_positive_rate": 0.8347107438016529,
+          "false_positive_rate": 0.2
+        },
+        "3+": {
+          "applicants": 88.0,
+          "historical_approval_rate": 0.7954545454545454,
+          "approval_rate": 0.7045454545454546,
+          "true_positive_rate": 0.8428571428571429,
+          "false_positive_rate": 0.16666666666666666
+        }
+      },
+      "gaps": {
+        "approval_rate": {
+          "gap": 0.05323327961321511,
+          "ci95": {
+            "lower": 0.025418380690767017,
+            "upper": 0.16236371041976005
+          },
+          "p_value": 0.7062937062937062,
+          "p_value_holm": 1.0
+        },
+        "true_positive_rate": {
+          "gap": 0.04533464425313538,
+          "ci95": {
+            "lower": 0.027195171387838512,
+            "upper": 0.14182704324778794
+          },
+          "p_value": 0.7422577422577422,
+          "p_value_holm": 1.0
+        },
+        "false_positive_rate": {
+          "gap": 0.14285714285714288,
+          "ci95": {
+            "lower": 0.058303571428571455,
+            "upper": 0.36375598086124394
+          },
+          "p_value": 0.2177822177822178,
+          "p_value_holm": 1.0
+        }
+      },
+      "historical_approval_rate_gap": 0.04688779688779687,
+      "approval_rate_gap_at_0_5": 0.03765898251192379,
+      "small_groups_for_fpr": [
+        "2",
+        "3+"
+      ]
+    },
+    "Education": {
+      "by_group": {
+        "Graduate": {
+          "applicants": 729.0,
+          "historical_approval_rate": 0.8299039780521262,
+          "approval_rate": 0.6899862825788752,
+          "true_positive_rate": 0.8115702479338843,
+          "false_positive_rate": 0.0967741935483871
+        },
+        "Not Graduate": {
+          "applicants": 271.0,
+          "historical_approval_rate": 0.8081180811808119,
+          "approval_rate": 0.7084870848708487,
+          "true_positive_rate": 0.8538812785388128,
+          "false_positive_rate": 0.09615384615384616
+        }
+      },
+      "gaps": {
+        "approval_rate": {
+          "gap": 0.018500802291973484,
+          "ci95": {
+            "lower": 0.0013505327092897211,
+            "upper": 0.07912264209893989
+          },
+          "p_value": 0.5964035964035964,
+          "p_value_holm": 1.0
+        },
+        "true_positive_rate": {
+          "gap": 0.04231103060492847,
+          "ci95": {
+            "lower": 0.002457203200197004,
+            "upper": 0.10185690223528913
+          },
+          "p_value": 0.18181818181818182,
+          "p_value_holm": 1.0
+        },
+        "false_positive_rate": {
+          "gap": 0.0006203473945409349,
+          "ci95": {
+            "lower": 0.0016528925619834762,
+            "upper": 0.10634453526637448
+          },
+          "p_value": 1.0,
+          "p_value_holm": 1.0
+        }
+      },
+      "historical_approval_rate_gap": 0.02178589687131438,
+      "approval_rate_gap_at_0_5": 0.02760188095708127,
+      "small_groups_for_fpr": []
+    },
+    "Property_Area": {
+      "by_group": {
+        "Rural": {
+          "applicants": 266.0,
+          "historical_approval_rate": 0.7819548872180451,
+          "approval_rate": 0.6992481203007519,
+          "true_positive_rate": 0.8509615384615384,
+          "false_positive_rate": 0.15517241379310345
+        },
+        "Semiurban": {
+          "applicants": 391.0,
+          "historical_approval_rate": 0.8695652173913043,
+          "approval_rate": 0.6854219948849105,
+          "true_positive_rate": 0.7823529411764706,
+          "false_positive_rate": 0.0392156862745098
+        },
+        "Urban": {
+          "applicants": 343.0,
+          "historical_approval_rate": 0.8046647230320699,
+          "approval_rate": 0.7026239067055393,
+          "true_positive_rate": 0.8514492753623188,
+          "false_positive_rate": 0.08955223880597014
+        }
+      },
+      "gaps": {
+        "approval_rate": {
+          "gap": 0.0172019118206288,
+          "ci95": {
+            "lower": 0.008687873455388462,
+            "upper": 0.0990356387770597
+          },
+          "p_value": 0.8991008991008991,
+          "p_value_holm": 1.0
+        },
+        "true_positive_rate": {
+          "gap": 0.06909633418584826,
+          "ci95": {
+            "lower": 0.02965029445377124,
+            "upper": 0.14161462357040064
+          },
+          "p_value": 0.1028971028971029,
+          "p_value_holm": 1.0
+        },
+        "false_positive_rate": {
+          "gap": 0.11595672751859365,
+          "ci95": {
+            "lower": 0.03698680276767447,
+            "upper": 0.22228229275665615
+          },
+          "p_value": 0.08391608391608392,
+          "p_value_holm": 1.0
+        }
+      },
+      "historical_approval_rate_gap": 0.08761033017325925,
+      "approval_rate_gap_at_0_5": 0.07784166298098183,
+      "small_groups_for_fpr": []
+    },
+    "Employment_Status": {
+      "by_group": {
+        "Salaried": {
+          "applicants": 807.0,
+          "historical_approval_rate": 0.8401486988847584,
+          "approval_rate": 0.7038413878562577,
+          "true_positive_rate": 0.8259587020648967,
+          "false_positive_rate": 0.06201550387596899
+        },
+        "Self_Employed": {
+          "applicants": 193.0,
+          "historical_approval_rate": 0.7564766839378239,
+          "approval_rate": 0.6580310880829016,
+          "true_positive_rate": 0.8082191780821918,
+          "false_positive_rate": 0.19148936170212766
+        }
+      },
+      "gaps": {
+        "approval_rate": {
+          "gap": 0.045810299773356156,
+          "ci95": {
+            "lower": 0.002346246114900818,
+            "upper": 0.12283369587462109
+          },
+          "p_value": 0.21578421578421578,
+          "p_value_holm": 1.0
+        },
+        "true_positive_rate": {
+          "gap": 0.017739523982704952,
+          "ci95": {
+            "lower": 0.001564849624060226,
+            "upper": 0.08625291456763644
+          },
+          "p_value": 0.6173826173826173,
+          "p_value_holm": 1.0
+        },
+        "false_positive_rate": {
+          "gap": 0.12947385782615867,
+          "ci95": {
+            "lower": 0.01780226771409896,
+            "upper": 0.25779086875626156
+          },
+          "p_value": 0.014985014985014986,
+          "p_value_holm": 0.2247752247752248
+        }
+      },
+      "historical_approval_rate_gap": 0.08367201494693455,
+      "approval_rate_gap_at_0_5": 0.05585196884771215,
+      "small_groups_for_fpr": []
+    }
+  },
+  "training_audits": {
+    "Marital_Status": {
+      "by_group": {
+        "No": {
+          "applicants": 1393.0,
+          "historical_approval_rate": 0.8241206030150754,
+          "approval_rate": 0.7135678391959799,
+          "true_positive_rate": 0.8397212543554007,
+          "false_positive_rate": 0.12244897959183673
+        },
+        "Yes": {
+          "applicants": 2606.0,
+          "historical_approval_rate": 0.8238679969301612,
+          "approval_rate": 0.6976208749040675,
+          "true_positive_rate": 0.8295295761527713,
+          "false_positive_rate": 0.08061002178649238
+        }
+      },
+      "gaps": {
+        "approval_rate": {
+          "gap": 0.015946964291912336,
+          "ci95": {
+            "lower": 0.0008517058171491844,
+            "upper": 0.0459812441018023
+          },
+          "p_value": 0.3096903096903097,
+          "p_value_holm": 1.0
+        },
+        "true_positive_rate": {
+          "gap": 0.01019167820262934,
+          "ci95": {
+            "lower": 0.0005619593117225993,
+            "upper": 0.036906077194619615
+          },
+          "p_value": 0.47152847152847155,
+          "p_value_holm": 1.0
+        },
+        "false_positive_rate": {
+          "gap": 0.04183895780534436,
+          "ci95": {
+            "lower": 0.003332457805807404,
+            "upper": 0.09347232119687611
+          },
+          "p_value": 0.08091908091908091,
+          "p_value_holm": 1.0
+        }
+      },
+      "historical_approval_rate_gap": 0.00025260608491417536,
+      "approval_rate_gap_at_0_5": 0.005857596280933186,
+      "small_groups_for_fpr": []
+    },
+    "Dependents": {
+      "by_group": {
+        "0": {
+          "applicants": 2160.0,
+          "historical_approval_rate": 0.8268518518518518,
+          "approval_rate": 0.7,
+          "true_positive_rate": 0.8303471444568868,
+          "false_positive_rate": 0.07754010695187166
+        },
+        "1": {
+          "applicants": 860.0,
+          "historical_approval_rate": 0.8104651162790698,
+          "approval_rate": 0.7034883720930233,
+          "true_positive_rate": 0.8436154949784792,
+          "false_positive_rate": 0.10429447852760736
+        },
+        "2": {
+          "applicants": 592.0,
+          "historical_approval_rate": 0.8209459459459459,
+          "approval_rate": 0.6959459459459459,
+          "true_positive_rate": 0.8209876543209876,
+          "false_positive_rate": 0.12264150943396226
+        },
+        "3+": {
+          "applicants": 387.0,
+          "historical_approval_rate": 0.8423772609819121,
+          "approval_rate": 0.7312661498708011,
+          "true_positive_rate": 0.843558282208589,
+          "false_positive_rate": 0.13114754098360656
+        }
+      },
+      "gaps": {
+        "approval_rate": {
+          "gap": 0.03532020392485513,
+          "ci95": {
+            "lower": 0.013104721119412015,
+            "upper": 0.09312464034305654
+          },
+          "p_value": 0.47352647352647353,
+          "p_value_holm": 1.0
+        },
+        "true_positive_rate": {
+          "gap": 0.02262784065749157,
+          "ci95": {
+            "lower": 0.013793012713595412,
+            "upper": 0.07655762007107844
+          },
+          "p_value": 0.7202797202797203,
+          "p_value_holm": 1.0
+        },
+        "false_positive_rate": {
+          "gap": 0.0536074340317349,
+          "ci95": {
+            "lower": 0.028656846279978925,
+            "upper": 0.1634663282097388
+          },
+          "p_value": 0.48451548451548454,
+          "p_value_holm": 1.0
+        }
+      },
+      "historical_approval_rate_gap": 0.031912144702842316,
+      "approval_rate_gap_at_0_5": 0.04082687338501301,
+      "small_groups_for_fpr": []
+    },
+    "Education": {
+      "by_group": {
+        "Graduate": {
+          "applicants": 2984.0,
+          "historical_approval_rate": 0.8408176943699732,
+          "approval_rate": 0.7034182305630027,
+          "true_positive_rate": 0.8202471104025508,
+          "false_positive_rate": 0.0863157894736842
+        },
+        "Not Graduate": {
+          "applicants": 1015.0,
+          "historical_approval_rate": 0.774384236453202,
+          "approval_rate": 0.7024630541871921,
+          "true_positive_rate": 0.8740458015267175,
+          "false_positive_rate": 0.11353711790393013
+        }
+      },
+      "gaps": {
+        "approval_rate": {
+          "gap": 0.0009551763758105514,
+          "ci95": {
+            "lower": 0.0006977292552611622,
+            "upper": 0.037935981593295885
+          },
+          "p_value": 0.967032967032967,
+          "p_value_holm": 1.0
+        },
+        "true_positive_rate": {
+          "gap": 0.053798691124166687,
+          "ci95": {
+            "lower": 0.028039702878541035,
+            "upper": 0.08105376116110055
+          },
+          "p_value": 0.001998001998001998,
+          "p_value_holm": 0.02997002997002997
+        },
+        "false_positive_rate": {
+          "gap": 0.027221328430245925,
+          "ci95": {
+            "lower": 0.0017090850370382112,
+            "upper": 0.07470725119252422
+          },
+          "p_value": 0.30569430569430567,
+          "p_value_holm": 1.0
+        }
+      },
+      "historical_approval_rate_gap": 0.06643345791677124,
+      "approval_rate_gap_at_0_5": 0.07180265191035273,
+      "small_groups_for_fpr": []
+    },
+    "Property_Area": {
+      "by_group": {
+        "Rural": {
+          "applicants": 976.0,
+          "historical_approval_rate": 0.8084016393442623,
+          "approval_rate": 0.6885245901639344,
+          "true_positive_rate": 0.8276299112801014,
+          "false_positive_rate": 0.10160427807486631
+        },
+        "Semiurban": {
+          "applicants": 1597.0,
+          "historical_approval_rate": 0.8453350031308704,
+          "approval_rate": 0.7144646211646838,
+          "true_positive_rate": 0.8325925925925926,
+          "false_positive_rate": 0.06882591093117409
+        },
+        "Urban": {
+          "applicants": 1426.0,
+          "historical_approval_rate": 0.8106591865357644,
+          "approval_rate": 0.7005610098176718,
+          "true_positive_rate": 0.8373702422145328,
+          "false_positive_rate": 0.11481481481481481
+        }
+      },
+      "gaps": {
+        "approval_rate": {
+          "gap": 0.025940031000749375,
+          "ci95": {
+            "lower": 0.006860404001489681,
+            "upper": 0.06415492191720741
+          },
+          "p_value": 0.33966033966033965,
+          "p_value_holm": 1.0
+        },
+        "true_positive_rate": {
+          "gap": 0.009740330934431385,
+          "ci95": {
+            "lower": 0.004200778186243299,
+            "upper": 0.0438542224125847
+          },
+          "p_value": 0.8271728271728271,
+          "p_value_holm": 1.0
+        },
+        "false_positive_rate": {
+          "gap": 0.04598890388364073,
+          "ci95": {
+            "lower": 0.013304778627869067,
+            "upper": 0.09824594672093435
+          },
+          "p_value": 0.22877122877122877,
+          "p_value_holm": 1.0
+        }
+      },
+      "historical_approval_rate_gap": 0.03693336378660805,
+      "approval_rate_gap_at_0_5": 0.022931059260703934,
+      "small_groups_for_fpr": []
+    },
+    "Employment_Status": {
+      "by_group": {
+        "Salaried": {
+          "applicants": 3177.0,
+          "historical_approval_rate": 0.8341202392193894,
+          "approval_rate": 0.7066414856783129,
+          "true_positive_rate": 0.8290566037735849,
+          "false_positive_rate": 0.09108159392789374
+        },
+        "Self_Employed": {
+          "applicants": 822.0,
+          "historical_approval_rate": 0.7846715328467153,
+          "approval_rate": 0.6897810218978102,
+          "true_positive_rate": 0.8496124031007752,
+          "false_positive_rate": 0.10734463276836158
+        }
+      },
+      "gaps": {
+        "approval_rate": {
+          "gap": 0.016860463780502655,
+          "ci95": {
+            "lower": 0.0008393839677864729,
+            "upper": 0.0517635268864254
+          },
+          "p_value": 0.3276723276723277,
+          "p_value_holm": 1.0
+        },
+        "true_positive_rate": {
+          "gap": 0.020555799327190316,
+          "ci95": {
+            "lower": 0.001259925654725451,
+            "upper": 0.04966027600100546
+          },
+          "p_value": 0.19880119880119881,
+          "p_value_holm": 1.0
+        },
+        "false_positive_rate": {
+          "gap": 0.01626303884046784,
+          "ci95": {
+            "lower": 0.0013007469669347863,
+            "upper": 0.06850622958992506
+          },
+          "p_value": 0.5474525474525475,
+          "p_value_holm": 1.0
+        }
+      },
+      "historical_approval_rate_gap": 0.04944870637267407,
+      "approval_rate_gap_at_0_5": 0.01279037975963182,
+      "small_groups_for_fpr": []
+    }
+  },
+  "proxy_roc_auc": {
+    "Marital_Status": 0.5071637377767029,
+    "Dependents": 0.5056680140299662,
+    "Education": 0.47896878590578323,
+    "Property_Area": 0.5016356164310565,
+    "Employment_Status": 0.4888638457526611
+  },
+  "unawareness_experiment": {
+    "Education": {
+      "with_attribute": {
+        "approval_rate_gap": 0.0009551763758105514,
+        "pr_auc": 0.7594086032754258,
+        "expected_cost_per_applicant": 0.2213053263315829
+      },
+      "without_attribute": {
+        "approval_rate_gap": 0.014319391434118312,
+        "pr_auc": 0.7432540514443006,
+        "expected_cost_per_applicant": 0.21530382595648911
+      },
+      "change_ci95": {
+        "approval_rate_gap": {
+          "lower": -0.019010716440634175,
+          "upper": 0.02167831590843425
+        },
+        "pr_auc": {
+          "lower": -0.02803290388062208,
+          "upper": -0.0038884652599481062
+        },
+        "expected_cost_per_applicant": {
+          "lower": -0.013753438359589892,
+          "upper": 0.0007501875468867436
+        }
+      }
+    },
+    "Employment_Status": {
+      "with_attribute": {
+        "approval_rate_gap": 0.016860463780502655,
+        "pr_auc": 0.7594086032754258,
+        "expected_cost_per_applicant": 0.2213053263315829
+      },
+      "without_attribute": {
+        "approval_rate_gap": 0.005971294592290843,
+        "pr_auc": 0.7440730809933964,
+        "expected_cost_per_applicant": 0.21580395098774693
+      },
+      "change_ci95": {
+        "approval_rate_gap": {
+          "lower": -0.018025406921140345,
+          "upper": 0.014786611465580317
+        },
+        "pr_auc": {
+          "lower": -0.02515829436063611,
+          "upper": -0.005646273815703107
+        },
+        "expected_cost_per_applicant": {
+          "lower": -0.013503375843960996,
+          "upper": 0.0022505626406601476
+        }
+      }
+    },
+    "Property_Area": {
+      "with_attribute": {
+        "approval_rate_gap": 0.025940031000749375,
+        "pr_auc": 0.7594086032754258,
+        "expected_cost_per_applicant": 0.2213053263315829
+      },
+      "without_attribute": {
+        "approval_rate_gap": 0.022500747246683384,
+        "pr_auc": 0.7400599111275015,
+        "expected_cost_per_applicant": 0.21980495123780946
+      },
+      "change_ci95": {
+        "approval_rate_gap": {
+          "lower": -0.020016487118466927,
+          "upper": 0.019124630133624126
+        },
+        "pr_auc": {
+          "lower": -0.03258678871870061,
+          "upper": -0.005978599794384012
+        },
+        "expected_cost_per_applicant": {
+          "lower": -0.007251812953238318,
+          "upper": 0.003750937734433607
+        }
+      }
+    }
+  }
+}
