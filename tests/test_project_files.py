@@ -1,0 +1,25 @@
+import re
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+REQUIRED_TARGETS = {"install", "train", "evaluate", "api", "app", "test", "lint"}
+
+
+def makefile_targets() -> set[str]:
+    text = (ROOT / "Makefile").read_text()
+    return set(re.findall(r"^([a-z]+):", text, flags=re.MULTILINE))
+
+
+def test_makefile_has_every_required_target() -> None:
+    assert makefile_targets() >= REQUIRED_TARGETS
+
+
+def test_ci_lints_tests_and_reproduces_training_with_make() -> None:
+    workflow = yaml.safe_load((ROOT / ".github" / "workflows" / "ci.yml").read_text())
+    commands = [
+        step["run"] for job in workflow["jobs"].values() for step in job["steps"] if "run" in step
+    ]
+    for target in ["install", "lint", "test", "train", "evaluate"]:
+        assert f"make {target}" in commands

@@ -1,0 +1,63 @@
+.DEFAULT_GOAL := help
+
+VENV ?= .venv
+ifeq ($(OS),Windows_NT)
+BIN := $(VENV)/Scripts
+PYTHON_BOOTSTRAP ?= python
+else
+BIN := $(VENV)/bin
+PYTHON_BOOTSTRAP ?= python3
+endif
+PYTHON := $(BIN)/python
+
+.PHONY: help install train baseline evaluate benchmark fixtures api app test lint format docker clean
+
+help: ## List the available targets
+	@grep -E '^[a-z]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  %-10s %s\n", $$1, $$2}'
+
+install: ## Create .venv and install the package with every extra
+	$(PYTHON_BOOTSTRAP) -m venv $(VENV)
+	$(PYTHON) -m pip install --upgrade pip
+	$(PYTHON) -m pip install -e ".[serve,app,train,dev]"
+
+train: ## Compare, tune, calibrate and cost-tune models; write models/ and reports/cv_results.json
+	$(PYTHON) -m loan_predictor.train
+
+baseline: ## Retrain the legacy recipe on the shared split; write reports/baseline.json
+	$(PYTHON) scripts/evaluate_baseline.py
+
+evaluate: ## Score the test set once, then SHAP importance and the fairness audit
+	$(PYTHON) -m loan_predictor.evaluate
+	$(PYTHON) -m loan_predictor.explain
+	$(PYTHON) -m loan_predictor.fairness
+
+benchmark: ## Measure prediction latency on this machine; write reports/latency.json
+	$(PYTHON) -m scripts.benchmark_latency
+
+fixtures: ## Regenerate the demo CSV and the regression fixture after an intentional retrain
+	$(PYTHON) -m scripts.make_sample_applicants
+	$(PYTHON) -m scripts.make_regression_fixture
+
+api: ## Serve the API on http://localhost:8000 (docs at /docs)
+	$(BIN)/uvicorn api.main:app --reload --port 8000
+
+app: ## Run the Streamlit app on http://localhost:8501
+	$(BIN)/streamlit run app/streamlit_app.py
+
+test: export TEST_SUMMARY_PATH = reports/test_summary.json
+test: ## Run the test suite with coverage; write reports/test_summary.json and reports/coverage.json
+	$(PYTHON) -m pytest --cov --cov-report=term-missing:skip-covered --cov-report=json:reports/coverage.json
+
+lint: ## Check linting and formatting without changing files
+	$(BIN)/ruff check .
+	$(BIN)/ruff format --check .
+
+format: ## Format and auto-fix lint findings
+	$(BIN)/ruff format .
+	$(BIN)/ruff check --fix .
+
+docker: ## Build the image and start the API (8000) and the app (8501)
+	docker compose up --build
+
+clean: ## Remove caches and coverage data
+	rm -rf .pytest_cache .ruff_cache .coverage htmlcov
