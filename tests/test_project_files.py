@@ -23,3 +23,12 @@ def test_ci_lints_tests_and_reproduces_training_with_make() -> None:
     ]
     for target in ["install", "lint", "test", "train", "evaluate"]:
         assert f"make {target}" in commands
+
+
+def test_streamlit_cloud_files_install_the_package_and_lightgbm_runtime() -> None:
+    requirements = (ROOT / "requirements.txt").read_text().split()
+    packages = (ROOT / "packages.txt").read_text().split()
+    assert "-e" in requirements
+    assert ".[app]" in requirements
+    assert "libgomp1" in packages
+    assert (ROOT / "models" / "loan_model.joblib").exists()

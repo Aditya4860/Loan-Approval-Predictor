@@ -10,7 +10,7 @@ PYTHON_BOOTSTRAP ?= python3
 endif
 PYTHON := $(BIN)/python
 
-.PHONY: help install train baseline evaluate benchmark fixtures api app test lint format docker clean
+.PHONY: help install train baseline evaluate docs benchmark fixtures api app test lint format docker clean
 
 help: ## List the available targets
 	@grep -E '^[a-z]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  %-10s %s\n", $$1, $$2}'
@@ -26,10 +26,14 @@ train: ## Compare, tune, calibrate and cost-tune models; write models/ and repor
 baseline: ## Retrain the legacy recipe on the shared split; write reports/baseline.json
 	$(PYTHON) scripts/evaluate_baseline.py
 
-evaluate: ## Score the test set once, then SHAP importance and the fairness audit
+evaluate: ## Score the test set once, then SHAP importance, the fairness audit and the docs
 	$(PYTHON) -m loan_predictor.evaluate
 	$(PYTHON) -m loan_predictor.explain
 	$(PYTHON) -m loan_predictor.fairness
+	$(PYTHON) -m scripts.render_docs
+
+docs: ## Rewrite README.md and RESUME.md from docs/ templates and the reports
+	$(PYTHON) -m scripts.render_docs
 
 benchmark: ## Measure prediction latency on this machine; write reports/latency.json
 	$(PYTHON) -m scripts.benchmark_latency

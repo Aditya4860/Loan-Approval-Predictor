@@ -24,6 +24,7 @@ FAIRNESS_METRICS_PATH = REPORTS_DIR / "fairness_metrics.json"
 LATENCY_PATH = REPORTS_DIR / "latency.json"
 SHAP_IMPORTANCE_PATH = REPORTS_DIR / "shap_importance.json"
 TEST_SUMMARY_PATH = REPORTS_DIR / "test_summary.json"
+COVERAGE_PATH = REPORTS_DIR / "coverage.json"
 
 MLFLOW_TRACKING_URI = (PROJECT_ROOT / "mlruns").as_uri()
 MLFLOW_EXPERIMENT_NAME = "loan-approval-predictor"
