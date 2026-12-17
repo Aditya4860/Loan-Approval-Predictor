@@ -8,6 +8,7 @@ import streamlit as st
 
 from loan_predictor import config
 from loan_predictor.data import RAW_DTYPES
+from loan_predictor.features import invalid_inputs
 from loan_predictor.predict import (
     load_model_bundle,
     missing_columns,
@@ -155,6 +156,26 @@ def read_uploaded_csv(source: Any) -> pd.DataFrame:
     return pd.read_csv(source, dtype={config.DEPENDENTS: RAW_DTYPES[config.DEPENDENTS]})
 
 
+def without_invalid_rows(frame: pd.DataFrame) -> pd.DataFrame:
+    """List rows with invalid values and drop them; blank values stay, the model imputes them."""
+    problems = invalid_inputs(frame)
+    if problems.empty:
+        return frame
+    invalid_rows = problems["row"].unique()
+    st.warning(
+        f"{len(invalid_rows)} of {len(frame)} rows have invalid values and were not scored. "
+        "Fix them and upload the file again. Blank cells are allowed: the model imputes them.",
+        icon=":material/warning:",
+    )
+    st.dataframe(
+        problems.assign(row=frame.index.get_indexer(problems["row"]) + 1),
+        column_config={"row": st.column_config.NumberColumn("Data row", format="%d")},
+        hide_index=True,
+        key="invalid_rows",
+    )
+    return frame.drop(index=invalid_rows)
+
+
 def batch_mode(bundle: dict[str, Any]) -> None:
     """Score every row of an uploaded CSV, or of the bundled sample file."""
     st.caption("Required columns: " + ", ".join(config.FEATURE_COLUMNS))
@@ -166,6 +187,9 @@ def batch_mode(bundle: dict[str, Any]) -> None:
     absent = missing_columns(frame)
     if absent:
         st.error(f"Missing required columns: {', '.join(absent)}", icon=":material/error:")
+        return
+    frame = without_invalid_rows(frame)
+    if frame.empty:
         return
     table = predictions_table(frame, bundle)
     approved = int((table["decision"] == "approve").sum())

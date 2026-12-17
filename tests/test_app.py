@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import joblib
+import pandas as pd
 import pytest
 import streamlit as st
 from streamlit.testing.v1 import AppTest
@@ -72,3 +73,23 @@ def test_what_if_mode_handles_categorical_changes(app: AppTest) -> None:
     app.selectbox(key="new_credit").select("Does not meet guidelines").run()
     assert not app.exception
     assert app.warning
+
+
+def test_batch_mode_lists_invalid_rows_and_scores_the_rest(
+    app: AppTest, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    sample = pd.read_csv(config.SAMPLE_BATCH_PATH, dtype=str).head(4)
+    sample.loc[1, config.APPLICANT_INCOME] = "-100"
+    sample.loc[2, config.PROPERTY_AREA] = "Metro"
+    upload = tmp_path / "applicants.csv"
+    sample.to_csv(upload, index=False)
+    monkeypatch.setattr(config, "SAMPLE_BATCH_PATH", upload)
+    app.run()
+    app.segmented_control(key="mode").set_value("Batch CSV").run()
+    app.button(key="use_sample").click().run()
+    assert not app.exception
+    assert "2 of 4 rows have invalid values" in app.warning[0].value
+    problems, scored = app.dataframe[0].value, app.dataframe[1].value
+    assert list(problems["row"]) == [2, 3]
+    assert list(problems["column"]) == [config.APPLICANT_INCOME, config.PROPERTY_AREA]
+    assert len(scored) == 2

@@ -17,6 +17,15 @@ SKEWED_COLUMNS = [*config.RAW_NUMERIC_COLUMNS[:3], TOTAL_MONTHLY_INCOME, EMI, DT
 UNSKEWED_COLUMNS = [config.LOAN_TERM, config.CREDIT_HISTORY, CREDIT_HISTORY_MISSING]
 CLEANED_COLUMNS = [*config.FEATURE_COLUMNS, CREDIT_HISTORY_MISSING]
 VALID_CREDIT_HISTORY = {0.0, 1.0}
+EXPECTED_VALUES = {
+    config.APPLICANT_INCOME: "a number, at least 0",
+    config.COAPPLICANT_INCOME: "a number, at least 0",
+    config.LOAN_AMOUNT: "a number above 0 (₹ thousands)",
+    config.LOAN_TERM: "a number of months above 0",
+    config.CREDIT_HISTORY: "1 (meets guidelines) or 0 (does not)",
+    **{column: "one of " + ", ".join(levels) for column, levels in config.CATEGORY_LEVELS.items()},
+}
+INVALID_INPUT_COLUMNS = ["row", "column", "value", "expected"]
 PREPROCESSING_STEPS = ("clean", "impute", "engineer", "encode")
 
 
@@ -104,6 +113,29 @@ def clean_raw_inputs(frame: pd.DataFrame) -> pd.DataFrame:
         cleaned[column] = mapped.astype(object)
     cleaned[CREDIT_HISTORY_MISSING] = cleaned[config.CREDIT_HISTORY].isna().astype(float)
     return cleaned[CLEANED_COLUMNS]
+
+
+def is_blank(values: pd.Series) -> pd.Series:
+    """True where a raw value is absent or an empty string."""
+    return values.isna() | (values.astype(str).str.strip() == "")
+
+
+def invalid_inputs(frame: pd.DataFrame) -> pd.DataFrame:
+    """Present values that the cleaning step would discard, one row per problem; blanks are fine."""
+    cleaned = clean_raw_inputs(frame)
+    problems = [
+        {
+            "row": index,
+            "column": column,
+            "value": str(frame.at[index, column]),
+            "expected": EXPECTED_VALUES[column],
+        }
+        for column in config.FEATURE_COLUMNS
+        for index in frame.index[~is_blank(frame[column]) & cleaned[column].isna()]
+    ]
+    return pd.DataFrame(problems, columns=INVALID_INPUT_COLUMNS).sort_values(
+        ["row", "column"], ignore_index=True
+    )
 
 
 def cleaned_feature_names(transformer: object, input_features: object) -> list[str]:

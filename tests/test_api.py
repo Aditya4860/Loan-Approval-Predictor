@@ -1,10 +1,12 @@
+import typing
 from collections.abc import Iterator
 
 import pytest
 from fastapi.testclient import TestClient
 
 from api.main import app
-from api.schemas import EXAMPLE_APPLICANT
+from api.schemas import EXAMPLE_APPLICANT, FIELD_TO_COLUMN, Applicant
+from loan_predictor import config
 
 
 def raise_missing_model() -> dict:
@@ -111,3 +113,10 @@ def test_missing_model_returns_service_unavailable(monkeypatch: pytest.MonkeyPat
     assert "make train" in prediction.json()["detail"]
     assert health.status_code == 503
     assert health.json()["model_loaded"] is False
+
+
+def test_api_category_choices_match_the_model_categories() -> None:
+    for field, column in FIELD_TO_COLUMN.items():
+        if column in config.CATEGORY_LEVELS:
+            annotation = Applicant.model_fields[field].annotation
+            assert set(typing.get_args(annotation)) == set(config.CATEGORY_LEVELS[column])

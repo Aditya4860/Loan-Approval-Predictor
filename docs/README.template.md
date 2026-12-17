@@ -94,7 +94,7 @@ curl -X POST http://localhost:8000/predict -H "Content-Type: application/json" -
   "property_area": "Semiurban"}'
 ```
 
-The response holds the decision, calibrated risk and approval probabilities, the threshold, EMI, debt-to-income and loan-to-income ratios, and the top three reasons, for example `"Credit history (meets guidelines) decreased the risk"`. Invalid input returns 422 with every bad field listed. On the development laptop, median latency for one prediction including SHAP reasons is {{latency:single_prediction_in_process.p50_ms|.0f}} ms (`reports/latency.json`).
+The response holds the decision, calibrated risk and approval probabilities, the threshold, EMI, debt-to-income and loan-to-income ratios, and the top three reasons, for example `"Credit history (meets guidelines) decreased the risk"`. Invalid input returns 422 with every bad field listed. The app's batch CSV mode uses the same rules: rows with an invalid value, such as a negative income or an unknown property area, are listed and left unscored. Blank cells are allowed because the model imputes them. On the development laptop, median latency for one prediction including SHAP reasons is {{latency:single_prediction_in_process.p50_ms|.0f}} ms (`reports/latency.json`).
 
 ## How it works
 

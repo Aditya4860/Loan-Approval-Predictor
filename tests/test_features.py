@@ -15,6 +15,7 @@ from loan_predictor.features import (
     compute_dti,
     compute_emi,
     compute_lti,
+    invalid_inputs,
     safe_ratio,
     total_monthly_income,
 )
@@ -140,3 +141,51 @@ def test_clean_raw_inputs_flags_missing_credit_history(applicant_frame: pd.DataF
 
 def test_clean_raw_inputs_returns_expected_columns(applicant_frame: pd.DataFrame) -> None:
     assert list(clean_raw_inputs(applicant_frame).columns) == CLEANED_COLUMNS
+
+
+def test_invalid_inputs_is_empty_for_valid_rows(applicant_frame: pd.DataFrame) -> None:
+    assert invalid_inputs(applicant_frame).empty
+
+
+@pytest.mark.parametrize(
+    ("column", "value"),
+    [
+        (config.APPLICANT_INCOME, -5000),
+        (config.APPLICANT_INCOME, "abc"),
+        (config.LOAN_AMOUNT, 0),
+        (config.LOAN_TERM, 0),
+        (config.CREDIT_HISTORY, 2),
+        (config.PROPERTY_AREA, "Metro"),
+        (config.MARITAL_STATUS, "maybe"),
+    ],
+)
+def test_invalid_inputs_names_the_row_and_column(
+    applicant_frame: pd.DataFrame, column: str, value: object
+) -> None:
+    frame = pd.concat([applicant_frame, applicant_frame], ignore_index=True).astype(object)
+    frame.loc[1, column] = value
+    problems = invalid_inputs(frame)
+    assert problems[["row", "column", "value"]].to_dict("records") == [
+        {"row": 1, "column": column, "value": str(value)}
+    ]
+    assert problems.loc[0, "expected"]
+
+
+@pytest.mark.parametrize("blank", [None, np.nan, "", "  "])
+def test_invalid_inputs_allows_blanks_because_the_model_imputes_them(
+    applicant_frame: pd.DataFrame, blank: object
+) -> None:
+    frame = applicant_frame.astype(object)
+    for column in [config.LOAN_AMOUNT, config.CREDIT_HISTORY, config.PROPERTY_AREA]:
+        frame.loc[0, column] = blank
+    assert invalid_inputs(frame).empty
+
+
+def test_invalid_inputs_accepts_spellings_the_cleaner_understands(
+    applicant_frame: pd.DataFrame,
+) -> None:
+    frame = applicant_frame.astype(object)
+    frame.loc[0, config.DEPENDENTS] = "5"
+    frame.loc[0, config.PROPERTY_AREA] = " semiurban "
+    frame.loc[0, config.CREDIT_HISTORY] = "1.0"
+    assert invalid_inputs(frame).empty
