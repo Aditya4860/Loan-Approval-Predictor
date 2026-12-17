@@ -34,7 +34,7 @@ def test_single_mode_shows_reasons_for_approvals_and_rejections(
 ) -> None:
     app.run()
     assert not app.exception
-    app.selectbox(key="single_credit").select(credit_choice).run()
+    app.selectbox(key="single_credit").select(credit_choice)
     app.button[0].click().run()
     assert not app.exception
     banners = [element.value for element in [*app.success, *app.error]]
