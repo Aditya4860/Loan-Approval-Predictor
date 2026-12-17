@@ -179,6 +179,8 @@ Two checks tell a user when a prediction rests on unfamiliar inputs. Both use re
 
 `make evaluate` writes these figures to `reports/monitoring.json`. Labels are not used, because in production the outcome of a loan is known only months later.
 
+**Decision log.** Set `LOAN_PREDICTOR_DECISION_LOG=logs/decisions.jsonl` before starting the API, and every decision is appended as one JSON line. Each line holds the time, the model version, the inputs, the risk, the decision and any out-of-range inputs. `make drift LOG=logs/decisions.jsonl` then runs the same PSI check on the logged traffic, as a scheduled monitoring job would. Logging is off by default because the inputs include incomes, and `logs/` is excluded from git and from the Docker image.
+
 ## Results
 
 ### Test set (scored once)
@@ -291,7 +293,7 @@ src/loan_predictor/   config, data, features, estimators, train, tracking, evalu
                       metrics, explain, fairness, predict, plots, synthetic
 api/                  FastAPI service (main.py, schemas.py)
 app/                  Streamlit app (single applicant, batch CSV, what-if)
-tests/                pytest suite (295 tests, 95% line coverage)
+tests/                pytest suite (305 tests, 95% line coverage)
 scripts/              baseline, latency benchmark, fixtures, docs rendering
 reports/              metrics, figures, fairness report (all generated)
 models/               the trained artifact

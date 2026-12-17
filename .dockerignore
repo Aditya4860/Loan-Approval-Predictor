@@ -20,3 +20,4 @@ data/processed
 reports/figures
 .env
 .env.*
+logs

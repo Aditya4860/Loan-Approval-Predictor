@@ -40,7 +40,7 @@ def bucket_shares(buckets: pd.Series) -> dict[str, float]:
     return {str(key): float(share) for key, share in buckets.value_counts(normalize=True).items()}
 
 
-def buckets_for(feature: str, values: pd.Series, edges: list[float] | None) -> pd.Series:
+def buckets_for(values: pd.Series, edges: list[float] | None) -> pd.Series:
     """Numeric features use training edges; categorical ones use their levels."""
     return categorical_buckets(values) if edges is None else numeric_buckets(values, edges)
 
@@ -51,7 +51,7 @@ def reference_distribution(features: pd.DataFrame) -> dict[str, dict[str, Any]]:
     reference = {}
     for feature in [*RANGE_CHECKED_FEATURES, *DRIFT_CATEGORICAL_FEATURES]:
         edges = numeric_edges(values[feature]) if feature in RANGE_CHECKED_FEATURES else None
-        shares = bucket_shares(buckets_for(feature, values[feature], edges))
+        shares = bucket_shares(buckets_for(values[feature], edges))
         reference[feature] = {"edges": edges, "shares": shares}
     return reference
 
@@ -88,7 +88,7 @@ def drift_report(frame: pd.DataFrame, reference: dict[str, dict[str, Any]]) -> d
     values = comparable_values(frame)
     features = []
     for feature, stored in reference.items():
-        actual = bucket_shares(buckets_for(feature, values[feature], stored["edges"]))
+        actual = bucket_shares(buckets_for(values[feature], stored["edges"]))
         psi = population_stability_index(stored["shares"], actual)
         features.append(
             {

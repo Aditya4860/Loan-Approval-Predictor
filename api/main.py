@@ -17,6 +17,7 @@ from api.schemas import (
     Prediction,
 )
 from loan_predictor import __version__
+from loan_predictor.decision_log import log_decisions_if_enabled
 from loan_predictor.drift import drift_report
 from loan_predictor.predict import load_model_bundle, predict_applicant, predict_applicants
 
@@ -92,14 +93,19 @@ def health() -> JSONResponse:
 @app.post("/predict", response_model=Prediction)
 def predict(applicant: Applicant, bundle: ModelBundle) -> Prediction:
     """Score one application and explain the decision."""
-    return Prediction(**predict_applicant(applicant.to_model_input(), bundle))
+    inputs = applicant.to_model_input()
+    result = predict_applicant(inputs, bundle)
+    log_decisions_if_enabled(pd.DataFrame([inputs]), [result], bundle)
+    return Prediction(**result)
 
 
 @app.post("/predict/batch", response_model=BatchResponse)
 def predict_batch(request: BatchRequest, bundle: ModelBundle) -> BatchResponse:
     """Score many applications in one call; results keep the request order."""
     frame = pd.DataFrame([applicant.to_model_input() for applicant in request.applicants])
-    predictions = [Prediction(**result) for result in predict_applicants(frame, bundle)]
+    results = predict_applicants(frame, bundle)
+    log_decisions_if_enabled(frame, results, bundle)
+    predictions = [Prediction(**result) for result in results]
     approved = sum(prediction.approved for prediction in predictions)
     return BatchResponse(
         predictions=predictions,

@@ -153,6 +153,8 @@ Two checks tell a user when a prediction rests on unfamiliar inputs. Both use re
 
 `make evaluate` writes these figures to `reports/monitoring.json`. Labels are not used, because in production the outcome of a loan is known only months later.
 
+**Decision log.** Set `LOAN_PREDICTOR_DECISION_LOG=logs/decisions.jsonl` before starting the API, and every decision is appended as one JSON line. Each line holds the time, the model version, the inputs, the risk, the decision and any out-of-range inputs. `make drift LOG=logs/decisions.jsonl` then runs the same PSI check on the logged traffic, as a scheduled monitoring job would. Logging is off by default because the inputs include incomes, and `logs/` is excluded from git and from the Docker image.
+
 ## Results
 
 ### Test set (scored once)

@@ -1,3 +1,4 @@
+import argparse
 import json
 from pathlib import Path
 from typing import Any
@@ -6,6 +7,7 @@ import pandas as pd
 
 from loan_predictor import config
 from loan_predictor.data import load_test_frame
+from loan_predictor.decision_log import read_logged_inputs
 from loan_predictor.drift import STABLE, drift_report
 from loan_predictor.predict import load_model_bundle, predict_applicants
 
@@ -58,8 +60,26 @@ def write_monitoring_summary(summary: dict[str, Any], path: Path) -> None:
     path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
 
+def logged_traffic_report(log_path: Path, bundle: dict[str, Any]) -> dict[str, Any]:
+    """Drift of the applicants in a decision log against the training applicants."""
+    return drift_report(read_logged_inputs(log_path), bundle.get("reference_distribution", {}))
+
+
+def print_drift_table(report: dict[str, Any]) -> None:
+    """One line per input, largest shift first."""
+    print(f"{report['rows']} logged applicants. {report['detail']}")
+    for item in report.get("features", []):
+        print(f"  {item['label']:<28} PSI {item['psi']:>7.3f}  {item['level']}")
+
+
 def main() -> None:
-    """Check drift and range flags on the held-out features; labels are not used."""
+    """Check drift and range flags on the held-out features, or drift of a decision log."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--decision-log", type=Path, help="JSON-lines log written by the API.")
+    arguments = parser.parse_args()
+    if arguments.decision_log is not None:
+        print_drift_table(logged_traffic_report(arguments.decision_log, load_model_bundle()))
+        return
     features = load_test_frame()[config.FEATURE_COLUMNS]
     summary = monitoring_summary(features, load_model_bundle())
     write_monitoring_summary(summary, config.MONITORING_PATH)

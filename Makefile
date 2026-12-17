@@ -10,7 +10,7 @@ PYTHON_BOOTSTRAP ?= python3
 endif
 PYTHON := $(BIN)/python
 
-.PHONY: help install train baseline evaluate docs benchmark fixtures api app test lint format docker smoke clean
+.PHONY: help install train baseline evaluate docs benchmark fixtures api app test lint format docker smoke drift clean
 
 help: ## List the available targets
 	@grep -E '^[a-z]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  %-10s %s\n", $$1, $$2}'
@@ -71,6 +71,9 @@ smoke: ## Build and start both containers, check them over HTTP, then stop them
 	if [ $$status -ne 0 ]; then docker compose ps; docker compose logs --tail 100; fi; \
 	docker compose down; \
 	exit $$status
+
+drift: ## Drift of logged API traffic against training: make drift LOG=logs/decisions.jsonl
+	$(PYTHON) -m loan_predictor.monitoring --decision-log $(LOG)
 
 clean: ## Remove caches and coverage data
 	rm -rf .pytest_cache .ruff_cache .coverage htmlcov

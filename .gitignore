@@ -33,3 +33,6 @@ data/processed/
 models/*.joblib
 !models/loan_model.joblib
 models/*.pkl
+
+logs/
+*.jsonl
