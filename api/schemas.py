@@ -91,6 +91,9 @@ class Prediction(BaseModel):
     dti: float = Field(description="EMI divided by total monthly income.")
     lti: float = Field(description="Loan divided by total annual income.")
     reasons: list[Reason]
+    contributions: list[Reason] = Field(
+        default_factory=list, description="Every input's SHAP contribution, largest first."
+    )
     unusual_inputs: list[UnusualInput] = Field(
         default_factory=list,
         description="Inputs outside the 1st to 99th percentile of training applicants.",
@@ -130,6 +133,32 @@ class BatchResponse(BaseModel):
     approved_count: int
     rejected_count: int
     drift: DriftReport
+
+
+class RecourseChange(BaseModel):
+    """One input to change, from its current value to the suggested one."""
+
+    feature: str
+    label: str
+    current: float | None
+    suggested: float
+    text: str
+
+
+class RecourseOption(BaseModel):
+    """A set of changes that the model would approve."""
+
+    changes: list[RecourseChange]
+    approval_probability: float
+    text: str
+
+
+class RecourseResponse(BaseModel):
+    """The smallest changes the applicant controls that turn a rejection into an approval."""
+
+    already_approved: bool
+    detail: str
+    options: list[RecourseOption]
 
 
 class Health(BaseModel):

@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Any
 
 from loan_predictor import config
+from loan_predictor.dashboard import METRIC_LABELS
 from loan_predictor.fairness import (
     changed_beyond_noise,
     compact_table,
@@ -44,17 +45,6 @@ STRATEGY_PHRASES = {
     "class_weight": "class weights",
     "random_oversampling": "random oversampling",
     "smote": "SMOTE oversampling",
-}
-METRIC_LABELS = {
-    "roc_auc": "ROC-AUC",
-    "pr_auc": "PR-AUC (high-risk class)",
-    "brier": "Brier score (lower is better)",
-    "recall": "Recall: risky applicants rejected",
-    "precision": "Precision: rejections that were risky",
-    "f1": "F1",
-    "accuracy": "Accuracy",
-    "expected_cost_per_applicant": "Expected cost per applicant (lower is better)",
-    "approval_rate": "Approval rate",
 }
 CALIBRATION_LABELS = {
     "uncalibrated": "Uncalibrated",

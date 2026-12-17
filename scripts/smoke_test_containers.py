@@ -128,6 +128,22 @@ def check_api_rejects_invalid_input() -> str:
     return f"422 naming {', '.join(fields)}"
 
 
+def check_api_suggests_recourse() -> str:
+    rejected = {**EXAMPLE_APPLICANT, "loan_amount": 120, "applicant_income": 3000}
+    status, body = http_json(f"{API_URL}/recourse", rejected)
+    require(status == 200, f"/recourse returned {status}: {body}")
+    require(not body["already_approved"], "expected a rejection to need recourse")
+    for option in body["options"]:
+        changed = {change["feature"]: change["suggested"] for change in option["changes"]}
+        applicant = {**rejected, **{COLUMN_TO_FIELD[key]: value for key, value in changed.items()}}
+        if applicant.get("credit_history") is not None:
+            applicant["credit_history"] = int(applicant["credit_history"])
+        applicant["loan_term_months"] = int(applicant["loan_term_months"])
+        status, rescored = http_json(f"{API_URL}/predict", applicant)
+        require(rescored["decision"] == "approve", f"suggestion not approved: {option['text']}")
+    return f"{len(body['options'])} suggestion(s), each approved when applied"
+
+
 def check_app_health() -> str:
     status, body = http_request(f"{APP_URL}/_stcore/health")
     require(status == 200 and body.strip() == "ok", f"app health returned {status}: {body}")
@@ -145,6 +161,7 @@ CHECKS: list[Callable[[], str]] = [
     check_api_predicts_with_reasons,
     check_api_matches_regression_fixture,
     check_api_rejects_invalid_input,
+    check_api_suggests_recourse,
     check_app_health,
     check_app_serves_page,
 ]

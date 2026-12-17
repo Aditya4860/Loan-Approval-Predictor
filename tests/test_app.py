@@ -8,6 +8,8 @@ from streamlit.testing.v1 import AppTest
 
 from loan_predictor import config
 from loan_predictor.data import load_test_frame
+from loan_predictor.decision_log import append_decisions
+from loan_predictor.predict import predict_applicants
 
 APP_PATH = Path(__file__).resolve().parents[1] / "app" / "streamlit_app.py"
 
@@ -127,3 +129,66 @@ def test_batch_mode_explains_why_small_batches_skip_drift(app: AppTest) -> None:
     app.segmented_control(key="mode").set_value("Batch CSV").run()
     app.button(key="use_sample").click().run()
     assert any("at least" in element.value for element in app.caption)
+
+
+def test_a_rejection_offers_recourse_a_letter_and_joins_the_history(app: AppTest) -> None:
+    app.run()
+    app.selectbox(key="single_credit").select("Does not meet guidelines")
+    app.button[0].click().run()
+    assert not app.exception
+    headings = [element.value for element in app.subheader]
+    assert "How to get approved" in headings
+    assert "Applicants scored this session (1)" in headings
+    assert len(app.get("download_button")) == 1
+    app.button(key="clear_history").click().run()
+    assert not [element.value for element in app.subheader if "session" in element.value]
+
+
+def test_model_insights_tab_shows_metrics_and_the_cost_explorer(app: AppTest) -> None:
+    app.run()
+    app.segmented_control(key="mode").set_value("Model insights").run()
+    assert not app.exception
+    assert "What if the costs were different?" in [element.value for element in app.subheader]
+    app.slider(key="cost_false_approval").set_value(10.0).run()
+    assert not app.exception
+    labels = [metric.label for metric in app.metric]
+    assert "Theoretical threshold" in labels
+    theory = next(metric for metric in app.metric if metric.label == "Theoretical threshold")
+    assert theory.value == f"{1 / 11:.2f}"
+
+
+def test_fairness_tab_switches_between_audits(app: AppTest) -> None:
+    app.run()
+    app.segmented_control(key="mode").set_value("Fairness").run()
+    assert not app.exception
+    assert "Largest gap per attribute and rate" in [element.value for element in app.subheader]
+    assert len(app.dataframe) == 2
+    app.segmented_control(key="fairness_audit").set_value("Training set, out-of-fold").run()
+    assert not app.exception
+
+
+def test_monitoring_tab_summarises_the_api_decision_log(
+    app: AppTest, tree_bundle: dict, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    log = tmp_path / "decisions.jsonl"
+    frame = load_test_frame().head(config.DRIFT_MIN_ROWS)[config.FEATURE_COLUMNS]
+    append_decisions(log, frame, predict_applicants(frame, tree_bundle), tree_bundle)
+    monkeypatch.setenv(config.DECISION_LOG_ENV, str(log))
+    app.run()
+    app.segmented_control(key="mode").set_value("Monitoring").run()
+    assert not app.exception
+    decisions = next(metric for metric in app.metric if metric.label == "Decisions")
+    assert decisions.value == str(config.DRIFT_MIN_ROWS)
+    assert "Do logged applicants look like the training data?" in [
+        element.value for element in app.subheader
+    ]
+
+
+def test_monitoring_tab_explains_how_to_start_logging(
+    app: AppTest, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.delenv(config.DECISION_LOG_ENV, raising=False)
+    app.run()
+    app.segmented_control(key="mode").set_value("Monitoring").run()
+    assert not app.exception
+    assert config.DECISION_LOG_ENV in app.info[0].value

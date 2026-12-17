@@ -12,8 +12,8 @@ Python · scikit-learn · LightGBM · imbalanced-learn · Optuna · MLflow · SH
 
 - Rebuilt a loan-approval model on synthetic data (3,999 training and 1,000 held-out applicants) as a leak-free scikit-learn pipeline, comparing 3 model families × 4 imbalance strategies with stratified 5-fold CV and Optuna; the selected LightGBM reached held-out ROC-AUC 0.925 and PR-AUC 0.751, within 0.013 PR-AUC of the best achievable on this data.
 - Calibrated probabilities (out-of-fold Brier 0.084 → 0.073) and set the approval threshold from a 5:1 cost matrix, cutting expected cost per applicant by 37% against the original model on the same test set (paired 95% CI of the change -0.211 to -0.069) and raising the share of risky applicants caught from 63% to 90%.
-- Served every prediction with its top 3 SHAP reasons through a FastAPI service with Pydantic validation and a Streamlit app (single, batch and what-if modes), at 54 ms median latency on a laptop, explanations included. Each prediction flags inputs outside the training range, and each batch reports input drift as a PSI per input.
-- Audited approval and error rates across 5 applicant attributes with Fairlearn, bootstrap intervals, permutation tests and Holm correction; shipped with 305 pytest tests (95% line coverage), GitHub Actions CI, a non-root Docker image and MLflow experiment tracking.
+- Served every prediction with its top 3 SHAP reasons through a FastAPI service with Pydantic validation and a Streamlit app (single, batch and what-if modes), at 57 ms median latency on a laptop, explanations included. Rejections come with the smallest changes the applicant controls that the model would approve, and a downloadable decision letter. Each prediction flags inputs outside the training range, and each batch reports input drift as a PSI per input.
+- Audited approval and error rates across 5 applicant attributes with Fairlearn, bootstrap intervals, permutation tests and Holm correction; shipped with 353 pytest tests (95% line coverage), GitHub Actions CI, a non-root Docker image and MLflow experiment tracking.
 
 ## 30-second pitch
 

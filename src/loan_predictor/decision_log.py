@@ -11,6 +11,13 @@ import pandas as pd
 from loan_predictor import config
 
 WRITE_LOCK = threading.Lock()
+LOG_COLUMNS = [
+    "logged_at",
+    "decision",
+    "risk_probability",
+    "unusual_inputs",
+    *config.FEATURE_COLUMNS,
+]
 
 
 def decision_log_path() -> Path | None:
@@ -67,8 +74,55 @@ def log_decisions_if_enabled(
         append_decisions(path, frame, results, bundle)
 
 
+def read_records(lines: list[str]) -> list[dict[str, Any]]:
+    """Parsed log records, skipping blank lines."""
+    return [json.loads(line) for line in lines if line.strip()]
+
+
 def read_logged_inputs(path: Path) -> pd.DataFrame:
     """The applicant inputs of every logged decision, as a frame the model can read."""
-    lines = path.read_text(encoding="utf-8").splitlines()
-    records = [json.loads(line)["inputs"] for line in lines if line.strip()]
-    return pd.DataFrame(records, columns=config.FEATURE_COLUMNS)
+    records = read_records(path.read_text(encoding="utf-8").splitlines())
+    return pd.DataFrame([record["inputs"] for record in records], columns=config.FEATURE_COLUMNS)
+
+
+def decision_log_frame(lines: list[str]) -> pd.DataFrame:
+    """One row per logged decision: time, outcome, risk, range flags and the inputs."""
+    records = read_records(lines)
+    frame = pd.DataFrame(
+        [
+            {
+                "logged_at": record["logged_at"],
+                "decision": record["decision"],
+                "risk_probability": record["risk_probability"],
+                "unusual_inputs": len(record["unusual_inputs"]),
+                **record["inputs"],
+            }
+            for record in records
+        ],
+        columns=LOG_COLUMNS,
+    )
+    frame["logged_at"] = pd.to_datetime(frame["logged_at"], utc=True)
+    return frame
+
+
+def decision_log_summary(log: pd.DataFrame) -> dict[str, Any]:
+    """Headline numbers for a decision log."""
+    if log.empty:
+        return {"decisions": 0}
+    return {
+        "decisions": len(log),
+        "approval_rate": float((log["decision"] == "approve").mean()),
+        "mean_risk": float(log["risk_probability"].mean()),
+        "share_with_unusual_inputs": float((log["unusual_inputs"] > 0).mean()),
+        "first": log["logged_at"].min(),
+        "last": log["logged_at"].max(),
+    }
+
+
+def decisions_by_day(log: pd.DataFrame) -> pd.DataFrame:
+    """Decisions and approval rate per calendar day (UTC)."""
+    day = log["logged_at"].dt.floor("D")
+    grouped = log.assign(day=day, approved=log["decision"] == "approve").groupby("day")
+    return grouped.agg(
+        decisions=("decision", "size"), approval_rate=("approved", "mean")
+    ).reset_index()

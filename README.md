@@ -54,8 +54,8 @@ flowchart LR
     evaluate --> reports[("reports/")]
     reports --> fairness["Fairness audit"]
     artifact --> predict["loan_predictor.predict<br/>scores + SHAP reasons"]
-    predict --> api["FastAPI<br/>/predict, /predict/batch"]
-    predict --> app["Streamlit<br/>single, batch, what-if"]
+    predict --> api["FastAPI<br/>/predict, /predict/batch, /recourse"]
+    predict --> app["Streamlit<br/>predict, batch, what-if,<br/>insights, fairness, monitoring"]
 ```
 
 One scikit-learn `Pipeline` (clean → impute → engineer features → encode → model) is fitted on training data only and saved inside the model file, so training, the API and the app run identical preprocessing.
@@ -94,7 +94,22 @@ curl -X POST http://localhost:8000/predict -H "Content-Type: application/json" -
   "property_area": "Semiurban"}'
 ```
 
-The response holds the decision, calibrated risk and approval probabilities, the threshold, EMI, debt-to-income and loan-to-income ratios, and the top three reasons, for example `"Credit history (meets guidelines) decreased the risk"`. It also lists any input outside the range most training applicants had. Invalid input returns 422 with every bad field listed. The app's batch CSV mode uses the same rules: rows with an invalid value, such as a negative income or an unknown property area, are listed and left unscored. Blank cells are allowed because the model imputes them. For batches of 100 rows or more (`DRIFT_MIN_ROWS` in `config.py`), `/predict/batch` and the batch mode also report input drift: the Population Stability Index (PSI) of each input against the training applicants, using training deciles for numeric inputs and levels for categorical ones. A PSI under 0.1 reads as stable, 0.1 to 0.25 as a moderate shift, and above 0.25 as a major shift. The reference distributions are saved with the model. On the development laptop, median latency for one prediction including SHAP reasons is 54 ms (`reports/latency.json`).
+The response holds the decision, calibrated risk and approval probabilities, the threshold, EMI, debt-to-income and loan-to-income ratios, and the top three reasons, for example `"Credit history (meets guidelines) decreased the risk"`. It also lists any input outside the range most training applicants had. Invalid input returns 422 with every bad field listed. The app's batch CSV mode uses the same rules: rows with an invalid value, such as a negative income or an unknown property area, are listed and left unscored. Blank cells are allowed because the model imputes them. For batches of 100 rows or more (`DRIFT_MIN_ROWS` in `config.py`), `/predict/batch` and the batch mode also report input drift: the Population Stability Index (PSI) of each input against the training applicants, using training deciles for numeric inputs and levels for categorical ones. A PSI under 0.1 reads as stable, 0.1 to 0.25 as a moderate shift, and above 0.25 as a major shift. The reference distributions are saved with the model. On the development laptop, median latency for one prediction including SHAP reasons is 57 ms (`reports/latency.json`).
+
+**Ask how a rejection could become an approval:** `POST /recourse` takes the same applicant and returns the smallest changes the applicant controls that the model would approve. Each response from `/predict` also carries `contributions`, every input's SHAP contribution, largest first.
+
+### What the app does
+
+| Tab | What it shows |
+|-----|---------------|
+| Single applicant | The decision, probabilities and affordability ratios, the top three reasons and a chart of every input's contribution. For a rejection, it also shows how to get approved. A one-page PDF decision letter can be downloaded, and every applicant scored in the session is listed for comparison. |
+| Batch CSV | Scores a file, lists rows with invalid values, flags out-of-range inputs and reports drift for 100 rows or more. |
+| What-if | Changes one input and shows the decision before and after, with a sensitivity curve over the typical training range. |
+| Model insights | Held-out metrics with 95% intervals, the comparison with the original model, the evaluation figures, and a cost explorer: change the cost of each error and see the threshold and approval rate it implies. |
+| Fairness | Approval and error rates per group, gaps with intervals and Holm-corrected p-values, and the full fairness report. |
+| Monitoring | Reads the API's decision log or an uploaded one: decisions per day, the risk distribution, input drift and the latest decisions. |
+
+**How the recourse search works.** It changes only inputs an applicant controls: a smaller loan, a longer term, more co-applicant income, or meeting the credit-history guidelines. It never touches education, marital status, dependents, area or employment. It tries one change at a time, then a smaller loan combined with a longer term, and keeps values inside the 1st to 99th percentile of past applicants, so a suggestion never relies on extrapolation. Within each input it returns the smallest change the model approves, and it lists credit history last because fixing it takes months. Tests apply every suggestion and confirm the model approves the result. A suggestion says what this model would approve, not what a lender would do.
 
 ## How it works
 
@@ -290,10 +305,12 @@ Nothing here claims the model is fair, and no mitigation was applied.
 
 ```
 src/loan_predictor/   config, data, features, estimators, train, tracking, evaluate,
-                      metrics, explain, fairness, predict, plots, synthetic
+                      metrics, explain, fairness, predict, plots, synthetic, ranges,
+                      drift, monitoring, decision_log, recourse, letter, dashboard
 api/                  FastAPI service (main.py, schemas.py)
-app/                  Streamlit app (single applicant, batch CSV, what-if)
-tests/                pytest suite (305 tests, 95% line coverage)
+app/                  Streamlit app: streamlit_app.py plus the insights, fairness and
+                      monitoring tabs and shared components
+tests/                pytest suite (353 tests, 95% line coverage)
 scripts/              baseline, latency benchmark, fixtures, docs rendering
 reports/              metrics, figures, fairness report (all generated)
 models/               the trained artifact

@@ -15,11 +15,13 @@ from api.schemas import (
     DriftReport,
     Health,
     Prediction,
+    RecourseResponse,
 )
 from loan_predictor import __version__
 from loan_predictor.decision_log import log_decisions_if_enabled
 from loan_predictor.drift import drift_report
 from loan_predictor.predict import load_model_bundle, predict_applicant, predict_applicants
+from loan_predictor.recourse import recourse_options
 
 LOGGER = logging.getLogger("loan_predictor.api")
 
@@ -97,6 +99,12 @@ def predict(applicant: Applicant, bundle: ModelBundle) -> Prediction:
     result = predict_applicant(inputs, bundle)
     log_decisions_if_enabled(pd.DataFrame([inputs]), [result], bundle)
     return Prediction(**result)
+
+
+@app.post("/recourse", response_model=RecourseResponse)
+def recourse(applicant: Applicant, bundle: ModelBundle) -> RecourseResponse:
+    """For a rejected applicant, the smallest changes they control that the model would approve."""
+    return RecourseResponse(**recourse_options(applicant.to_model_input(), bundle))
 
 
 @app.post("/predict/batch", response_model=BatchResponse)

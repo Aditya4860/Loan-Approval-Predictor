@@ -1,20 +1,20 @@
 {
   "single_prediction_in_process": {
     "calls": 300,
-    "p50_ms": 53.74,
-    "p95_ms": 63.25,
-    "mean_ms": 55.08
+    "p50_ms": 57.23,
+    "p95_ms": 76.52,
+    "mean_ms": 60.59
   },
   "single_prediction_via_api_test_client": {
     "calls": 300,
-    "p50_ms": 55.6,
-    "p95_ms": 61.82,
-    "mean_ms": 56.42
+    "p50_ms": 58.89,
+    "p95_ms": 68.94,
+    "mean_ms": 60.4
   },
   "batch_in_process": {
     "rows": 1000,
-    "seconds": 0.986,
-    "ms_per_applicant": 0.986
+    "seconds": 1.595,
+    "ms_per_applicant": 1.595
   },
   "includes": "calibrated prediction, affordability ratios and top-3 SHAP reasons",
   "environment": {

@@ -105,21 +105,31 @@ def predict_applicants(
     inputs = frame[config.FEATURE_COLUMNS]
     readable, encoded = readable_and_encoded(active, inputs)
     scores = scores_from(active["model"].predict_proba(inputs)[:, 1], readable, active["threshold"])
-    reasons = (
-        reasons_for_rows(contributions_by_field(active["explainer"], encoded), readable)
+    contributions = (
+        ranked_contributions(contributions_by_field(active["explainer"], encoded), readable)
         if with_reasons
         else [[] for _ in range(len(frame))]
     )
     ranges = active.get("training_ranges", {})
     return [
-        result_from_row(
-            scores.iloc[position],
-            reasons[position],
-            unusual_inputs(readable.iloc[position], ranges),
-            active["threshold"],
-        )
+        {
+            **result_from_row(
+                scores.iloc[position],
+                contributions[position][: config.TOP_REASONS],
+                unusual_inputs(readable.iloc[position], ranges),
+                active["threshold"],
+            ),
+            "contributions": contributions[position],
+        }
         for position in range(len(frame))
     ]
+
+
+def ranked_contributions(
+    contributions: pd.DataFrame, readable: pd.DataFrame
+) -> list[list[dict[str, Any]]]:
+    """Every field's contribution per row, largest effect first; the top ones are the reasons."""
+    return reasons_for_rows(contributions, readable, top_k=len(contributions.columns))
 
 
 def predictions_table(frame: pd.DataFrame, bundle: dict[str, Any] | None = None) -> pd.DataFrame:

@@ -1,15 +1,21 @@
-import json
+from datetime import datetime
 from typing import Any
 
 import altair as alt
+import fairness_tab
+import insights_tab
+import monitoring_tab
 import numpy as np
 import pandas as pd
 import streamlit as st
+from components import percent_column, show_drift
 
 from loan_predictor import config
+from loan_predictor.dashboard import load_report
 from loan_predictor.data import RAW_DTYPES
-from loan_predictor.drift import STABLE, drift_report
+from loan_predictor.drift import drift_report
 from loan_predictor.features import invalid_inputs
+from loan_predictor.letter import decision_letter_pdf
 from loan_predictor.predict import (
     load_model_bundle,
     missing_columns,
@@ -18,8 +24,11 @@ from loan_predictor.predict import (
     sensitivity_curve,
     what_if,
 )
+from loan_predictor.recourse import recourse_options
 
 SINGLE, BATCH, WHAT_IF = "Single applicant", "Batch CSV", "What-if"
+INSIGHTS, FAIRNESS, MONITORING = "Model insights", "Fairness", "Monitoring"
+DIRECTION_COLORS = {"raises risk": "#d1495b", "lowers risk": "#2e86ab"}
 CREDIT_CHOICES = {"Meets guidelines": 1.0, "Does not meet guidelines": 0.0, "Unknown": None}
 NUMERIC_WHAT_IF = {
     "Loan amount (₹ thousands)": (config.LOAN_AMOUNT, 10.0, 250.0),
@@ -49,9 +58,7 @@ def get_bundle() -> dict[str, Any]:
 @st.cache_data
 def read_test_metrics() -> dict[str, Any] | None:
     """Headline test metrics from reports/metrics.json, if evaluation has been run."""
-    if not config.METRICS_PATH.exists():
-        return None
-    return json.loads(config.METRICS_PATH.read_text())
+    return load_report(config.METRICS_PATH)
 
 
 def applicant_inputs(prefix: str) -> dict[str, Any]:
@@ -147,16 +154,134 @@ def show_reasons(result: dict[str, Any]) -> None:
     )
 
 
+def contributions_chart(result: dict[str, Any]) -> alt.Chart:
+    """Every input's SHAP contribution to this applicant's risk, largest first."""
+    frame = pd.DataFrame(result["contributions"]).assign(
+        input=lambda table: table["label"] + " (" + table["value"] + ")",
+        effect=lambda table: np.where(table["contribution"] > 0, "raises risk", "lowers risk"),
+    )
+    return (
+        alt.Chart(frame)
+        .mark_bar(cornerRadiusEnd=4)
+        .encode(
+            x=alt.X("contribution:Q", title="Contribution to predicted risk (log-odds)"),
+            y=alt.Y("input:N", sort=None, title=None),
+            color=alt.Color(
+                "effect:N",
+                scale=alt.Scale(
+                    domain=list(DIRECTION_COLORS), range=list(DIRECTION_COLORS.values())
+                ),
+                title=None,
+            ),
+            tooltip=["input:N", alt.Tooltip("contribution:Q", format="+.3f"), "effect:N"],
+        )
+    )
+
+
+def show_contributions(result: dict[str, Any]) -> None:
+    """A chart of how every input moved the risk, not only the top three."""
+    if not result["contributions"]:
+        return
+    with st.expander("How every input moved the risk", icon=":material/bar_chart:"):
+        st.altair_chart(contributions_chart(result))
+        st.caption("Bars to the right raise the predicted risk; bars to the left lower it.")
+
+
+def show_recourse(recourse: dict[str, Any] | None) -> None:
+    """For a rejection, the smallest changes the applicant controls that the model would approve."""
+    if recourse is None:
+        return
+    st.subheader("How to get approved", divider="gray")
+    if not recourse["options"]:
+        st.info(recourse["detail"], icon=":material/info:")
+        return
+    for option in recourse["options"]:
+        st.markdown(
+            f":material/lightbulb: {option['text']} "
+            f"Approval probability would be {option['approval_probability']:.0%}."
+        )
+    st.caption(
+        "Searched over loan amount, term, co-applicant income and credit history, one change at "
+        "a time and within the range of past applicants. This is what the model would approve, "
+        "not a promise of approval."
+    )
+
+
+def show_letter(latest: dict[str, Any]) -> None:
+    """Offer the decision as a one-page PDF letter."""
+    st.download_button(
+        "Download decision letter (PDF)",
+        decision_letter_pdf(latest["applicant"], latest["result"], latest["recourse"]),
+        file_name="loan_decision.pdf",
+        mime="application/pdf",
+        icon=":material/picture_as_pdf:",
+        on_click="ignore",
+        key="letter",
+    )
+
+
+def history_row(applicant: dict[str, Any], result: dict[str, Any]) -> dict[str, Any]:
+    """One scored applicant as a row of the session history."""
+    return {
+        "scored_at": datetime.now().strftime("%H:%M:%S"),
+        "decision": result["decision"],
+        "risk": result["risk_probability"],
+        **applicant,
+    }
+
+
+def clear_history() -> None:
+    """Forget every applicant scored in this session."""
+    st.session_state["history"] = []
+    st.session_state.pop("single_result", None)
+
+
+def show_history() -> None:
+    """Applicants scored in this browser session, newest first, for side-by-side comparison."""
+    history = st.session_state.get("history", [])
+    if not history:
+        return
+    st.subheader(f"Applicants scored this session ({len(history)})", divider="gray")
+    st.dataframe(
+        pd.DataFrame(history[::-1]),
+        column_config={"scored_at": "Time", "risk": percent_column("Risk")},
+        hide_index=True,
+        key="history_table",
+    )
+    st.button(
+        "Clear history", icon=":material/delete:", key="clear_history", on_click=clear_history
+    )
+
+
+def score_and_remember(applicant: dict[str, Any], bundle: dict[str, Any]) -> None:
+    """Score an applicant, search for recourse if rejected, and keep both for later reruns."""
+    result = predict_applicant(applicant, bundle)
+    recourse = None if result["approved"] else recourse_options(applicant, bundle)
+    st.session_state["single_result"] = {
+        "applicant": applicant,
+        "result": result,
+        "recourse": recourse,
+    }
+    st.session_state.setdefault("history", []).append(history_row(applicant, result))
+
+
 def single_mode(bundle: dict[str, Any]) -> None:
     """Score one applicant entered in a form."""
     with st.form("single_form"):
         applicant = applicant_inputs("single")
         submitted = st.form_submit_button("Predict", type="primary", icon=":material/insights:")
     if submitted:
-        result = predict_applicant(applicant, bundle)
+        score_and_remember(applicant, bundle)
+    latest = st.session_state.get("single_result")
+    if latest is not None:
+        result = latest["result"]
         show_decision(result)
         show_unusual_inputs(result)
+        show_recourse(latest["recourse"])
         show_reasons(result)
+        show_contributions(result)
+        show_letter(latest)
+    show_history()
 
 
 def read_uploaded_csv(source: Any) -> pd.DataFrame:
@@ -224,38 +349,8 @@ def batch_mode(bundle: dict[str, Any]) -> None:
         mime="text/csv",
         icon=":material/download:",
     )
-    show_drift(drift_report(frame, bundle.get("reference_distribution", {})))
-
-
-def show_drift(report: dict[str, Any]) -> None:
-    """Population stability of each input in the batch against the training applicants."""
-    st.subheader("Does this batch look like the training data?", divider="gray")
-    if not report["checked"]:
-        st.caption(f"{report['detail']} This batch has {report['rows']} rows.")
-        return
-    shifted = [item for item in report["features"] if item["level"] != STABLE]
-    if shifted:
-        st.warning(
-            f"{report['detail']}. Predictions for this batch rest on inputs that differ from "
-            "training, so check them before relying on them.",
-            icon=":material/query_stats:",
-        )
-    else:
-        st.success("No input shifted beyond the usual PSI limit of 0.1.", icon=":material/check:")
-    st.dataframe(
-        pd.DataFrame(report["features"])[["label", "psi", "level"]],
-        column_config={
-            "label": "Input",
-            "psi": st.column_config.NumberColumn("PSI", format="%.3f"),
-            "level": "Reading",
-        },
-        hide_index=True,
-        key="drift_table",
-    )
-    st.caption(
-        "Population Stability Index against training: under 0.1 stable, 0.1 to 0.25 a moderate "
-        "shift, above 0.25 a major shift."
-    )
+    report = drift_report(frame, bundle.get("reference_distribution", {}))
+    show_drift(report, "Does this batch look like the training data?", "drift_table")
 
 
 def changed_value_input(label: str, base: dict[str, Any]) -> Any:
@@ -382,11 +477,21 @@ except FileNotFoundError as error:
     st.stop()
 
 mode = st.segmented_control(
-    "Mode", [SINGLE, BATCH, WHAT_IF], default=SINGLE, required=True, key="mode"
+    "Mode",
+    [SINGLE, BATCH, WHAT_IF, INSIGHTS, FAIRNESS, MONITORING],
+    default=SINGLE,
+    required=True,
+    key="mode",
 )
 if mode == SINGLE:
     single_mode(model_bundle)
 elif mode == BATCH:
     batch_mode(model_bundle)
-else:
+elif mode == WHAT_IF:
     what_if_mode(model_bundle)
+elif mode == INSIGHTS:
+    insights_tab.render(model_bundle)
+elif mode == FAIRNESS:
+    fairness_tab.render()
+else:
+    monitoring_tab.render(model_bundle)

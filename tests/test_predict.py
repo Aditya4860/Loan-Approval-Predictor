@@ -26,6 +26,7 @@ RESULT_KEYS = {
     "lti",
     "reasons",
     "unusual_inputs",
+    "contributions",
 }
 
 

@@ -31,7 +31,7 @@ COPY --from=builder /opt/venv /opt/venv
 COPY --chown=appuser:appuser api ./api
 COPY --chown=appuser:appuser app ./app
 COPY --chown=appuser:appuser models/loan_model.joblib ./models/loan_model.joblib
-COPY --chown=appuser:appuser reports/metrics.json ./reports/metrics.json
+COPY --chown=appuser:appuser reports ./reports
 COPY --chown=appuser:appuser data/sample_applicants.csv ./data/sample_applicants.csv
 
 USER appuser

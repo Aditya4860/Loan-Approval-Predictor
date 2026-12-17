@@ -139,3 +139,27 @@ def test_batch_reports_drift_only_for_large_enough_batches(client: TestClient) -
     drift = client.post("/predict/batch", json=large_batch).json()["drift"]
     assert drift["checked"] is True
     assert drift["features"][0]["level"] == "major shift"
+
+
+def test_predict_returns_every_contribution_with_the_reasons_first(client: TestClient) -> None:
+    body = client.post("/predict", json=EXAMPLE_APPLICANT).json()
+    contributions = body["contributions"]
+    sizes = [abs(item["contribution"]) for item in contributions]
+    assert sizes == sorted(sizes, reverse=True)
+    assert body["reasons"] == contributions[: len(body["reasons"])]
+
+
+def test_recourse_explains_how_a_rejected_applicant_could_be_approved(client: TestClient) -> None:
+    rejected = {**EXAMPLE_APPLICANT, "credit_history": 0, "loan_amount": 120}
+    response = client.post("/recourse", json=rejected)
+    assert response.status_code == 200
+    body = response.json()
+    assert body["already_approved"] is False
+    for option in body["options"]:
+        assert option["changes"]
+        assert option["approval_probability"] >= 0.5
+
+
+def test_recourse_validates_input_like_predict(client: TestClient) -> None:
+    response = client.post("/recourse", json={**EXAMPLE_APPLICANT, "loan_amount": -1})
+    assert response.status_code == 422

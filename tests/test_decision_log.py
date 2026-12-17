@@ -12,8 +12,12 @@ from api.main import app
 from api.schemas import EXAMPLE_APPLICANT
 from loan_predictor import config, monitoring
 from loan_predictor.decision_log import (
+    LOG_COLUMNS,
     append_decisions,
+    decision_log_frame,
     decision_log_path,
+    decision_log_summary,
+    decisions_by_day,
     json_safe,
     read_logged_inputs,
 )
@@ -96,3 +100,23 @@ def test_monitoring_cli_reports_drift_of_a_decision_log(
     output = capsys.readouterr().out
     assert output.startswith(f"{len(batch)} logged applicants.")
     assert "PSI" in output
+
+
+def test_decision_log_frame_summary_and_daily_counts(
+    tree_bundle: dict, applicant_frame: pd.DataFrame, log_path: Path
+) -> None:
+    frame = pd.concat([applicant_frame] * 3, ignore_index=True)
+    append_decisions(log_path, frame, predict_applicants(frame, tree_bundle), tree_bundle)
+    log = decision_log_frame(log_path.read_text(encoding="utf-8").splitlines())
+    assert list(log.columns) == LOG_COLUMNS
+    summary = decision_log_summary(log)
+    assert summary["decisions"] == 3
+    assert 0.0 <= summary["approval_rate"] <= 1.0
+    daily = decisions_by_day(log)
+    assert daily["decisions"].sum() == 3
+
+
+def test_an_empty_log_summarises_to_zero_decisions() -> None:
+    log = decision_log_frame([])
+    assert log.empty
+    assert decision_log_summary(log) == {"decisions": 0}
