@@ -10,7 +10,7 @@ PYTHON_BOOTSTRAP ?= python3
 endif
 PYTHON := $(BIN)/python
 
-.PHONY: help install train baseline evaluate docs benchmark fixtures api app test lint format docker clean
+.PHONY: help install train baseline evaluate docs benchmark fixtures api app test lint format docker smoke clean
 
 help: ## List the available targets
 	@grep -E '^[a-z]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  %-10s %s\n", $$1, $$2}'
@@ -62,6 +62,14 @@ format: ## Format and auto-fix lint findings
 
 docker: ## Build the image and start the API (8000) and the app (8501)
 	docker compose up --build
+
+smoke: ## Build and start both containers, check them over HTTP, then stop them
+	docker compose up --build --detach --wait --wait-timeout 300; \
+	status=$$?; \
+	if [ $$status -eq 0 ]; then $(PYTHON) -m scripts.smoke_test_containers; status=$$?; fi; \
+	if [ $$status -ne 0 ]; then docker compose ps; docker compose logs --tail 100; fi; \
+	docker compose down; \
+	exit $$status
 
 clean: ## Remove caches and coverage data
 	rm -rf .pytest_cache .ruff_cache .coverage htmlcov

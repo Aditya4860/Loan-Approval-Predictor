@@ -79,7 +79,10 @@ The trained model is committed, so `make api` and `make app` work straight after
 
 ```bash
 docker compose up --build
+make smoke       # build, start both containers, check them over HTTP, stop them
 ```
+
+`make smoke` checks health, a prediction with reasons, the 422 error format and the Streamlit server. It also sends the saved regression cases to `/predict/batch` and requires the same decisions, risks and top reasons as the committed fixture. CI runs it on every push.
 
 **Call the API:**
 
@@ -279,7 +282,7 @@ src/loan_predictor/   config, data, features, estimators, train, tracking, evalu
                       metrics, explain, fairness, predict, plots, synthetic
 api/                  FastAPI service (main.py, schemas.py)
 app/                  Streamlit app (single applicant, batch CSV, what-if)
-tests/                pytest suite (232 tests, 94% line coverage)
+tests/                pytest suite (242 tests, 94% line coverage)
 scripts/              baseline, latency benchmark, fixtures, docs rendering
 reports/              metrics, figures, fairness report (all generated)
 models/               the trained artifact
