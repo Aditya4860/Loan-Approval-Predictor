@@ -1,0 +1,172 @@
+{
+  "test_set": {
+    "max_psi": 0.0131,
+    "max_psi_feature": "Applicant income",
+    "shifted_inputs": [],
+    "report": {
+      "checked": true,
+      "rows": 1000,
+      "detail": "No input shifted.",
+      "features": [
+        {
+          "feature": "ApplicantIncome",
+          "label": "Applicant income",
+          "psi": 0.0131,
+          "level": "stable"
+        },
+        {
+          "feature": "LoanAmount",
+          "label": "Loan amount",
+          "psi": 0.0117,
+          "level": "stable"
+        },
+        {
+          "feature": "dti",
+          "label": "Debt-to-income ratio",
+          "psi": 0.0068,
+          "level": "stable"
+        },
+        {
+          "feature": "Loan_Amount_Term",
+          "label": "Loan term",
+          "psi": 0.0048,
+          "level": "stable"
+        },
+        {
+          "feature": "Property_Area",
+          "label": "Property area",
+          "psi": 0.0026,
+          "level": "stable"
+        },
+        {
+          "feature": "CoapplicantIncome",
+          "label": "Co-applicant income",
+          "psi": 0.0024,
+          "level": "stable"
+        },
+        {
+          "feature": "Credit_History",
+          "label": "Credit history",
+          "psi": 0.0015,
+          "level": "stable"
+        },
+        {
+          "feature": "Education",
+          "label": "Education",
+          "psi": 0.0015,
+          "level": "stable"
+        },
+        {
+          "feature": "Dependents",
+          "label": "Number of dependents",
+          "psi": 0.0011,
+          "level": "stable"
+        },
+        {
+          "feature": "Employment_Status",
+          "label": "Employment status",
+          "psi": 0.001,
+          "level": "stable"
+        },
+        {
+          "feature": "Marital_Status",
+          "label": "Marital status",
+          "psi": 0.0,
+          "level": "stable"
+        }
+      ]
+    }
+  },
+  "loan_amount_multiplied": {
+    "factor": 3.0,
+    "max_psi": 4.9227,
+    "max_psi_feature": "Loan amount",
+    "shifted_inputs": [
+      "Loan amount",
+      "Debt-to-income ratio"
+    ],
+    "report": {
+      "checked": true,
+      "rows": 1000,
+      "detail": "Shifted: Loan amount, Debt-to-income ratio",
+      "features": [
+        {
+          "feature": "LoanAmount",
+          "label": "Loan amount",
+          "psi": 4.9227,
+          "level": "major shift"
+        },
+        {
+          "feature": "dti",
+          "label": "Debt-to-income ratio",
+          "psi": 1.2283,
+          "level": "major shift"
+        },
+        {
+          "feature": "ApplicantIncome",
+          "label": "Applicant income",
+          "psi": 0.0131,
+          "level": "stable"
+        },
+        {
+          "feature": "Loan_Amount_Term",
+          "label": "Loan term",
+          "psi": 0.0048,
+          "level": "stable"
+        },
+        {
+          "feature": "Property_Area",
+          "label": "Property area",
+          "psi": 0.0026,
+          "level": "stable"
+        },
+        {
+          "feature": "CoapplicantIncome",
+          "label": "Co-applicant income",
+          "psi": 0.0024,
+          "level": "stable"
+        },
+        {
+          "feature": "Credit_History",
+          "label": "Credit history",
+          "psi": 0.0015,
+          "level": "stable"
+        },
+        {
+          "feature": "Education",
+          "label": "Education",
+          "psi": 0.0015,
+          "level": "stable"
+        },
+        {
+          "feature": "Dependents",
+          "label": "Number of dependents",
+          "psi": 0.0011,
+          "level": "stable"
+        },
+        {
+          "feature": "Employment_Status",
+          "label": "Employment status",
+          "psi": 0.001,
+          "level": "stable"
+        },
+        {
+          "feature": "Marital_Status",
+          "label": "Marital status",
+          "psi": 0.0,
+          "level": "stable"
+        }
+      ]
+    }
+  },
+  "unusual_inputs_on_test_set": {
+    "applicants": 1000,
+    "share_with_any": 0.058,
+    "count_by_input": {
+      "Applicant income": 23,
+      "Debt-to-income ratio": 21,
+      "Loan amount": 11,
+      "Co-applicant income": 8
+    }
+  }
+}

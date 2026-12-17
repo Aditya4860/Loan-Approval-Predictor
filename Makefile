@@ -26,10 +26,11 @@ train: ## Compare, tune, calibrate and cost-tune models; write models/ and repor
 baseline: ## Retrain the legacy recipe on the shared split; write reports/baseline.json
 	$(PYTHON) scripts/evaluate_baseline.py
 
-evaluate: ## Score the test set once, then SHAP importance, the fairness audit and the docs
+evaluate: ## Score the test set once, then SHAP, fairness, drift and range checks, and the docs
 	$(PYTHON) -m loan_predictor.evaluate
 	$(PYTHON) -m loan_predictor.explain
 	$(PYTHON) -m loan_predictor.fairness
+	$(PYTHON) -m loan_predictor.monitoring
 	$(PYTHON) -m scripts.render_docs
 
 docs: ## Rewrite README.md and RESUME.md from docs/ templates and the reports

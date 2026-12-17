@@ -44,3 +44,4 @@ def test_format_value_handles_points_and_interval_verdicts() -> None:
     assert format_value({"lower": -0.2, "upper": -0.1}, "verdict") == "excludes zero"
     assert format_value({"lower": -0.001, "upper": 0.05}, "verdict") == "includes zero"
     assert format_value(0.1234, ".1%") == "12.3%"
+    assert format_value("Loan amount", "lower") == "loan amount"

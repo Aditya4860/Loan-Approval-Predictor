@@ -25,6 +25,7 @@ SOURCES = {
     "latency": config.LATENCY_PATH,
     "tests": config.TEST_SUMMARY_PATH,
     "coverage": config.COVERAGE_PATH,
+    "monitoring": config.MONITORING_PATH,
 }
 PLACEHOLDER = re.compile(r"\{\{\s*(\w+):([^|}]+?)\s*(?:\|\s*([^}]+?))?\s*\}\}")
 MODEL_LABELS = {
@@ -119,13 +120,15 @@ def lookup(data: Any, dotted_path: str) -> Any:
 
 
 def format_value(value: Any, spec: str | None) -> str:
-    """Python format spec, or 'pp' for signed percentage points, or 'model' for a label."""
+    """Python format spec, or a named format: pp, model, strategy, verdict or lower."""
     if spec is None:
         return str(value)
     if spec == "pp":
         return f"{value * 100:+.1f} pts"
     if spec == "model":
         return MODEL_LABELS[value]
+    if spec == "lower":
+        return str(value).lower()
     if spec == "strategy":
         return STRATEGY_PHRASES[value]
     if spec == "verdict":

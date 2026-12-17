@@ -144,6 +144,15 @@ Each prediction comes with its top three reasons from SHAP (TreeExplainer on the
 
 **Why a 5% debt-to-income ratio "increased the risk".** The generator's affordability rule divides monthly income by 12 a second time, so in correct units it flags any loan whose principal-only EMI exceeds about 3.3% of monthly income (`DECISIONS.md`, D10). The model learned that boundary faithfully. Real lenders use limits nearer 40%.
 
+### Monitoring inputs
+
+Two checks tell a user when a prediction rests on unfamiliar inputs. Both use reference data saved with the model at training time, so the API container needs no training data.
+
+- **Out-of-range inputs, per applicant.** Each prediction lists the inputs outside the 1st to 99th percentile of training applicants. On the held-out test set, {{monitoring:unusual_inputs_on_test_set.share_with_any|.1%}} of applicants have at least one such input.
+- **Input drift, per batch.** The Population Stability Index (PSI) of each input against training. On the held-out test set the largest PSI is {{monitoring:test_set.max_psi|.3f}}, for {{monitoring:test_set.max_psi_feature|lower}}, against a limit of 0.1 for a stable input. As a positive control, multiplying every test loan by {{monitoring:loan_amount_multiplied.factor|.0f}} gives a PSI of {{monitoring:loan_amount_multiplied.max_psi|.2f}} for {{monitoring:loan_amount_multiplied.max_psi_feature|lower}}, well above the 0.25 limit for a major shift.
+
+`make evaluate` writes these figures to `reports/monitoring.json`. Labels are not used, because in production the outcome of a loan is known only months later.
+
 ## Results
 
 ### Test set (scored once)
