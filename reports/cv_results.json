@@ -1,6 +1,28 @@
 {
   "dataset": {
     "training_rows": 3999,
+    "training_ranges": {
+      "ApplicantIncome": [
+        778.84,
+        30923.479999999996
+      ],
+      "CoapplicantIncome": [
+        0.0,
+        11859.659999999998
+      ],
+      "LoanAmount": [
+        10.0,
+        144.0
+      ],
+      "Loan_Amount_Term": [
+        120.0,
+        480.0
+      ],
+      "dti": [
+        0.0015657129575564253,
+        0.182950432447482
+      ]
+    },
     "high_risk_rate": 0.1760440110027507,
     "cv_scheme": "StratifiedKFold(5 folds)",
     "selection_metric": "pr_auc",

@@ -69,6 +69,16 @@ class Reason(BaseModel):
     text: str
 
 
+class UnusualInput(BaseModel):
+    """An input outside the range the model saw for most training applicants."""
+
+    feature: str
+    label: str
+    value: str
+    typical_range: list[str] = Field(min_length=2, max_length=2)
+    text: str
+
+
 class Prediction(BaseModel):
     """Decision, calibrated probabilities, affordability ratios and reasons."""
 
@@ -81,6 +91,10 @@ class Prediction(BaseModel):
     dti: float = Field(description="EMI divided by total monthly income.")
     lti: float = Field(description="Loan divided by total annual income.")
     reasons: list[Reason]
+    unusual_inputs: list[UnusualInput] = Field(
+        default_factory=list,
+        description="Inputs outside the 1st to 99th percentile of training applicants.",
+    )
 
 
 class BatchRequest(BaseModel):

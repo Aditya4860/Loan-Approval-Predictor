@@ -94,7 +94,7 @@ curl -X POST http://localhost:8000/predict -H "Content-Type: application/json" -
   "property_area": "Semiurban"}'
 ```
 
-The response holds the decision, calibrated risk and approval probabilities, the threshold, EMI, debt-to-income and loan-to-income ratios, and the top three reasons, for example `"Credit history (meets guidelines) decreased the risk"`. Invalid input returns 422 with every bad field listed. The app's batch CSV mode uses the same rules: rows with an invalid value, such as a negative income or an unknown property area, are listed and left unscored. Blank cells are allowed because the model imputes them. On the development laptop, median latency for one prediction including SHAP reasons is {{latency:single_prediction_in_process.p50_ms|.0f}} ms (`reports/latency.json`).
+The response holds the decision, calibrated risk and approval probabilities, the threshold, EMI, debt-to-income and loan-to-income ratios, and the top three reasons, for example `"Credit history (meets guidelines) decreased the risk"`. It also lists any input outside the range most training applicants had. Invalid input returns 422 with every bad field listed. The app's batch CSV mode uses the same rules: rows with an invalid value, such as a negative income or an unknown property area, are listed and left unscored. Blank cells are allowed because the model imputes them. On the development laptop, median latency for one prediction including SHAP reasons is {{latency:single_prediction_in_process.p50_ms|.0f}} ms (`reports/latency.json`).
 
 ## How it works
 
@@ -198,7 +198,7 @@ Nothing here claims the model is fair, and no mitigation was applied.
 - **Data artefacts.** Loan amounts are floored at ₹10k for a large share of rows, the affordability rule has a unit error (3.3% instead of 40%), and EMI is principal-only because there is no interest rate.
 - **The cost matrix is an assumption.** The 5:1 ratio is a convention, not an estimate from this lender's data. The threshold and all cost figures depend on it.
 - **Isotonic calibration is step-shaped.** Many applicants share the same probability, and the extremes can be exactly 0% or 100% risk.
-- **Out-of-range inputs are extrapolated.** Loans far above the training range are scored, but the model has seen few such applicants.
+- **Out-of-range inputs are extrapolated.** Loans far above the training range are still scored, but the model has seen few such applicants. Each prediction lists the inputs outside the 1st to 99th percentile of training applicants: `unusual_inputs` in the API, a warning in the app, and a shaded typical range on the what-if sensitivity chart. The ranges are computed when the model is trained and saved with it (`reports/cv_results.json`, `dataset.training_ranges`).
 - **Explanations describe the model, not causes.** A reason says what moved the predicted risk, not what would change real repayment behaviour.
 
 ## Model card

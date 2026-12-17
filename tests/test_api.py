@@ -120,3 +120,13 @@ def test_api_category_choices_match_the_model_categories() -> None:
         if column in config.CATEGORY_LEVELS:
             annotation = Applicant.model_fields[field].annotation
             assert set(typing.get_args(annotation)) == set(config.CATEGORY_LEVELS[column])
+
+
+def test_predict_reports_inputs_outside_the_training_range(client: TestClient) -> None:
+    usual = client.post("/predict", json=EXAMPLE_APPLICANT).json()
+    assert usual["unusual_inputs"] == []
+    response = client.post("/predict", json={**EXAMPLE_APPLICANT, "loan_amount": 5000})
+    assert response.status_code == 200
+    unusual = response.json()["unusual_inputs"]
+    assert "LoanAmount" in [item["feature"] for item in unusual]
+    assert unusual[0]["text"].endswith("so this prediction is less certain.")

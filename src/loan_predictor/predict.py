@@ -14,6 +14,7 @@ from loan_predictor.explain import (
     reasons_for_rows,
 )
 from loan_predictor.features import DTI, EMI, LTI
+from loan_predictor.ranges import unusual_inputs
 
 APPROVE = "approve"
 REJECT = "reject"
@@ -69,7 +70,9 @@ def score_frame(frame: pd.DataFrame, bundle: dict[str, Any]) -> pd.DataFrame:
     return scores_from(risk, readable, bundle["threshold"])
 
 
-def result_from_row(scores: pd.Series, reasons: list[dict], threshold: float) -> dict[str, Any]:
+def result_from_row(
+    scores: pd.Series, reasons: list[dict], unusual: list[dict], threshold: float
+) -> dict[str, Any]:
     """Assemble the response for one applicant."""
     return {
         "decision": scores["decision"],
@@ -81,6 +84,7 @@ def result_from_row(scores: pd.Series, reasons: list[dict], threshold: float) ->
         "dti": round(float(scores[DTI]), 4),
         "lti": round(float(scores[LTI]), 4),
         "reasons": reasons,
+        "unusual_inputs": unusual,
     }
 
 
@@ -106,8 +110,14 @@ def predict_applicants(
         if with_reasons
         else [[] for _ in range(len(frame))]
     )
+    ranges = active.get("training_ranges", {})
     return [
-        result_from_row(scores.iloc[position], reasons[position], active["threshold"])
+        result_from_row(
+            scores.iloc[position],
+            reasons[position],
+            unusual_inputs(readable.iloc[position], ranges),
+            active["threshold"],
+        )
         for position in range(len(frame))
     ]
 
@@ -120,6 +130,9 @@ def predictions_table(frame: pd.DataFrame, bundle: dict[str, Any] | None = None)
         table[column] = [result[column] for result in results]
     table["top_reasons"] = [
         "; ".join(reason["text"] for reason in result["reasons"]) for result in results
+    ]
+    table["unusual_inputs"] = [
+        "; ".join(item["text"] for item in result["unusual_inputs"]) for result in results
     ]
     return table
 

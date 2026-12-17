@@ -93,3 +93,12 @@ def test_batch_mode_lists_invalid_rows_and_scores_the_rest(
     assert list(problems["row"]) == [2, 3]
     assert list(problems["column"]) == [config.APPLICANT_INCOME, config.PROPERTY_AREA]
     assert len(scored) == 2
+
+
+def test_single_mode_warns_about_a_loan_outside_the_training_range(app: AppTest) -> None:
+    app.run()
+    app.number_input(key="single_loan").set_value(5000)
+    app.button[0].click().run()
+    assert not app.exception
+    warnings = [element.value for element in app.warning]
+    assert any("Loan amount" in text and "training applicants" in text for text in warnings)

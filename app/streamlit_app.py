@@ -124,6 +124,12 @@ def show_decision(result: dict[str, Any]) -> None:
         st.metric("Loan-to-income", f"{result['lti']:.2f}x", border=True)
 
 
+def show_unusual_inputs(result: dict[str, Any]) -> None:
+    """Warn when an input lies outside the range most training applicants had."""
+    for item in result["unusual_inputs"]:
+        st.warning(item["text"], icon=":material/explore_off:")
+
+
 def show_reasons(result: dict[str, Any]) -> None:
     """The SHAP-based reasons behind one decision, in plain language."""
     st.subheader("Why", divider="gray")
@@ -148,6 +154,7 @@ def single_mode(bundle: dict[str, Any]) -> None:
     if submitted:
         result = predict_applicant(applicant, bundle)
         show_decision(result)
+        show_unusual_inputs(result)
         show_reasons(result)
 
 
@@ -205,6 +212,7 @@ def batch_mode(bundle: dict[str, Any]) -> None:
             ),
             "approval_probability": st.column_config.NumberColumn("Approval", format="percent"),
             "top_reasons": st.column_config.TextColumn("Top reasons", width="large"),
+            "unusual_inputs": st.column_config.TextColumn("Outside training range", width="large"),
         },
         hide_index=True,
     )
@@ -263,7 +271,25 @@ def sweep_chart(base: dict[str, Any], label: str, bundle: dict[str, Any]) -> alt
         .mark_rule(strokeDash=[4, 4])
         .encode(y="cutoff:Q")
     )
-    return line + rule
+    return training_band(bundle, column, low, high) + line + rule
+
+
+def training_band(bundle: dict[str, Any], column: str, low: float, high: float) -> alt.Chart:
+    """A shaded band over the part of the sweep that most training applicants fall in."""
+    typical_low, typical_high = bundle.get("training_ranges", {}).get(column, [low, high])
+    band = pd.DataFrame({"start": [max(low, typical_low)], "end": [min(high, typical_high)]})
+    return (
+        alt.Chart(band)
+        .mark_rect(opacity=0.12)
+        .encode(
+            x="start:Q",
+            x2="end:Q",
+            tooltip=[
+                alt.Tooltip("start:Q", title="Typical from"),
+                alt.Tooltip("end:Q", title="to"),
+            ],
+        )
+    )
 
 
 def what_if_mode(bundle: dict[str, Any]) -> None:
@@ -293,12 +319,15 @@ def what_if_mode(bundle: dict[str, Any]) -> None:
             f"Changing {label.lower()} flips the decision to {after['decision']}.",
             icon=":material/swap_horiz:",
         )
+    show_unusual_inputs(after)
     show_reasons(after)
     if label in NUMERIC_WHAT_IF:
         st.subheader("Sensitivity", divider="gray")
         st.altair_chart(sweep_chart(base, label, bundle))
         st.caption(
-            "Dashed line: approval probability needed for approval at the cost-based threshold."
+            "Dashed line: approval probability needed for approval at the cost-based threshold. "
+            "Shaded band: the range 98% of training applicants fall in; outside it the curve "
+            "is an extrapolation."
         )
 
 

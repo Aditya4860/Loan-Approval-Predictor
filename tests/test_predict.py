@@ -25,6 +25,7 @@ RESULT_KEYS = {
     "dti",
     "lti",
     "reasons",
+    "unusual_inputs",
 }
 
 

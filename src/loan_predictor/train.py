@@ -33,6 +33,7 @@ from loan_predictor.metrics import (
     summarise_fold_scores,
 )
 from loan_predictor.plots import plot_calibration_curves, plot_cost_curve
+from loan_predictor.ranges import training_ranges
 from loan_predictor.synthetic import rule_high_risk_probability, unaffordable_flag
 
 LOGGER = logging.getLogger("loan_predictor.train")
@@ -276,6 +277,7 @@ def build_bundle(
         "cost_false_approval": config.COST_FALSE_APPROVAL,
         "cost_false_rejection": config.COST_FALSE_REJECTION,
         "training_rows": len(features),
+        "training_ranges": training_ranges(features),
         "seed": config.RANDOM_SEED,
         "package_version": loan_predictor.__version__,
         "sklearn_version": sklearn.__version__,
@@ -337,6 +339,7 @@ def run_training(
     results = {
         "dataset": {
             "training_rows": len(features),
+            "training_ranges": training_ranges(features),
             "high_risk_rate": float(target.mean()),
             "cv_scheme": f"{type(cv).__name__}({config.CV_FOLDS} folds)",
             "selection_metric": SELECTION_METRIC,
