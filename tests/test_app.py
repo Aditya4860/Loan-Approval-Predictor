@@ -7,6 +7,7 @@ import streamlit as st
 from streamlit.testing.v1 import AppTest
 
 from loan_predictor import config
+from loan_predictor.data import load_test_frame
 
 APP_PATH = Path(__file__).resolve().parents[1] / "app" / "streamlit_app.py"
 
@@ -102,3 +103,27 @@ def test_single_mode_warns_about_a_loan_outside_the_training_range(app: AppTest)
     assert not app.exception
     warnings = [element.value for element in app.warning]
     assert any("Loan amount" in text and "training applicants" in text for text in warnings)
+
+
+def test_batch_mode_reports_drift_for_a_shifted_batch(
+    app: AppTest, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    batch = load_test_frame().head(config.DRIFT_MIN_ROWS)
+    batch[config.LOAN_AMOUNT] = batch[config.LOAN_AMOUNT] * 3
+    upload = tmp_path / "shifted.csv"
+    batch.to_csv(upload, index=False)
+    monkeypatch.setattr(config, "SAMPLE_BATCH_PATH", upload)
+    app.run()
+    app.segmented_control(key="mode").set_value("Batch CSV").run()
+    app.button(key="use_sample").click().run()
+    assert not app.exception
+    assert any("Loan amount" in element.value for element in app.warning)
+    drift_table = app.dataframe[-1].value
+    assert drift_table.iloc[0]["label"] == "Loan amount"
+
+
+def test_batch_mode_explains_why_small_batches_skip_drift(app: AppTest) -> None:
+    app.run()
+    app.segmented_control(key="mode").set_value("Batch CSV").run()
+    app.button(key="use_sample").click().run()
+    assert any("at least" in element.value for element in app.caption)

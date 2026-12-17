@@ -8,8 +8,16 @@ from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-from api.schemas import Applicant, BatchRequest, BatchResponse, Health, Prediction
+from api.schemas import (
+    Applicant,
+    BatchRequest,
+    BatchResponse,
+    DriftReport,
+    Health,
+    Prediction,
+)
 from loan_predictor import __version__
+from loan_predictor.drift import drift_report
 from loan_predictor.predict import load_model_bundle, predict_applicant, predict_applicants
 
 LOGGER = logging.getLogger("loan_predictor.api")
@@ -97,4 +105,5 @@ def predict_batch(request: BatchRequest, bundle: ModelBundle) -> BatchResponse:
         predictions=predictions,
         approved_count=approved,
         rejected_count=len(predictions) - approved,
+        drift=DriftReport(**drift_report(frame, bundle.get("reference_distribution", {}))),
     )

@@ -130,3 +130,12 @@ def test_predict_reports_inputs_outside_the_training_range(client: TestClient) -
     unusual = response.json()["unusual_inputs"]
     assert "LoanAmount" in [item["feature"] for item in unusual]
     assert unusual[0]["text"].endswith("so this prediction is less certain.")
+
+
+def test_batch_reports_drift_only_for_large_enough_batches(client: TestClient) -> None:
+    small = client.post("/predict/batch", json={"applicants": [EXAMPLE_APPLICANT] * 3}).json()
+    assert small["drift"]["checked"] is False
+    large_batch = {"applicants": [EXAMPLE_APPLICANT] * config.DRIFT_MIN_ROWS}
+    drift = client.post("/predict/batch", json=large_batch).json()["drift"]
+    assert drift["checked"] is True
+    assert drift["features"][0]["level"] == "major shift"

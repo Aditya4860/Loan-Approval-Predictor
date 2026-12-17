@@ -105,12 +105,31 @@ class BatchRequest(BaseModel):
     applicants: list[Applicant] = Field(min_length=1, max_length=1000)
 
 
+class DriftFeature(BaseModel):
+    """Population stability of one input in the batch against training."""
+
+    feature: str
+    label: str
+    psi: float
+    level: Literal["stable", "moderate shift", "major shift"]
+
+
+class DriftReport(BaseModel):
+    """Whether the batch looks like the training applicants, input by input."""
+
+    checked: bool
+    rows: int
+    detail: str
+    features: list[DriftFeature] = Field(default_factory=list)
+
+
 class BatchResponse(BaseModel):
-    """Predictions in request order, with counts."""
+    """Predictions in request order, with counts and a drift check of the batch."""
 
     predictions: list[Prediction]
     approved_count: int
     rejected_count: int
+    drift: DriftReport
 
 
 class Health(BaseModel):

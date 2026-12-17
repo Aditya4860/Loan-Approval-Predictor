@@ -17,6 +17,7 @@ from sklearn.model_selection import RepeatedStratifiedKFold, StratifiedKFold, cr
 import loan_predictor
 from loan_predictor import config, tracking
 from loan_predictor.data import encode_target, load_training_frame, split_features_target
+from loan_predictor.drift import reference_distribution
 from loan_predictor.estimators import (
     COMPLEXITY_RANK,
     DEFAULT_PARAMS,
@@ -278,6 +279,7 @@ def build_bundle(
         "cost_false_rejection": config.COST_FALSE_REJECTION,
         "training_rows": len(features),
         "training_ranges": training_ranges(features),
+        "reference_distribution": reference_distribution(features),
         "seed": config.RANDOM_SEED,
         "package_version": loan_predictor.__version__,
         "sklearn_version": sklearn.__version__,
