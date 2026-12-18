@@ -1,6 +1,6 @@
 # Deploying for free
 
-This project is **not deployed**. These are the steps to deploy it yourself. The trained model is committed, so neither option trains anything at deploy time.
+The Streamlit app is live at https://loan-approval-predictor-8p7kwsfdj5l8wbymj9y3nx.streamlit.app/, deployed from `main` with Option 1 below. The API is not hosted. These are the steps to deploy it yourself. The trained model is committed, so neither option trains anything at deploy time.
 
 ## Option 1: Streamlit Community Cloud (recommended for the app)
 

@@ -8,6 +8,8 @@
 
 Python · scikit-learn · LightGBM · imbalanced-learn · Optuna · MLflow · SHAP · Fairlearn · FastAPI · Pydantic · Streamlit · Docker · GitHub Actions · pytest · ruff
 
+Live demo: https://loan-approval-predictor-8p7kwsfdj5l8wbymj9y3nx.streamlit.app/ · Code: https://github.com/Aditya4860/Loan-Approval-Predictor
+
 ## Resume bullets
 
 - Rebuilt a loan-approval model on synthetic data ({{metrics:model.training_rows|,}} training and {{metrics:test.rows|,}} held-out applicants) as a leak-free scikit-learn pipeline, comparing 3 model families × 4 imbalance strategies with stratified 5-fold CV and Optuna; the selected LightGBM reached held-out ROC-AUC {{metrics:test.metrics.roc_auc|.3f}} and PR-AUC {{metrics:test.metrics.pr_auc|.3f}}, within {{derived:pr_auc_below_ceiling|.3f}} PR-AUC of the best achievable on this data.

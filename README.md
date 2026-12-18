@@ -4,6 +4,8 @@
 
 [![CI](https://github.com/Aditya4860/Loan-Approval-Predictor/actions/workflows/ci.yml/badge.svg)](https://github.com/Aditya4860/Loan-Approval-Predictor/actions/workflows/ci.yml)
 
+**Live demo:** [loan-approval-predictor-8p7kwsfdj5l8wbymj9y3nx.streamlit.app](https://loan-approval-predictor-8p7kwsfdj5l8wbymj9y3nx.streamlit.app/) (free hosting: if the app has been idle, the first visit takes about a minute to wake it).
+
 A calibrated, cost-aware loan risk model that explains every decision in plain language, with a fairness audit, a FastAPI service and a Streamlit app.
 
 > **The data is synthetic.** Every applicant was produced by a known rule plus random noise (`DECISIONS.md`, D1). The numbers below measure how well the model recovers that rule. They say nothing about real borrowers.
