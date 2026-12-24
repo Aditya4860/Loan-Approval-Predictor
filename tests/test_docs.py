@@ -3,7 +3,14 @@ from pathlib import Path
 
 import pytest
 
-from scripts.render_docs import OUTPUTS, PLACEHOLDER, format_value, lookup, render_all
+from scripts.render_docs import (
+    OUTPUTS,
+    PLACEHOLDER,
+    format_value,
+    fresh_fold_leads,
+    lookup,
+    render_all,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCAL_LINK = re.compile(r"\]\(((?:reports|DECISIONS|DEPLOY)[^)#]*)\)")
@@ -45,3 +52,12 @@ def test_format_value_handles_points_and_interval_verdicts() -> None:
     assert format_value({"lower": -0.001, "upper": 0.05}, "verdict") == "includes zero"
     assert format_value(0.1234, ".1%") == "12.3%"
     assert format_value("Loan amount", "lower") == "loan amount"
+
+
+def test_fresh_fold_leads_counts_shuffles_the_selected_model_won() -> None:
+    models = [
+        {"model": "lightgbm", "pr_auc_by_repeat": [0.8, 0.7, 0.9]},
+        {"model": "logistic_regression", "pr_auc_by_repeat": [0.7, 0.75, 0.8]},
+    ]
+    cv = {"winner": {"model": "lightgbm"}, "finalists_on_fresh_folds": {"models": models}}
+    assert fresh_fold_leads(cv) == 2
