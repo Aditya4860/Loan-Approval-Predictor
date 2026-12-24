@@ -1,6 +1,6 @@
-# Deploying for free
+# Deploying
 
-The Streamlit app is live at https://loan-approval-predictor-8p7kwsfdj5l8wbymj9y3nx.streamlit.app/, deployed from `main` with Option 1 below. The API is not hosted. These are the steps to deploy it yourself. The trained model is committed, so neither option trains anything at deploy time.
+The Streamlit app is live at https://loan-approval-predictor-8p7kwsfdj5l8wbymj9y3nx.streamlit.app/, deployed from `main` with Option 1 below. The API is not hosted. These are the steps to deploy it yourself. The trained model is committed, so no option trains anything at deploy time.
 
 ## Option 1: Streamlit Community Cloud (recommended for the app)
 
@@ -35,9 +35,26 @@ Streamlit Community Cloud runs the Streamlit app directly from a public GitHub r
 - **`No trained model at .../models/loan_model.joblib`**: the model file was not pushed. Check that `models/loan_model.joblib` is committed (`.gitignore` excludes every other `.joblib` file).
 - **The app sleeps:** free apps sleep after a period without visitors. Opening the URL wakes it up.
 
-## Option 2: Hugging Face Spaces with Docker (for the API)
+## Option 2: Render with Docker (for the API)
 
-A Docker Space runs the repository's `Dockerfile`. The image's default command starts the FastAPI service on port 8000.
+Render builds the repository's `Dockerfile` and runs it on a free instance. The image's default command starts the FastAPI service on port 8000.
+
+1. Sign up at [render.com](https://render.com) and connect your GitHub account.
+2. In the dashboard, click **+ New** → **Web Service** and choose this repository.
+3. Fill in:
+   - **Branch:** `main`
+   - **Language:** `Docker`
+   - **Instance type:** **Free**
+4. Add the environment variable `PORT` with the value `8000`. Render expects port 10000 unless told otherwise, and the image listens on 8000.
+5. Under **Advanced**, set the health check path to `/health`.
+6. Click **Deploy** and wait for the status **Live**.
+7. Open `https://<your-service>.onrender.com/docs` for the interactive docs. Link to `/docs`, not to the bare address, which returns 404 because the API has no home page.
+
+[Free services](https://render.com/docs/free) stop after 15 minutes without traffic, and the next request takes about a minute to wake them.
+
+## Option 3: Hugging Face Spaces with Docker (needs a paid plan)
+
+Creating a Docker Space [requires a paid plan](https://huggingface.co/docs/hub/en/spaces-overview), which is PRO for a personal account.
 
 1. Create a new Space at [huggingface.co/new-space](https://huggingface.co/new-space), choose **Docker** → **Blank**, and make it public.
 2. Push this repository to the Space's git remote.
