@@ -68,6 +68,18 @@ def strategy_spreads(cv: dict[str, Any]) -> dict[str, tuple[float, float]]:
     }
 
 
+def fresh_fold_leads(cv: dict[str, Any]) -> int:
+    """Reshuffles in which the selected model beat every other finalist on mean PR-AUC."""
+    scores = {
+        entry["model"]: entry["pr_auc_by_repeat"]
+        for entry in cv["finalists_on_fresh_folds"]["models"]
+    }
+    selected = scores.pop(cv["winner"]["model"])
+    return sum(
+        score > max(rivals) for score, *rivals in zip(selected, *scores.values(), strict=True)
+    )
+
+
 def derived_values(reports: dict[str, Any]) -> dict[str, Any]:
     """Numbers and phrases computed from the reports rather than stored in them."""
     metrics = reports["metrics"]
@@ -83,6 +95,7 @@ def derived_values(reports: dict[str, Any]) -> dict[str, Any]:
     )
     ceiling = metrics["noise_ceiling"]["test_split"]
     return {
+        "fresh_fold_leads": fresh_fold_leads(reports["cv"]),
         "roc_auc_below_ceiling": ceiling["roc_auc"] - metrics["test"]["metrics"]["roc_auc"],
         "pr_auc_below_ceiling": ceiling["pr_auc"] - metrics["test"]["metrics"]["pr_auc"],
         "fairness_test_findings": listed(findings(fairness["test_audits"], True)),
@@ -175,6 +188,18 @@ def tuning_table(reports: dict[str, Any]) -> list[str]:
     return lines
 
 
+def fresh_folds_table(reports: dict[str, Any]) -> list[str]:
+    """Tuned finalists re-scored on reshuffled training folds."""
+    lines = ["| Model | PR-AUC | ROC-AUC | KS |", "|---|---:|---:|---:|"]
+    for entry in reports["cv"]["finalists_on_fresh_folds"]["models"]:
+        scores = entry["metrics"]
+        lines.append(
+            f"| {MODEL_LABELS[entry['model']]} | {mean_std(scores['pr_auc'])} "
+            f"| {mean_std(scores['roc_auc'])} | {mean_std(scores['ks'])} |"
+        )
+    return lines
+
+
 def calibration_table(reports: dict[str, Any]) -> list[str]:
     """Out-of-fold Brier score and log loss for each calibration option."""
     calibration = reports["cv"]["calibration"]
@@ -228,6 +253,7 @@ def shap_table(reports: dict[str, Any]) -> list[str]:
 TABLES: dict[str, Callable[[dict[str, Any]], list[str]]] = {
     "cv_comparison": cv_comparison_table,
     "tuning": tuning_table,
+    "fresh_folds": fresh_folds_table,
     "calibration": calibration_table,
     "test_metrics": held_out_metrics_table,
     "baseline_comparison": baseline_comparison_table,

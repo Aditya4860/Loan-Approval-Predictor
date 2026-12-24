@@ -4,6 +4,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import pytest
+from scipy.stats import ks_2samp
 
 from loan_predictor import config
 from loan_predictor.data import encode_target, load_training_frame
@@ -19,6 +20,7 @@ from loan_predictor.metrics import (
     bootstrap_confidence_intervals,
     classification_metrics,
     expected_cost_per_applicant,
+    ks_statistic,
     paired_bootstrap_differences,
 )
 
@@ -48,6 +50,20 @@ def test_classification_metrics_treat_rejection_as_positive() -> None:
     assert metrics["recall"] == 0.5
     assert metrics["precision"] == 0.5
     assert metrics["approval_rate"] == 0.5
+
+
+def test_ks_is_one_for_perfect_separation_and_zero_for_constant_scores() -> None:
+    y_true = np.array([0, 0, 1, 1])
+    assert ks_statistic(y_true, np.array([0.1, 0.2, 0.8, 0.9])) == pytest.approx(1.0)
+    assert ks_statistic(y_true, np.full(4, 0.5)) == pytest.approx(0.0)
+
+
+def test_ks_matches_the_two_sample_statistic_with_tied_scores() -> None:
+    rng = np.random.default_rng(0)
+    y_true = rng.integers(0, 2, size=500)
+    risk = np.round(np.clip(rng.normal(0.4 + 0.2 * y_true, 0.2), 0, 1), 1)
+    expected = ks_2samp(risk[y_true == 0], risk[y_true == 1], alternative="greater").statistic
+    assert ks_statistic(y_true, risk) == pytest.approx(expected)
 
 
 def test_bootstrap_interval_contains_point_estimate() -> None:

@@ -60,6 +60,13 @@ def make_partition_cv(seed: int = config.RANDOM_SEED) -> StratifiedKFold:
     return StratifiedKFold(n_splits=config.CV_FOLDS, shuffle=True, random_state=seed)
 
 
+def make_fresh_cv(repeats: int, seed: int = config.RANDOM_SEED) -> RepeatedStratifiedKFold:
+    """Reshuffled folds from an offset seed; the plain seed would repeat the tuning folds first."""
+    return RepeatedStratifiedKFold(
+        n_splits=config.CV_FOLDS, n_repeats=repeats, random_state=seed + 1
+    )
+
+
 def cross_validate_pipeline(
     pipeline: BaseEstimator, features: pd.DataFrame, target: pd.Series, cv: CrossValidator
 ) -> list[dict[str, float]]:
@@ -172,6 +179,32 @@ def tune_model(
     }
 
 
+def check_finalists_on_fresh_folds(
+    finalists: list[dict[str, Any]],
+    features: pd.DataFrame,
+    target: pd.Series,
+    repeats: int = config.FINALIST_CHECK_REPEATS,
+) -> dict[str, Any]:
+    """Re-score the finalists on folds tuning never used; reported only, never used to select."""
+    cv = make_fresh_cv(repeats)
+    models = []
+    for finalist in finalists:
+        pipeline = build_model_pipeline(
+            finalist["model"], finalist["imbalance_strategy"], finalist["params"]
+        )
+        fold_scores = cross_validate_pipeline(pipeline, features, target, cv)
+        by_repeat = np.reshape([fold[SELECTION_METRIC] for fold in fold_scores], (repeats, -1))
+        models.append(
+            {
+                "model": finalist["model"],
+                "imbalance_strategy": finalist["imbalance_strategy"],
+                "metrics": summarise_fold_scores(fold_scores),
+                "pr_auc_by_repeat": by_repeat.mean(axis=1).tolist(),
+            }
+        )
+    return {"repeats": repeats, "folds": config.CV_FOLDS, "models": models}
+
+
 def calibrated_model(pipeline: BaseEstimator, method: str) -> CalibratedClassifierCV:
     """Wrap a pipeline so its probabilities are calibrated on out-of-fold predictions."""
     return CalibratedClassifierCV(
@@ -245,7 +278,7 @@ def noise_ceiling(train_frame: pd.DataFrame) -> dict[str, float]:
     target = encode_target(train_frame[config.TARGET_COLUMN])
     rejected = decisions_at_threshold(risk, bayes_threshold())
     metrics = classification_metrics(target, risk, rejected)
-    kept = ["roc_auc", "pr_auc", "brier", "expected_cost_per_applicant"]
+    kept = ["roc_auc", "pr_auc", "ks", "brier", "expected_cost_per_applicant"]
     return {"unaffordable_rate": unaffordable_rate, **{name: metrics[name] for name in kept}}
 
 
@@ -323,6 +356,7 @@ def run_training(
         for candidate in ranked[: config.TOP_MODELS_TO_TUNE]
     ]
     winner = choose_winner(tuned, cv.get_n_splits())
+    fresh_folds = check_finalists_on_fresh_folds(tuned, features, target)
     pipeline = build_model_pipeline(winner["model"], winner["imbalance_strategy"], winner["params"])
 
     calibration = compare_calibration(pipeline, features, target)
@@ -357,6 +391,7 @@ def run_training(
         },
         "winner_rule": "simplest tuned model within one standard error of the best mean PR-AUC",
         "best_mean_model": max(tuned, key=selection_score)["model"],
+        "finalists_on_fresh_folds": fresh_folds,
         "calibration": {
             "chosen_method": calibration["chosen_method"],
             "scores": calibration["scores"],
