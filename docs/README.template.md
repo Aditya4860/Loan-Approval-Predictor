@@ -256,7 +256,7 @@ tests/                pytest suite ({{tests:passed}} tests, {{coverage:totals.pe
 scripts/              baseline, latency benchmark, fixtures, docs rendering
 reports/              metrics, figures, fairness report (all generated)
 models/               the trained artifact
-docs/                 templates for README.md and RESUME.md
+docs/                 templates for README.md and the local RESUME.md
 ```
 
-Every non-obvious decision and its reason is in [`DECISIONS.md`](DECISIONS.md). Deployment steps are in [`DEPLOY.md`](DEPLOY.md).
+Every non-obvious decision and its reason is in [`DECISIONS.md`](DECISIONS.md).

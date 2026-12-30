@@ -33,7 +33,7 @@ evaluate: ## Score the test set once, then SHAP, fairness, drift and range check
 	$(PYTHON) -m loan_predictor.monitoring
 	$(PYTHON) -m scripts.render_docs
 
-docs: ## Rewrite README.md and RESUME.md from docs/ templates and the reports
+docs: ## Rewrite README.md and the untracked RESUME.md from docs/ templates and the reports
 	$(PYTHON) -m scripts.render_docs
 
 benchmark: ## Measure prediction latency on this machine; write reports/latency.json

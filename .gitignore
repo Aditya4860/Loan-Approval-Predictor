@@ -36,3 +36,7 @@ models/*.pkl
 
 logs/
 *.jsonl
+
+CLAUDE.md
+RESUME.md
+DEPLOY.md

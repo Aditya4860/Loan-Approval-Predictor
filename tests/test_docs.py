@@ -3,10 +3,10 @@ from pathlib import Path
 
 import pytest
 
-from scripts.render_docs import OUTPUTS, PLACEHOLDER, format_value, lookup, render_all
+from scripts.render_docs import PLACEHOLDER, PUBLISHED_OUTPUTS, format_value, lookup, render_all
 
 ROOT = Path(__file__).resolve().parents[1]
-LOCAL_LINK = re.compile(r"\]\(((?:reports|DECISIONS|DEPLOY)[^)#]*)\)")
+LOCAL_LINK = re.compile(r"\]\(((?:reports|DECISIONS)[^)#]*)\)")
 
 
 @pytest.fixture(scope="module")
@@ -14,7 +14,7 @@ def rendered() -> dict[str, str]:
     return render_all()
 
 
-@pytest.mark.parametrize("output", sorted(OUTPUTS.values()))
+@pytest.mark.parametrize("output", sorted(PUBLISHED_OUTPUTS.values()))
 def test_committed_document_matches_the_generated_reports(
     rendered: dict[str, str], output: str
 ) -> None:
