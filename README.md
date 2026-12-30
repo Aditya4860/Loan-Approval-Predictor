@@ -312,11 +312,11 @@ src/loan_predictor/   config, data, features, estimators, train, tracking, evalu
 api/                  FastAPI service (main.py, schemas.py)
 app/                  Streamlit app: streamlit_app.py plus the insights, fairness and
                       monitoring tabs and shared components
-tests/                pytest suite (353 tests, 95% line coverage)
+tests/                pytest suite (352 tests, 95% line coverage)
 scripts/              baseline, latency benchmark, fixtures, docs rendering
 reports/              metrics, figures, fairness report (all generated)
 models/               the trained artifact
-docs/                 templates for README.md and RESUME.md
+docs/                 template for README.md
 ```
 
-Every non-obvious decision and its reason is in [`DECISIONS.md`](DECISIONS.md). Deployment steps are in [`DEPLOY.md`](DEPLOY.md).
+Every non-obvious decision and its reason is in [`DECISIONS.md`](DECISIONS.md).

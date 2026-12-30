@@ -16,7 +16,7 @@ from loan_predictor.fairness import (
 )
 
 TEMPLATES_DIR = config.PROJECT_ROOT / "docs"
-OUTPUTS = {"README.template.md": "README.md", "RESUME.template.md": "RESUME.md"}
+OUTPUTS = {"README.template.md": "README.md"}
 SOURCES = {
     "metrics": config.METRICS_PATH,
     "baseline": config.BASELINE_PATH,
@@ -265,7 +265,7 @@ def render_all(templates_dir: Path = TEMPLATES_DIR) -> dict[str, str]:
 
 
 def main() -> None:
-    """Write README.md and RESUME.md from their templates and the generated reports."""
+    """Write README.md from its template and the generated reports."""
     for output, text in render_all().items():
         (config.PROJECT_ROOT / output).write_text(text, encoding="utf-8", newline="\n")
         print(f"Wrote {output}")
