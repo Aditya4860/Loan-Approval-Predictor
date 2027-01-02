@@ -8,6 +8,7 @@ from sklearn.metrics import (
     precision_score,
     recall_score,
     roc_auc_score,
+    roc_curve,
 )
 
 from loan_predictor import config
@@ -19,6 +20,7 @@ METRIC_NAMES = [
     "f1",
     "roc_auc",
     "pr_auc",
+    "ks",
     "brier",
     "expected_cost_per_applicant",
     "approval_rate",
@@ -53,6 +55,12 @@ def expected_cost_per_applicant(
     return float(total / len(y_true))
 
 
+def ks_statistic(y_true: np.ndarray, risk_scores: np.ndarray) -> float:
+    """Kolmogorov-Smirnov statistic: the widest gap between risky and good score distributions."""
+    good_share, risky_share, _ = roc_curve(y_true, risk_scores)
+    return float(np.max(risky_share - good_share))
+
+
 def classification_metrics(
     y_true: np.ndarray, risk_scores: np.ndarray, rejected: np.ndarray
 ) -> dict[str, float]:
@@ -67,6 +75,7 @@ def classification_metrics(
         "f1": float(f1_score(y_true, rejected, zero_division=0)),
         "roc_auc": float(roc_auc_score(y_true, risk_scores)),
         "pr_auc": float(average_precision_score(y_true, risk_scores)),
+        "ks": ks_statistic(y_true, risk_scores),
         "brier": float(brier_score_loss(y_true, risk_scores)),
         "expected_cost_per_applicant": expected_cost_per_applicant(y_true, rejected),
         "approval_rate": float(1.0 - rejected.mean()),

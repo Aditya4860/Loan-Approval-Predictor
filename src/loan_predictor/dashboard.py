@@ -11,6 +11,7 @@ from loan_predictor.metrics import decisions_at_threshold, expected_cost_per_app
 METRIC_LABELS = {
     "roc_auc": "ROC-AUC",
     "pr_auc": "PR-AUC (high-risk class)",
+    "ks": "KS statistic",
     "brier": "Brier score (lower is better)",
     "recall": "Recall: risky applicants rejected",
     "precision": "Precision: rejections that were risky",
