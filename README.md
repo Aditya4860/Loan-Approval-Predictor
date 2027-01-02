@@ -8,7 +8,7 @@
 
 A calibrated, cost-aware loan risk model that explains every decision in plain language, with a fairness audit, a FastAPI service and a Streamlit app.
 
-> **The data is synthetic.** Every applicant was produced by a known rule plus random noise (`DECISIONS.md`, D1). The numbers below measure how well the model recovers that rule. They say nothing about real borrowers.
+> **The data is synthetic.** Every applicant was produced by a known rule plus random noise (`DECISIONS.md`, D1). The numbers below measure how well the model recovers that rule. They say nothing about real borrowers. The same recipe is also tested on 30,000 real clients: see [Benchmark on real data](#benchmark-on-real-data).
 
 ## Problem
 
@@ -71,6 +71,7 @@ Requires Python 3.11 or newer.
 make install     # creates .venv and installs the package with every extra
 make train       # model comparison, tuning, calibration, threshold (about 3 minutes)
 make evaluate    # test metrics, figures, SHAP importance, fairness audit, README numbers
+make realdata    # the same recipe on real credit card clients (downloads 5.5 MB)
 make test        # pytest with coverage
 make api         # http://localhost:8000/docs
 make app         # http://localhost:8501
@@ -257,6 +258,39 @@ Both models scored on the same 1,000 test applicants; intervals come from a pair
 - **Ranking quality improved only modestly.** PR-AUC changed by +0.028 (95% CI -0.001 to +0.059; the interval includes zero). ROC-AUC changed by +0.015 (interval excludes zero), KS by +0.008 (interval includes zero) and the Brier score by -0.0084 (interval excludes zero).
 - **There is little headroom left.** The true labelling rule reaches PR-AUC 0.764 on these test applicants. The remaining errors are noise that no model can predict, so further tuning would chase noise.
 
+## Benchmark on real data
+
+Does the recipe work where the rule is unknown? The same steps (model comparison, tuning, calibration, 5:1 cost threshold, one scoring of a held-out test set) were run on the UCI [Default of Credit Card Clients](https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients) dataset: 30,000 credit card clients in Taiwan in 2005, 22.1% of whom missed the next month's payment. This is a separate model for a related problem. It does not replace the deployed loan model or validate it, because the two datasets share no inputs.
+
+Each model family's best imbalance handling, cross-validated on 23,972 training clients with default parameters:
+
+| Model | Imbalance handling | PR-AUC | ROC-AUC | KS |
+|---|---|---:|---:|---:|
+| LightGBM | Class weights | 0.559 ± 0.013 | 0.782 ± 0.010 | 0.435 ± 0.015 |
+| Random forest | None | 0.535 ± 0.011 | 0.767 ± 0.009 | 0.416 ± 0.008 |
+| Logistic regression | None | 0.508 ± 0.014 | 0.758 ± 0.010 | 0.416 ± 0.013 |
+
+After tuning, LightGBM reached PR-AUC 0.567 and Random forest 0.568. The one-standard-error rule selected Random forest with no imbalance handling.
+
+On 5,993 held-out clients, at the cost-based threshold of 0.16, it is compared with a one-line policy that needs no model: reject anyone behind on the latest payment.
+
+| Metric | Model | 95% CI | Late-payment rule |
+|---|---:|---:|---:|
+| ROC-AUC | 0.774 | 0.759 to 0.788 | 0.680 |
+| PR-AUC (high-risk class) | 0.539 | 0.512 to 0.565 | 0.361 |
+| KS statistic | 0.420 | 0.393 to 0.450 | 0.359 |
+| Recall: risky applicants rejected | 0.762 | 0.738 to 0.787 | 0.503 |
+| Precision: rejections that were risky | 0.357 | 0.338 to 0.374 | 0.498 |
+| Approval rate | 0.527 | 0.514 to 0.541 | 0.777 |
+| Expected cost per applicant (lower is better) | 0.567 | 0.538 to 0.597 | 0.662 |
+
+- **Against the simple rule:** expected cost changes by -0.095 per client (95% CI -0.129 to -0.063; the interval excludes zero). Approving everyone would cost 1.106.
+- **Real data is harder.** ROC-AUC is 0.774 here against 0.925 on the synthetic data, where the rule is simple and known.
+- **The approval rate is 52.7%**, which follows from the assumed 5:1 costs and is not a recommended lending policy.
+- **Sex, marital status and age are not model inputs.** Leaving them out does not guarantee equal outcomes: the approval rate is 54.0% for women and 50.7% for men (95% CI of the gap 0.9% to 5.9%). 79.3% of women and 75.6% of men paid on time.
+
+`make realdata` takes about 50 minutes on 4 CPU cores. It downloads the file, checks its SHA-256, and writes `reports/real_data_benchmark.json`. The data is not stored in this repository. Source: Yeh, I. (2009), *Default of Credit Card Clients*, UCI Machine Learning Repository, [doi.org/10.24432/C55S3H](https://doi.org/10.24432/C55S3H), licensed under CC BY 4.0.
+
 ## Fairness
 
 `reports/fairness_report.md` audits approval rate, true positive rate (good applicants approved) and false positive rate (risky applicants approved) across marital status, dependents, education, property area and employment status. It uses Fairlearn, bootstrap intervals, permutation tests and Holm correction for the 15 tests per sample. The data has no gender, age, religion or caste column.
@@ -293,7 +327,7 @@ Nothing here claims the model is fair, and no mitigation was applied.
 
 ## Limitations
 
-- **Synthetic data.** The label is a fixed rule plus Gaussian noise. Performance, explanations and fairness findings describe that rule, not real lending.
+- **Synthetic data.** The label is a fixed rule plus Gaussian noise. Performance, explanations and fairness findings of the deployed model describe that rule, not real lending. The real-data benchmark tests the method, not that model.
 - **Small evaluation sample.** 1,000 test applicants with 176 high-risk cases, so every metric is reported with a 95% bootstrap interval, and those intervals are wide (for example PR-AUC 0.691 to 0.806).
 - **Data artefacts.** Loan amounts are floored at ₹10k for a large share of rows, the affordability rule has a unit error (3.3% instead of 40%), and EMI is principal-only because there is no interest rate.
 - **The cost matrix is an assumption.** The 5:1 ratio is a convention, not an estimate from this lender's data. The threshold and all cost figures depend on it.
@@ -320,11 +354,12 @@ Nothing here claims the model is fair, and no mitigation was applied.
 ```
 src/loan_predictor/   config, data, features, estimators, train, tracking, evaluate,
                       metrics, explain, fairness, predict, plots, synthetic, ranges,
-                      drift, monitoring, decision_log, recourse, letter, dashboard
+                      drift, monitoring, decision_log, recourse, letter, dashboard,
+                      credit_card, real_data
 api/                  FastAPI service (main.py, schemas.py)
 app/                  Streamlit app: streamlit_app.py plus the insights, fairness and
                       monitoring tabs and shared components
-tests/                pytest suite (356 tests, 95% line coverage)
+tests/                pytest suite (369 tests, 95% line coverage)
 scripts/              baseline, latency benchmark, fixtures, docs rendering
 reports/              metrics, figures, fairness report (all generated)
 models/               the trained artifact

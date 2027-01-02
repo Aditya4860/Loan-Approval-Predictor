@@ -1,6 +1,7 @@
 import argparse
 import json
 import logging
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -44,6 +45,7 @@ CALIBRATION_METHODS = ["sigmoid", "isotonic"]
 THRESHOLD_GRID = np.round(np.arange(0.01, 1.0, 0.01), 2)
 
 CrossValidator = StratifiedKFold | RepeatedStratifiedKFold
+PipelineBuilder = Callable[..., BaseEstimator]
 
 
 def make_cv(n_rows: int, seed: int = config.RANDOM_SEED) -> CrossValidator:
@@ -81,13 +83,16 @@ def cross_validate_pipeline(
 
 
 def compare_candidates(
-    features: pd.DataFrame, target: pd.Series, cv: CrossValidator
+    features: pd.DataFrame,
+    target: pd.Series,
+    cv: CrossValidator,
+    build_pipeline: PipelineBuilder = build_model_pipeline,
 ) -> list[dict[str, Any]]:
     """Cross-validate every model family under every class-imbalance strategy."""
     results = []
     for model_name in MODEL_NAMES:
         for strategy in IMBALANCE_STRATEGIES:
-            pipeline = build_model_pipeline(model_name, strategy)
+            pipeline = build_pipeline(model_name, strategy)
             summary = summarise_fold_scores(cross_validate_pipeline(pipeline, features, target, cv))
             tracking.log_nested_run(
                 f"compare/{model_name}/{strategy}",
@@ -141,13 +146,14 @@ def tune_model(
     target: pd.Series,
     cv: CrossValidator,
     n_trials: int,
+    build_pipeline: PipelineBuilder = build_model_pipeline,
 ) -> dict[str, Any]:
     """Optuna TPE search over the model's hyperparameters, scored by mean CV PR-AUC."""
     model_name, strategy = candidate["model"], candidate["imbalance_strategy"]
 
     def objective(trial: optuna.Trial) -> float:
         params = suggest_params(trial, model_name)
-        pipeline = build_model_pipeline(model_name, strategy, params)
+        pipeline = build_pipeline(model_name, strategy, params)
         summary = summarise_fold_scores(cross_validate_pipeline(pipeline, features, target, cv))
         trial.set_user_attr("params", params)
         trial.set_user_attr("metrics", summary)
@@ -184,12 +190,13 @@ def check_finalists_on_fresh_folds(
     features: pd.DataFrame,
     target: pd.Series,
     repeats: int = config.FINALIST_CHECK_REPEATS,
+    build_pipeline: PipelineBuilder = build_model_pipeline,
 ) -> dict[str, Any]:
     """Re-score the finalists on folds tuning never used; reported only, never used to select."""
     cv = make_fresh_cv(repeats)
     models = []
     for finalist in finalists:
-        pipeline = build_model_pipeline(
+        pipeline = build_pipeline(
             finalist["model"], finalist["imbalance_strategy"], finalist["params"]
         )
         fold_scores = cross_validate_pipeline(pipeline, features, target, cv)
@@ -339,6 +346,43 @@ def save_training_figures(
     return [calibration_path, cost_path]
 
 
+def develop_model(
+    features: pd.DataFrame,
+    target: pd.Series,
+    n_trials: int,
+    build_pipeline: PipelineBuilder = build_model_pipeline,
+) -> dict[str, Any]:
+    """Compare, tune, calibrate and pick the threshold, using training rows only."""
+    cv = make_cv(len(features))
+    comparison = compare_candidates(features, target, cv, build_pipeline)
+    ranked = best_strategy_per_model(comparison)
+    tuned = [
+        tune_model(candidate, features, target, cv, n_trials, build_pipeline)
+        for candidate in ranked[: config.TOP_MODELS_TO_TUNE]
+    ]
+    winner = choose_winner(tuned, cv.get_n_splits())
+    pipeline = build_pipeline(winner["model"], winner["imbalance_strategy"], winner["params"])
+    calibration = compare_calibration(pipeline, features, target)
+    risk = calibration["risk_by_method"][calibration["chosen_method"]]
+    threshold = choose_threshold(target, risk)
+    return {
+        "cv": cv,
+        "comparison": comparison,
+        "ranked": ranked,
+        "tuned": tuned,
+        "fresh_folds": check_finalists_on_fresh_folds(
+            tuned, features, target, build_pipeline=build_pipeline
+        ),
+        "winner": winner,
+        "pipeline": pipeline,
+        "calibration": calibration,
+        "threshold": threshold,
+        "oof_metrics": classification_metrics(
+            target, risk, decisions_at_threshold(risk, threshold["threshold"])
+        ),
+    }
+
+
 def run_training(
     train_frame: pd.DataFrame,
     n_trials: int,
@@ -348,24 +392,12 @@ def run_training(
 ) -> dict[str, Any]:
     """Compare, tune, calibrate, pick the threshold, fit the final model and write results."""
     features, target = split_features_target(train_frame)
-    cv = make_cv(len(features))
-    comparison = compare_candidates(features, target, cv)
-    ranked = best_strategy_per_model(comparison)
-    tuned = [
-        tune_model(candidate, features, target, cv, n_trials)
-        for candidate in ranked[: config.TOP_MODELS_TO_TUNE]
-    ]
-    winner = choose_winner(tuned, cv.get_n_splits())
-    fresh_folds = check_finalists_on_fresh_folds(tuned, features, target)
-    pipeline = build_model_pipeline(winner["model"], winner["imbalance_strategy"], winner["params"])
-
-    calibration = compare_calibration(pipeline, features, target)
-    chosen_risk = calibration["risk_by_method"][calibration["chosen_method"]]
-    threshold = choose_threshold(target, chosen_risk)
-    oof_metrics = classification_metrics(
-        target, chosen_risk, decisions_at_threshold(chosen_risk, threshold["threshold"])
+    developed = develop_model(features, target, n_trials)
+    winner, calibration = developed["winner"], developed["calibration"]
+    threshold, oof_metrics = developed["threshold"], developed["oof_metrics"]
+    final_model = calibrated_model(developed["pipeline"], calibration["chosen_method"]).fit(
+        features, target
     )
-    final_model = calibrated_model(pipeline, calibration["chosen_method"]).fit(features, target)
     bundle = build_bundle(
         final_model, winner, calibration["chosen_method"], threshold["threshold"], features
     )
@@ -377,21 +409,22 @@ def run_training(
             "training_rows": len(features),
             "training_ranges": training_ranges(features),
             "high_risk_rate": float(target.mean()),
-            "cv_scheme": f"{type(cv).__name__}({config.CV_FOLDS} folds)",
+            "cv_scheme": f"{type(developed['cv']).__name__}({config.CV_FOLDS} folds)",
             "selection_metric": SELECTION_METRIC,
             "comparison_threshold": COMPARISON_THRESHOLD,
         },
-        "comparison": comparison,
+        "comparison": developed["comparison"],
         "best_strategy_per_model": [
-            {"model": r["model"], "imbalance_strategy": r["imbalance_strategy"]} for r in ranked
+            {"model": r["model"], "imbalance_strategy": r["imbalance_strategy"]}
+            for r in developed["ranked"]
         ],
-        "tuning": tuned,
+        "tuning": developed["tuned"],
         "winner": {
             key: winner[key] for key in ["model", "imbalance_strategy", "params", "metrics"]
         },
         "winner_rule": "simplest tuned model within one standard error of the best mean PR-AUC",
-        "best_mean_model": max(tuned, key=selection_score)["model"],
-        "finalists_on_fresh_folds": fresh_folds,
+        "best_mean_model": max(developed["tuned"], key=selection_score)["model"],
+        "finalists_on_fresh_folds": developed["fresh_folds"],
         "calibration": {
             "chosen_method": calibration["chosen_method"],
             "scores": calibration["scores"],

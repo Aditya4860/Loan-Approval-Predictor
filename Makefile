@@ -10,7 +10,7 @@ PYTHON_BOOTSTRAP ?= python3
 endif
 PYTHON := $(BIN)/python
 
-.PHONY: help install train baseline evaluate docs benchmark fixtures api app test lint format docker smoke drift clean
+.PHONY: help install train baseline evaluate docs benchmark fixtures api app test lint format docker smoke drift realdata clean
 
 help: ## List the available targets
 	@grep -E '^[a-z]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  %-10s %s\n", $$1, $$2}'
@@ -32,6 +32,9 @@ evaluate: ## Score the test set once, then SHAP, fairness, drift and range check
 	$(PYTHON) -m loan_predictor.fairness
 	$(PYTHON) -m loan_predictor.monitoring
 	$(PYTHON) -m scripts.render_docs
+
+realdata: ## Run the same recipe on 30,000 real credit card clients; write reports/real_data_benchmark.json
+	$(PYTHON) -m loan_predictor.real_data
 
 docs: ## Rewrite README.md and the untracked RESUME.md from docs/ templates and the reports
 	$(PYTHON) -m scripts.render_docs

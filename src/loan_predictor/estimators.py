@@ -1,3 +1,4 @@
+from collections.abc import Callable
 from typing import Any
 
 import optuna
@@ -63,13 +64,16 @@ def build_sampler(strategy: str) -> RandomOverSampler | SMOTE | None:
 
 
 def build_model_pipeline(
-    model_name: str, strategy: str, params: dict[str, Any] | None = None
+    model_name: str,
+    strategy: str,
+    params: dict[str, Any] | None = None,
+    build_preprocessing: Callable[[], Pipeline] = build_preprocessor,
 ) -> Pipeline | ResamplingPipeline:
     """Preprocessing, optional resampling and classifier as one fit-on-train-only pipeline."""
     chosen_params = DEFAULT_PARAMS[model_name] if params is None else params
     estimator = build_estimator(model_name, chosen_params, balanced=strategy == CLASS_WEIGHT)
     sampler = build_sampler(strategy)
-    preprocessing = build_preprocessor().steps
+    preprocessing = build_preprocessing().steps
     if sampler is None:
         return Pipeline([*preprocessing, ("model", estimator)])
     return ResamplingPipeline([*preprocessing, ("resample", sampler), ("model", estimator)])

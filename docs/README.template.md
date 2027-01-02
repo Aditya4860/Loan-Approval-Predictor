@@ -8,7 +8,7 @@
 
 A calibrated, cost-aware loan risk model that explains every decision in plain language, with a fairness audit, a FastAPI service and a Streamlit app.
 
-> **The data is synthetic.** Every applicant was produced by a known rule plus random noise (`DECISIONS.md`, D1). The numbers below measure how well the model recovers that rule. They say nothing about real borrowers.
+> **The data is synthetic.** Every applicant was produced by a known rule plus random noise (`DECISIONS.md`, D1). The numbers below measure how well the model recovers that rule. They say nothing about real borrowers. The same recipe is also tested on {{realdata:dataset.rows|,}} real clients: see [Benchmark on real data](#benchmark-on-real-data).
 
 ## Problem
 
@@ -71,6 +71,7 @@ Requires Python 3.11 or newer.
 make install     # creates .venv and installs the package with every extra
 make train       # model comparison, tuning, calibration, threshold (about 3 minutes)
 make evaluate    # test metrics, figures, SHAP importance, fairness audit, README numbers
+make realdata    # the same recipe on real credit card clients (downloads 5.5 MB)
 make test        # pytest with coverage
 make api         # http://localhost:8000/docs
 make app         # http://localhost:8501
@@ -206,6 +207,27 @@ Both models scored on the same {{metrics:test.rows|,}} test applicants; interval
 - **Ranking quality improved only modestly.** PR-AUC changed by {{metrics:baseline_comparison.pr_auc.change|+.3f}} (95% CI {{metrics:baseline_comparison.pr_auc.change_ci95.lower|+.3f}} to {{metrics:baseline_comparison.pr_auc.change_ci95.upper|+.3f}}; the interval {{metrics:baseline_comparison.pr_auc.change_ci95|verdict}}). ROC-AUC changed by {{metrics:baseline_comparison.roc_auc.change|+.3f}} (interval {{metrics:baseline_comparison.roc_auc.change_ci95|verdict}}), KS by {{metrics:baseline_comparison.ks.change|+.3f}} (interval {{metrics:baseline_comparison.ks.change_ci95|verdict}}) and the Brier score by {{metrics:baseline_comparison.brier.change|+.4f}} (interval {{metrics:baseline_comparison.brier.change_ci95|verdict}}).
 - **There is little headroom left.** The true labelling rule reaches PR-AUC {{metrics:noise_ceiling.test_split.pr_auc|.3f}} on these test applicants. The remaining errors are noise that no model can predict, so further tuning would chase noise.
 
+## Benchmark on real data
+
+Does the recipe work where the rule is unknown? The same steps (model comparison, tuning, calibration, 5:1 cost threshold, one scoring of a held-out test set) were run on the UCI [{{realdata:dataset.name}}]({{realdata:dataset.source}}) dataset: {{realdata:dataset.rows|,}} credit card clients in Taiwan in 2005, {{realdata:test.high_risk_rate|.1%}} of whom missed the next month's payment. This is a separate model for a related problem. It does not replace the deployed loan model or validate it, because the two datasets share no inputs.
+
+Each model family's best imbalance handling, cross-validated on {{realdata:dataset.training_rows|,}} training clients with default parameters:
+
+{{table:realdata_models}}
+
+After tuning, {{realdata:tuning.0.model|model}} reached PR-AUC {{realdata:tuning.0.best_trial_score|.3f}} and {{realdata:tuning.1.model|model}} {{realdata:tuning.1.best_trial_score|.3f}}. The one-standard-error rule selected {{realdata:winner.model|model}} with {{realdata:winner.imbalance_strategy|strategy}}.
+
+On {{realdata:test.rows|,}} held-out clients, at the cost-based threshold of {{realdata:threshold|.2f}}, it is compared with a one-line policy that needs no model: reject anyone behind on the latest payment.
+
+{{table:realdata_test}}
+
+- **Against the simple rule:** expected cost changes by {{derived:real_cost_change|+.3f}} per client (95% CI {{realdata:test.model_minus_rule_ci95.expected_cost_per_applicant.lower|+.3f}} to {{realdata:test.model_minus_rule_ci95.expected_cost_per_applicant.upper|+.3f}}; the interval {{realdata:test.model_minus_rule_ci95.expected_cost_per_applicant|verdict}}). Approving everyone would cost {{realdata:test.always_approve_cost|.3f}}.
+- **Real data is harder.** ROC-AUC is {{realdata:test.metrics.roc_auc|.3f}} here against {{metrics:test.metrics.roc_auc|.3f}} on the synthetic data, where the rule is simple and known.
+- **The approval rate is {{realdata:test.metrics.approval_rate|.1%}}**, which follows from the assumed 5:1 costs and is not a recommended lending policy.
+- **Sex, marital status and age are not model inputs.** Leaving them out does not guarantee equal outcomes: the approval rate is {{realdata:test.audit_by_sex.by_group.Female.approval_rate|.1%}} for women and {{realdata:test.audit_by_sex.by_group.Male.approval_rate|.1%}} for men (95% CI of the gap {{realdata:test.audit_by_sex.gaps.approval_rate.ci95.lower|.1%}} to {{realdata:test.audit_by_sex.gaps.approval_rate.ci95.upper|.1%}}). {{realdata:test.audit_by_sex.by_group.Female.historical_approval_rate|.1%}} of women and {{realdata:test.audit_by_sex.by_group.Male.historical_approval_rate|.1%}} of men paid on time.
+
+`make realdata` takes about 50 minutes on 4 CPU cores. It downloads the file, checks its SHA-256, and writes `reports/real_data_benchmark.json`. The data is not stored in this repository. Source: Yeh, I. (2009), *Default of Credit Card Clients*, UCI Machine Learning Repository, [doi.org/10.24432/C55S3H](https://doi.org/10.24432/C55S3H), licensed under CC BY 4.0.
+
 ## Fairness
 
 `reports/fairness_report.md` audits approval rate, true positive rate (good applicants approved) and false positive rate (risky applicants approved) across marital status, dependents, education, property area and employment status. It uses Fairlearn, bootstrap intervals, permutation tests and Holm correction for the 15 tests per sample. The data has no gender, age, religion or caste column.
@@ -228,7 +250,7 @@ Nothing here claims the model is fair, and no mitigation was applied.
 
 ## Limitations
 
-- **Synthetic data.** The label is a fixed rule plus Gaussian noise. Performance, explanations and fairness findings describe that rule, not real lending.
+- **Synthetic data.** The label is a fixed rule plus Gaussian noise. Performance, explanations and fairness findings of the deployed model describe that rule, not real lending. The real-data benchmark tests the method, not that model.
 - **Small evaluation sample.** {{metrics:test.rows|,}} test applicants with {{metrics:test.high_risk_rows}} high-risk cases, so every metric is reported with a 95% bootstrap interval, and those intervals are wide (for example PR-AUC {{metrics:test.ci95.pr_auc.lower|.3f}} to {{metrics:test.ci95.pr_auc.upper|.3f}}).
 - **Data artefacts.** Loan amounts are floored at ₹10k for a large share of rows, the affordability rule has a unit error (3.3% instead of 40%), and EMI is principal-only because there is no interest rate.
 - **The cost matrix is an assumption.** The 5:1 ratio is a convention, not an estimate from this lender's data. The threshold and all cost figures depend on it.
@@ -255,7 +277,8 @@ Nothing here claims the model is fair, and no mitigation was applied.
 ```
 src/loan_predictor/   config, data, features, estimators, train, tracking, evaluate,
                       metrics, explain, fairness, predict, plots, synthetic, ranges,
-                      drift, monitoring, decision_log, recourse, letter, dashboard
+                      drift, monitoring, decision_log, recourse, letter, dashboard,
+                      credit_card, real_data
 api/                  FastAPI service (main.py, schemas.py)
 app/                  Streamlit app: streamlit_app.py plus the insights, fairness and
                       monitoring tabs and shared components
