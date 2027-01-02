@@ -30,6 +30,7 @@ mlartifacts/
 optuna*.db
 
 data/processed/
+data/external/
 models/*.joblib
 !models/loan_model.joblib
 models/*.pkl

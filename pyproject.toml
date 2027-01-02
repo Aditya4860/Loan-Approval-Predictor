@@ -33,6 +33,7 @@ train = [
     "optuna>=4.0,<6",
     "mlflow-skinny>=3.0,<4",
     "fairlearn>=0.12,<1",
+    "xlrd>=2.0,<3",
 ]
 dev = [
     "pytest>=8.0,<10",

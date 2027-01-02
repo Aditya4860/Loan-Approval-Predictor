@@ -14,6 +14,7 @@ from loan_predictor.fairness import (
     listed,
     unawareness_conclusions,
 )
+from loan_predictor.train import best_strategy_per_model
 
 TEMPLATES_DIR = config.PROJECT_ROOT / "docs"
 PUBLISHED_OUTPUTS = {"README.template.md": "README.md"}
@@ -29,6 +30,7 @@ SOURCES = {
     "tests": config.TEST_SUMMARY_PATH,
     "coverage": config.COVERAGE_PATH,
     "monitoring": config.MONITORING_PATH,
+    "realdata": config.REAL_DATA_REPORT_PATH,
 }
 PLACEHOLDER = re.compile(r"\{\{\s*(\w+):([^|}]+?)\s*(?:\|\s*([^}]+?))?\s*\}\}")
 MODEL_LABELS = {
@@ -54,6 +56,8 @@ CALIBRATION_LABELS = {
     "isotonic": "Isotonic",
 }
 TOP_SHAP_FIELDS = 5
+REAL_DATA_METRICS = ["roc_auc", "pr_auc", "ks", "recall", "precision"]
+COST_METRIC = "expected_cost_per_applicant"
 
 
 def strategy_spreads(cv: dict[str, Any]) -> dict[str, tuple[float, float]]:
@@ -82,6 +86,12 @@ def fresh_fold_leads(cv: dict[str, Any]) -> int:
     )
 
 
+def real_cost_change(realdata: dict[str, Any]) -> float:
+    """Model minus late-payment rule, in expected cost per held-out real client."""
+    test = realdata["test"]
+    return test["metrics"][COST_METRIC] - test["late_payment_rule"][COST_METRIC]
+
+
 def derived_values(reports: dict[str, Any]) -> dict[str, Any]:
     """Numbers and phrases computed from the reports rather than stored in them."""
     metrics = reports["metrics"]
@@ -97,6 +107,7 @@ def derived_values(reports: dict[str, Any]) -> dict[str, Any]:
     )
     ceiling = metrics["noise_ceiling"]["test_split"]
     return {
+        "real_cost_change": real_cost_change(reports["realdata"]),
         "fresh_fold_leads": fresh_fold_leads(reports["cv"]),
         "roc_auc_below_ceiling": ceiling["roc_auc"] - metrics["test"]["metrics"]["roc_auc"],
         "pr_auc_below_ceiling": ceiling["pr_auc"] - metrics["test"]["metrics"]["pr_auc"],
@@ -244,6 +255,37 @@ def baseline_comparison_table(reports: dict[str, Any]) -> list[str]:
     return lines
 
 
+def real_data_models_table(reports: dict[str, Any]) -> list[str]:
+    """Each model family's best imbalance strategy on the real training clients."""
+    lines = [
+        "| Model | Imbalance handling | PR-AUC | ROC-AUC | KS |",
+        "|---|---|---:|---:|---:|",
+    ]
+    for entry in best_strategy_per_model(reports["realdata"]["comparison"]):
+        scores = entry["metrics"]
+        lines.append(
+            f"| {MODEL_LABELS[entry['model']]} | {STRATEGY_LABELS[entry['imbalance_strategy']]} "
+            f"| {mean_std(scores['pr_auc'])} | {mean_std(scores['roc_auc'])} "
+            f"| {mean_std(scores['ks'])} |"
+        )
+    return lines
+
+
+def real_data_test_table(reports: dict[str, Any]) -> list[str]:
+    """Held-out real clients: the model against rejecting anyone behind on the last payment."""
+    test = reports["realdata"]["test"]
+    lines = [
+        "| Metric | Model | 95% CI | Late-payment rule |",
+        "|---|---:|---:|---:|",
+    ]
+    for metric in [*REAL_DATA_METRICS, "approval_rate", COST_METRIC]:
+        lines.append(
+            f"| {METRIC_LABELS[metric]} | {test['metrics'][metric]:.3f} "
+            f"| {interval(test['ci95'][metric])} | {test['late_payment_rule'][metric]:.3f} |"
+        )
+    return lines
+
+
 def shap_table(reports: dict[str, Any]) -> list[str]:
     """The fields with the largest mean absolute SHAP contribution."""
     lines = ["| Field | Mean absolute SHAP (log-odds) |", "|---|---:|"]
@@ -259,6 +301,8 @@ TABLES: dict[str, Callable[[dict[str, Any]], list[str]]] = {
     "calibration": calibration_table,
     "test_metrics": held_out_metrics_table,
     "baseline_comparison": baseline_comparison_table,
+    "realdata_models": real_data_models_table,
+    "realdata_test": real_data_test_table,
     "shap_top": shap_table,
     "fairness_test": lambda reports: compact_table(reports["fairness"]["test_audits"]),
     "fairness_training": lambda reports: compact_table(reports["fairness"]["training_audits"]),

@@ -7,6 +7,7 @@ DATA_DIR = PROJECT_ROOT / "data"
 RAW_DATA_PATH = DATA_DIR / "raw" / "loan_data.csv"
 SAMPLE_BATCH_PATH = DATA_DIR / "sample_applicants.csv"
 LEGACY_SAMPLE_BATCH_PATH = DATA_DIR / "sample_batch.csv"
+CREDIT_CARD_ARCHIVE_PATH = DATA_DIR / "external" / "credit_card_clients.zip"
 SPLIT_INDICES_PATH = DATA_DIR / "splits" / "split_indices.json"
 
 MODELS_DIR = PROJECT_ROOT / "models"
@@ -26,6 +27,13 @@ SHAP_IMPORTANCE_PATH = REPORTS_DIR / "shap_importance.json"
 TEST_SUMMARY_PATH = REPORTS_DIR / "test_summary.json"
 COVERAGE_PATH = REPORTS_DIR / "coverage.json"
 MONITORING_PATH = REPORTS_DIR / "monitoring.json"
+REAL_DATA_REPORT_PATH = REPORTS_DIR / "real_data_benchmark.json"
+
+CREDIT_CARD_NAME = "Default of Credit Card Clients"
+CREDIT_CARD_PAGE = "https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients"
+CREDIT_CARD_URL = "https://archive.ics.uci.edu/static/public/350/default+of+credit+card+clients.zip"
+CREDIT_CARD_SHA256 = "56c885f84457f6680f8438f02bfcdac9579323d8a94465ee5f26e32baa727602"
+DOWNLOAD_TIMEOUT_SECONDS = 120
 
 MLFLOW_TRACKING_URI = (PROJECT_ROOT / "mlruns").as_uri()
 MLFLOW_EXPERIMENT_NAME = "loan-approval-predictor"

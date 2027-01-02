@@ -56,7 +56,7 @@ def expected_cost_per_applicant(
 
 
 def ks_statistic(y_true: np.ndarray, risk_scores: np.ndarray) -> float:
-    """Kolmogorov-Smirnov statistic: the widest gap between risky and good score distributions."""
+    """Kolmogorov-Smirnov gap, signed so that a model ranking risk backwards scores 0."""
     good_share, risky_share, _ = roc_curve(y_true, risk_scores)
     return float(np.max(risky_share - good_share))
 
