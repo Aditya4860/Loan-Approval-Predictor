@@ -27,6 +27,7 @@ from loan_predictor.synthetic import rule_high_risk_probability
 COMPARED_METRICS = [
     "roc_auc",
     "pr_auc",
+    "ks",
     "recall",
     "precision",
     "f1",
@@ -188,7 +189,7 @@ def build_metrics_report(
         },
         "noise_ceiling": {
             "training_split": cv_results["noise_ceiling"],
-            "test_split": {name: ceiling[name] for name in ["roc_auc", "pr_auc", "brier"]},
+            "test_split": {name: ceiling[name] for name in ["roc_auc", "pr_auc", "ks", "brier"]},
         },
         "baseline_comparison": comparison,
         "expected_cost_reduction_vs_baseline": relative_cost_reduction(comparison),

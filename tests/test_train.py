@@ -8,7 +8,7 @@ import pytest
 from sklearn.model_selection import RepeatedStratifiedKFold, StratifiedKFold
 
 from loan_predictor import config, tracking, train
-from loan_predictor.data import load_training_frame
+from loan_predictor.data import load_training_frame, split_features_target
 from loan_predictor.estimators import (
     CLASS_WEIGHT,
     LIGHTGBM,
@@ -83,6 +83,19 @@ def test_choose_winner_keeps_complex_model_when_clearly_better() -> None:
         result(LOGISTIC_REGRESSION, NO_HANDLING, 0.70),
     ]
     assert train.choose_winner(tuned, n_splits=5)["model"] == LIGHTGBM
+
+
+def test_fresh_fold_check_scores_finalists_on_folds_tuning_never_used() -> None:
+    frame = load_training_frame().head(400)
+    features, target = split_features_target(frame)
+    finalist = {**result(LOGISTIC_REGRESSION, NO_HANDLING, 0.7), "params": {"C": 1.0}}
+    check = train.check_finalists_on_fresh_folds([finalist], features, target, repeats=2)
+    scores = check["models"][0]
+    assert len(scores["pr_auc_by_repeat"]) == 2
+    assert np.mean(scores["pr_auc_by_repeat"]) == pytest.approx(scores["metrics"]["pr_auc"]["mean"])
+    tuning_folds = {tuple(rows) for _, rows in train.make_partition_cv().split(features, target)}
+    fresh = train.make_fresh_cv(repeats=2)
+    assert tuning_folds.isdisjoint(tuple(rows) for _, rows in fresh.split(features, target))
 
 
 def test_cross_validate_pipeline_returns_one_score_per_fold() -> None:
